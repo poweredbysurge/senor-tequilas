@@ -21,6 +21,8 @@ export const PHOTOS = {
   mexicanRoom: { src: '/images/site/mexican-room.webp', w: 1400, h: 933, s: true, alt: 'The Mexican Room set for dinner: long tables, painted wooden chairs, a star lantern and hand-painted portraits on orange walls' },
   mariachi: { src: '/images/site/addon-mariachi-ensemble.jpg', w: 1600, h: 900, s: true, alt: 'A seven-piece mariachi in burgundy charro suits with guitars, a violin and a trumpet, in front of a wall of flowers' },
   fajitaMazatlan: { src: '/images/dishes/fajita-mazatlan.jpg', w: 1600, h: 722, s: true, alt: 'A fajita skillet of shrimp, steak and chicken with tortillas, rice, beans and guacamole on the side' },
+  valentinesMolcajete: { src: '/images/dishes/valentines-molcajete.jpg', w: 1600, h: 1067, s: true, alt: 'A molcajete stone bowl piled with grilled meats, cheese and green chiles under cilantro, with tortillas, rice and beans on the side' },
+  valentinesCocktail: { src: '/images/dishes/valentines-cocktail.jpg', w: 1024, h: 1365, s: true, alt: 'A pink cocktail in a coupe glass with a white foam top and a line of dried rose petals' },
   volcan: { src: '/images/dishes/volcan-de-xocolate.jpg', w: 1600, h: 910, s: true, alt: 'A warm chocolate cake topped with vanilla ice cream, chocolate sauce and candied pecans' },
   chimichanga: { src: '/images/dishes/cheesecake-chimichanga.jpg', w: 1594, h: 1026, s: true, alt: 'A fried cheesecake chimichanga split open over ice cream, covered in wild berry sauce with a mint leaf' },
   exterior: { src: '/images/site/exterior-dusk.webp', w: 1058, h: 595, s: true, alt: "The front of Señor Tequila's at dusk: the lit green sign over the entrance, mariachi statues by the door and string lights over the patio" },
