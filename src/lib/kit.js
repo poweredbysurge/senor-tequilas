@@ -29,6 +29,7 @@ export const PHOTOS = {
   quesabirria: { src: '/images/dishes/quesabirrias-hero.jpg', w: 1588, h: 751, s: true, alt: 'Quesabirria tacos topped with radish and cilantro, with cups of consommé and salsa and wedges of lime' },
   patio: { src: '/images/site/patio-tulum.webp', w: 1200, h: 675, s: true, alt: 'The outdoor patio set with tables under teal umbrellas and string lights' },
   platters: { src: '/images/site/quince-platters.jpg', w: 1400, h: 1050, s: true, alt: 'A table covered edge to edge with party platters: a molcajete, tacos, tortas, shrimp, fries and margaritas' },
+  valentinesRoom: { src: '/images/site/valentines-rose-room.jpg', w: 1600, h: 1020, s: true, alt: 'A dining room of painted wooden chairs and colorful tables in front of red curtains and a mural of a doorway framed in red roses' },
   intlRoom: { src: '/images/site/international-room-long-tables.webp', w: 1600, h: 900, s: true, alt: 'The International Room: long tables of hand-painted chairs under a turquoise wall hung with painted masks' },
   cincoTacos: { src: '/images/dishes/tacos-cinco-mamalones.jpg', w: 1579, h: 1201, s: true, alt: 'Five street tacos with different fillings around a bowl of green salsa, with lime wedges' },
 };
