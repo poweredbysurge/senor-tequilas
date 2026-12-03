@@ -2,6 +2,30 @@
 import Base from '../layouts/Base.astro';
 import Header5 from '../components/Header5.astro';
 import Footer2 from '../components/Footer2.astro';
+import Kit from '../components/kit/Kit.astro';
+import Faq from '../components/seasonal/Faq.astro';
+import business from '../data/business.json';
+import { assertFacts, faqLd } from '../lib/authored.js';
+import { HOURS_NOV16 } from '../lib/kit.js';
+
+// Dec 16 to Jan 15 batch: the National Margarita Day section above the margarita list and three
+// questions, which start this page's FAQ (it had none). The rest of the page is unchanged.
+// National Margarita Day 2027 is Monday, February 22; the copy states Monday's 3 PM to 10 PM.
+assertFacts('/margaritas', { hours: HOURS_NOV16 });
+const NMD_PULPS = [
+  { k: 'Tamarindo', w: 'Espolón Blanco, triple sec, house mix and house-made tamarindo pulp.' },
+  { k: 'Jamaica', w: 'Espolón Reposado, triple sec, homemade jamaica pulp, house mix and lime juice.' },
+  { k: 'Jalapeño', w: '1800 Blanco, triple sec, lime juice, house mix and house-made jalapeño pulp.' },
+];
+const FAQ = [
+  { q: 'When is National Margarita Day in 2027?',
+    a: 'Monday, February 22, 2027. It is February 22 every year. We are open that Monday from 3 PM to 10 PM, house margaritas on the rocks are buy one, get one free all night in the 14 oz and 18 oz sizes. There is no happy hour on this day.' },
+  { q: 'Is there a margarita special on National Margarita Day?',
+    a: 'Yes. It falls on a Monday in 2027, and on Mondays our house margaritas on the rocks are buy one, get one free in lime, strawberry or mango. On National Margarita Day the deal covers the 14 oz and 18 oz sizes. The 54 oz Big Mami is not included on this date, and there is no happy hour on this day.' },
+  { q: 'Does buy one, get one free include frozen margaritas?',
+    a: 'No. Buy one, get one free is for house margaritas on the rocks, in lime, strawberry or mango. Frozen margaritas and the handcrafted ones, such as tamarindo and jalapeño, are not part of it. Some of the handcrafted margaritas are $13 during happy hour.',
+    link: { text: 'happy hour', href: '/happy-hour' } },
+];
 ---
 <Base title="Best Margaritas in Germantown, MD | Big Mami 56oz" description="Margaritas built on pulps made from scratch in-house: tamarindo, pomegranate, Jamaica, jalapeño. Not a mix. Big Mami is 56 ounces." canonical="https://senortequilas.com/margaritas" ogImage="/images/site/margaritas-hero.webp" route="/margaritas">
 <div class="sc-host" data-sc-name="Concept 1 Pages" data-dc-tpl="132"><div data-dc-tpl="6" data-c1p-root="" data-uid="c1p460hxz" style="color: rgb(234, 226, 214); font-family: Barlow, system-ui, -apple-system, sans-serif; background: rgb(18, 18, 16); min-height: 100%;"><Header5 /><section data-dc-tpl="628" data-screen-label="Margarita hero" style="position: relative; background: rgb(10, 10, 9); overflow: hidden;">
@@ -35,7 +59,29 @@ import Footer2 from '../components/Footer2.astro';
         <div data-dc-tpl="649" style="position: relative; border-radius: 18px; overflow: hidden; border: 1px solid rgb(42, 40, 32); background: rgb(28, 27, 24); padding: 24px; display: flex; flex-direction: column; gap: 10px; min-height: 220px;"><span data-dc-tpl="650" style="position: absolute; top: 0px; left: 0px; right: 0px; height: 5px; background: rgb(56, 176, 73);"></span><div role="img" aria-label="Jalapeño margarita in three sizes" style="margin: -24px -24px 6px; aspect-ratio: 4 / 3; background: url(&quot;/images/site/margarita-jalapeno.webp&quot;) center center / cover no-repeat rgb(35, 33, 28); border-bottom: 1px solid rgb(42, 40, 32);"></div><div data-dc-tpl="651" style="font-family: &quot;Archivo Black&quot;, sans-serif; font-size: 26px; text-transform: uppercase; color: rgb(246, 239, 228); line-height: 1;"><span class="sc-interp">Jalapeño</span></div><div data-dc-tpl="652" style="font-family: &quot;Barlow Condensed&quot;, sans-serif; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: rgb(214, 188, 133);"><span class="sc-interp">Made from scratch in-house</span></div><div data-dc-tpl="653" style="font-size: 14px; line-height: 1.6; color: rgba(234, 226, 214, 0.82);"><span class="sc-interp">Fresh jalapeño, bright and green, cut with lime.</span></div><div data-dc-tpl="654" style="margin-top: auto; font-size: 13px; color: rgb(56, 176, 73); font-weight: 700;"><span class="sc-interp">House pulp</span></div></div>
       
     </div>
-  </div></section><section data-dc-tpl="655" data-screen-label="Margarita list" style="background: linear-gradient(rgba(14, 14, 13, 0.78), rgba(10, 10, 9, 0.9)), url(/images/86475be0134bfc90.webp) center center / cover no-repeat; border-top: 1px solid rgba(185, 156, 102, 0.2); padding: clamp(44px, 7vw, 88px) 0px;">
+  </div></section><div class="kt"><Kit /><section id="national-margarita-day" data-screen-label="National Margarita Day" data-band="raise" class="kt-sec">
+  <div class="kt-wrap">
+    <h2 class="kt-h2 kt-head-wide" style="max-width: 30ch;">National Margarita Day Is a Monday in 2027. Mondays Are Already Buy One, Get One Free</h2>
+    <div class="kt-split is-top">
+      <div>
+        <p class="kt-p">National Margarita Day is February 22 every year. In 2027 it lands on a Monday, and Monday is already the night our house margaritas are buy one, get one free: on the rocks, in lime, strawberry or mango. On National Margarita Day the deal covers the 14 oz and 18 oz sizes, and the 54 oz Big Mami is not part of it.</p>
+        <p class="kt-p">So on Monday, February 22, 2027, buy one, get one free runs all night. We open at 3 PM and close at 10 PM.</p>
+        <p class="kt-p">Buy one, get one free covers the house margarita. The handcrafted ones are separate, and among them, these three are made with a pulp we make from scratch in our kitchen:</p>
+      </div>
+      <div>
+        <dl class="kt-facts">
+          {NMD_PULPS.map((d) => <div class="kt-fact"><dt>{d.k}</dt><dd>{d.w}</dd></div>)}
+        </dl>
+        <p class="kt-p">The fourth, the Pomegranate, is Espolón Reposado, Pama, triple sec and house mix.</p>
+        <p class="kt-p">The <a href="/bar">bar area</a> is first come, first served. Dinner tables can be reserved in the dining rooms.</p>
+        <div class="kt-ctas">
+          <a href={business.reserveUrl} target="_blank" rel="noopener" class="kt-btn">Reserve a Table</a>
+          <a href="/menu" class="kt-btn is-ghost">See the Menu</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section></div><section data-dc-tpl="655" data-screen-label="Margarita list" style="background: linear-gradient(rgba(14, 14, 13, 0.78), rgba(10, 10, 9, 0.9)), url(/images/86475be0134bfc90.webp) center center / cover no-repeat; border-top: 1px solid rgba(185, 156, 102, 0.2); padding: clamp(44px, 7vw, 88px) 0px;">
   <div data-dc-tpl="656" style="max-width: 1180px; margin: 0px auto; padding: 0px clamp(18px, 4.6vw, 48px); display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: clamp(24px, 4vw, 56px); align-items: start;">
     <div data-dc-tpl="657" style="position: sticky; top: 90px;">
       <div data-dc-tpl="658" style="display: flex; align-items: center; gap: 10px; font-family: &quot;Barlow Condensed&quot;, sans-serif; font-weight: 600; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; color: rgb(214, 188, 133);"><span data-dc-tpl="659" style="width: 26px; height: 1px; background: rgba(185, 156, 102, 0.6);"></span>The list</div>
@@ -60,5 +106,12 @@ import Footer2 from '../components/Footer2.astro';
   <div data-dc-tpl="671" style="max-width: 1180px; margin: 0px auto; padding: 0px clamp(18px, 4.6vw, 48px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px;">
     <div data-dc-tpl="672"><div data-dc-tpl="673" style="font-family: &quot;Barlow Condensed&quot;, sans-serif; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: rgb(214, 188, 133);">Happy hour · Monday through Friday</div><div data-dc-tpl="674" style="font-family: &quot;Archivo Black&quot;, sans-serif; font-size: clamp(24px, 3.4vw, 36px); text-transform: uppercase; line-height: 1.05; margin-top: 6px; color: rgb(246, 239, 228);">Monday to Friday, 3 to 6</div></div>
     <a data-dc-tpl="676" href="/happy-hour" class="scp2" style="background: rgb(56, 176, 73); color: rgb(12, 18, 13); font-weight: 800; font-size: 15px; padding: 15px 24px; border-radius: 12px; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center; box-shadow: rgba(56, 176, 73, 0.32) 0px 0px 30px;">Happy Hour Details →</a>
-  </div></section><Footer2 /></div></div>
+  </div></section><div class="kt"><section id="faq" data-screen-label="Margarita FAQ" class="kt-sec">
+  <div class="kt-wrap">
+    <div class="kt-faq-grid">
+      <div class="kt-faq-head"><h2 class="kt-h2">Margarita questions</h2></div>
+      <Faq items={FAQ} variant="rule" />
+    </div>
+  </div>
+</section></div><script type="application/ld+json" set:html={JSON.stringify(faqLd(FAQ))} /><Footer2 /></div></div>
 </Base>
