@@ -28,7 +28,7 @@ const CRUMBS = [{ name: 'Home', href: '/' }, { name: 'The Bar', href: PAGE }];
 const HERO = PHOTOS.barRoom;
 
 const WEEK = [
-  ['Monday', '2-for-1 margaritas on the rocks, lime, strawberry or mango, any size including the Big Mami'],
+  ['Monday', 'Buy one, get one free margaritas on the rocks, lime, strawberry or mango, any size including the Big Mami'],
   ['Tuesday', 'Free bingo with prizes, 8 to 10'],
   ['Wednesday', 'Free lotería with prizes, 8 to 10'],
   ['Thursday', '<a href="/karaoke">Karaoke</a> with DJ Willy, 7:30 to midnight. Thursday night football on'],
@@ -53,19 +53,19 @@ const COCKTAILS = [
     img: { ...S('drink-mangonada'), alt: 'A frozen mango Mangoneada streaked with chamoy, a tamarind straw and a mango lollipop across the rim' } },
   { title: 'Red sangria', kicker: 'Made in-house', text: 'Our house-made red sangria, in 14 oz. or 18 oz.',
     img: { ...S('drink-sangria'), alt: 'Red sangria in a stemmed wine glass with orange slices, diced fruit and a cinnamon stick' } },
-  { title: 'Tamarindo Margarita', kicker: 'House nectar', text: 'Espolón Blanco, triple sec, our signature house mix and rich, house-made tamarindo nectar.',
+  { title: 'Tamarindo Margarita', kicker: 'House pulp', text: 'Espolón Blanco, triple sec, our signature house mix and rich, house-made tamarindo pulp.',
     img: { src: '/images/site/margarita-tamarindo.webp', w: 800, h: 600, alt: 'A tamarindo margarita with a thick chili-salt rim and cucumber ribbons on top' } },
   { title: 'Top-Shelf Reposado Margarita', kicker: 'Reposado', text: 'Don Julio Reposado, Grand Marnier, dry curaçao, house mix and OJ.',
     img: { ...S('drink-top-shelf-reposado'), alt: 'The top-shelf reposado margarita in three sizes with chili rims and dried citrus wheels' } },
   { title: 'Cuban Mojito', kicker: 'Rum', text: 'Bacardi Blanco, mint leaves, lime, agave nectar and soda.',
     img: { ...S('drink-cuban-mojito'), alt: 'A tall Cuban mojito with fresh mint and a lime wheel on the rim' } },
-  { title: 'Jamaica Margarita', kicker: 'House nectar', text: 'Espolón Reposado, triple sec, homemade Jamaica nectar, house mix and lime juice.',
+  { title: 'Jamaica Margarita', kicker: 'House pulp', text: 'Espolón Reposado, triple sec, homemade Jamaica pulp, house mix and lime juice.',
     img: { src: '/images/site/margarita-jamaica.webp', w: 755, h: 566, alt: 'Three jamaica margaritas in deep red with chili rims, topped with dried hibiscus' } },
   { title: 'Blue Diamond Margarita', kicker: 'Blanco', text: 'Espolón Blanco, blue curaçao, house mix, triple sec and lime juice.',
     img: { ...S('drink-blue-diamond'), alt: 'Bright blue margaritas in three sizes with chili rims and fresh berry garnish' } },
   { title: 'Bulldog', kicker: 'With a Coronita', text: 'A margarita with an upside-down Coronita diving right in. Lime, mango or strawberry, rocks or frozen.',
     img: { ...S('drink-bulldog'), alt: 'Three frozen margaritas, each with a small beer bottle tipped upside down into the glass' } },
-  { title: 'Jalapeño Margarita', kicker: 'House nectar', text: '1800 Blanco, triple sec, lime juice, house mix and house-made jalapeño nectar.',
+  { title: 'Jalapeño Margarita', kicker: 'House pulp', text: '1800 Blanco, triple sec, lime juice, house mix and house-made jalapeño pulp.',
     img: { src: '/images/site/margarita-jalapeno.webp', w: 663, h: 497, alt: 'Jalapeño margaritas in three sizes with chili-salt rims and fresh jalapeño slices' } },
   { title: 'Espresso Martini', kicker: 'After dinner', text: "Grey Goose vodka, espresso and coffee liqueur.",
     img: { ...S('drink-espresso-martini'), alt: 'An espresso martini in a coupe with a creamy foam top and three coffee beans' } },
@@ -92,12 +92,12 @@ const FAQ = [
 ];
 
 const ld = [
-  serviceLd({ url: PAGE, name: "The Bar at Señor Tequila's", serviceType: 'Bar and cantina', description: 'A 108-seat bar area with house-made margarita nectars, tequila and mezcal flights, draft beer, every NFL game in season, DJs on Friday and Saturday, and no cover.' }),
+  serviceLd({ url: PAGE, name: "The Bar at Señor Tequila's", serviceType: 'Bar and cantina', description: 'A 108-seat bar area with house-made margarita pulps, tequila and mezcal flights, draft beer, every NFL game in season, DJs on Friday and Saturday, and no cover.' }),
   crumbLd(CRUMBS),
   faqLd(FAQ),
 ];
 ---
-<Base title="Bar in Germantown, MD | The Cantina at Señor Tequila's" description="The bar at Señor Tequila's in Germantown: 108 seats, house-made margarita nectars, tequila flights, every NFL game, DJs Friday and Saturday, and no cover." canonical="https://senortequilas.com/bar" ogImage={HERO.src} shareImage={{ src: HERO.src, w: HERO.w, h: HERO.h }} extraTypes={['BarOrPub']} route={PAGE}>
+<Base title="Bar in Germantown, MD | The Cantina at Señor Tequila's" description="The bar at Señor Tequila's in Germantown: 108 seats, house-made margarita pulps, tequila flights, every NFL game, DJs Friday and Saturday, and no cover." canonical="https://senortequilas.com/bar" ogImage={HERO.src} shareImage={{ src: HERO.src, w: HERO.w, h: HERO.h }} extraTypes={['BarOrPub']} route={PAGE}>
 <div class="kt">
   <Kit />
   <Header5 />
@@ -110,7 +110,7 @@ const ld = [
         <div>
           <div class="kt-eyebrow">Open seven days a week</div>
           <h1 class="kt-h1">The Bar: Germantown's Mexican Cantina</h1>
-          <p class="kt-sub">108 seats, 13-plus TVs, margarita nectars cooked in our own kitchen, and no cover.</p>
+          <p class="kt-sub">108 seats, 13-plus TVs, margarita pulps cooked in our own kitchen, and no cover.</p>
           <p class="kt-p">The bar area at Señor Tequila's opens at 3 on weekdays and 11 on weekends, next to Topgolf on Century Boulevard in Germantown. It seats 108 across sixteen four-top tables, two 12-seat long tables and a 20-seat counter, with free parking at the door and on all sides of the building.</p>
           <p class="kt-p">Last call is 15 minutes before we close: 9:45 Monday to Wednesday and Sunday, 11:45 Thursday, 12:45 Friday and Saturday. The kitchen serves the full menu until close Sunday through Thursday. On Friday and Saturday the full menu runs until midnight, then the <a href="/late-night">late night menu</a> until 1 AM.</p>
           <div class="kt-ctas">
@@ -134,7 +134,7 @@ const ld = [
         <div>
           <div class="kt-eyebrow">Made in this kitchen</div>
           <h2 class="kt-h2">What's behind the bar</h2>
-          <p class="kt-p">The margaritas run on nectars made in this kitchen: tamarindo, jamaica and jalapeño are cooked and strained here, not poured from a jug. Even the chamoy is made in our kitchen. The house margarita comes in 14 oz, 18 oz and the 56 oz Big Mami, on the rocks or frozen, in lime, mango, strawberry, guava, blackberry or passion fruit. Rims are salt, sugar, or house-made chamoy and Tajín.</p>
+          <p class="kt-p">The margaritas run on pulps made in this kitchen: tamarindo, jamaica and jalapeño are cooked and strained here, not poured from a jug. Even the chamoy is made in our kitchen. The house margarita comes in 14 oz, 18 oz and the 56 oz Big Mami, on the rocks or frozen, in lime, mango, strawberry, guava, blackberry or passion fruit. Rims are salt, sugar, or house-made chamoy and Tajín.</p>
         </div>
         <Photo id="margaritas" ratio="4 / 3" />
       </div>
@@ -202,9 +202,9 @@ const ld = [
   <!-- 7. who runs it: the owners, two review cards -->
   <section data-screen-label="Who runs it" data-band="raise" class="kt-sec">
     <div class="kt-wrap">
-      <div class="kt-eyebrow">Family-owned since 2002</div>
+      <div class="kt-eyebrow">Family-owned since 2003</div>
       <h2 class="kt-h2">Who runs it</h2>
-      <p class="kt-p">Señor Tequila's is owned by brothers Roberto and Alex Rivas, family-owned since 2002 and on Century Boulevard since 2015. Google has it at {RATING} stars from {moreThan(business.reviews.total)} reviews.</p>
+      <p class="kt-p">Señor Tequila's is owned by brothers Roberto and Alex Rivas, family-owned since 2003 and in Germantown since 2015. Google has it at {RATING} stars from {moreThan(business.reviews.total)} reviews.</p>
       <div class="kt-reviews">
         {REVIEWS.map((r) => <ReviewCard review={r} />)}
       </div>
@@ -240,7 +240,7 @@ const ld = [
       <div class="kt-eyebrow">More from the bar</div>
       <ul class="kt-routes">
         <li><a class="kt-route" href="/tequila-bar"><span class="kt-route-k">Tequila and mezcal</span><span class="kt-route-t">Tequila &amp; Mezcal</span><span class="kt-route-go">See the list</span></a></li>
-        <li><a class="kt-route" href="/margaritas"><span class="kt-route-k">House-made nectars</span><span class="kt-route-t">Margaritas</span><span class="kt-route-go">See the margaritas</span></a></li>
+        <li><a class="kt-route" href="/margaritas"><span class="kt-route-k">House-made pulps</span><span class="kt-route-t">Margaritas</span><span class="kt-route-go">See the margaritas</span></a></li>
         <li><a class="kt-route" href="/happy-hour"><span class="kt-route-k">Monday to Friday, 3 to 6</span><span class="kt-route-t">Happy Hour</span><span class="kt-route-go">See happy hour</span></a></li>
         <li><a class="kt-route" href="/game-day"><span class="kt-route-k">What is on</span><span class="kt-route-t">Game Day</span><span class="kt-route-go">See the schedule</span></a></li>
       </ul>

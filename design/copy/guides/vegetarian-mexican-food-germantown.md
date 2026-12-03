@@ -59,7 +59,7 @@ There is no vegan menu, and some answers depend on how a dish is prepared, so as
 
 ## How we cook
 
-Señor Tequila's is owned by brothers Roberto and Alex Rivas, family-owned since 2002 and on Century Boulevard in Germantown since 2015. Tortillas are pressed in-house and the desserts are made here. Google has the restaurant at 4.6 stars from more than 5,700 reviews.
+Señor Tequila's is owned by brothers Roberto and Alex Rivas, family-owned since 2003 and in Germantown since 2015. Tortillas are made in-house and the desserts are made here. Google has the restaurant at 4.6 stars from more than 5,700 reviews.
 
 ## Vegetarian questions
 
