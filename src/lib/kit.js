@@ -39,6 +39,7 @@ export const PHOTOS = {
   cheesePull: { src: '/images/4027f5f63b179fad.jpg', w: 573, h: 860, alt: 'A guest pulling apart a quesadilla, the melted cheese stretching between the two halves' },
   tortillaGriddle: { src: '/images/9120a505c92f1281.jpg', w: 860, h: 574, alt: 'Two cooks making corn tortillas on the griddle in the kitchen' },
   brothers: { src: '/images/site/brothers.jpg', w: 1600, h: 1600, s: true, alt: 'Two men in the restaurant\'s shirt and apron talking and laughing in front of a painted mural' },
+  alex: { src: '/images/site/brother-alex.webp', w: 920, h: 1446, alt: 'Alex Rivas, who runs the kitchen, holding a plated dessert in the dining room' },
   cincoTacos: { src: '/images/dishes/tacos-cinco-mamalones.jpg', w: 1579, h: 1201, s: true, alt: 'Five street tacos with different fillings around a bowl of green salsa, with lime wedges' },
 };
 export const photoSrcset = (p) => (p.s ? `${p.src.replace(/\.(jpg|webp)$/, '-800.webp')} 800w, ${p.src} ${p.w}w` : undefined);
