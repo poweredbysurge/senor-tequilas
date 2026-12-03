@@ -31,11 +31,12 @@ project and the code in `src/` is the source of truth, not the board.
 
 ## Pages built from the page templates
 
-`/bar`, `/valentines-day`, `/mexican-restaurant-clarksburg-md` and `/catering/cost` are laid out
+`/bar`, `/valentines-day`, `/mexican-restaurant-clarksburg-md`, `/catering/cost`, `/easter`,
+`/family-friendly` and `/restaurante-mexicano-germantown-md` are laid out
 with the section kit: `src/components/kit/` for the look (classes prefixed `kt-`, 18px body
 copy, the cream band as the one contrast band) and `src/lib/kit.js` for the photographs, each
 with its one alt text, the breadcrumb and `Service` schema and the checked review excerpts. A
-new templated page starts from one of those four. `node scripts/check-nov16.mjs` measures them
+new templated page starts from one of those. `node scripts/check-nov16.mjs` measures them
 at 360, 390, 768 and 1440 after a build. See DESIGN-DEBT.md entry 166.
 
 ## Pages
@@ -67,14 +68,18 @@ at 360, 390, 768 and 1440 after a build. See DESIGN-DEBT.md entry 166.
 | The Bar: Germantown's Mexican Cantina | `/bar` |
 | Valentine's Day Dinner in Germantown, MD: Sunday, February 14, 2027 | `/valentines-day` |
 | How Much Does Taco Catering Cost in Germantown, MD? | `/catering/cost` |
+| Easter Sunday Dinner in Germantown, MD: March 28, 2027 | `/easter` |
+| Family-Friendly Restaurant in Germantown, MD | `/family-friendly` |
+| Restaurante Mexicano en Germantown, MD (Spanish, `lang="es"`) | `/restaurante-mexicano-germantown-md` |
 
 Plus two generated routes: `src/pages/sitemap.xml.js` and `src/pages/robots.txt.js`.
 
 "Germantown" may appear inside an H1 only on `/happy-hour`, `/mexican-restaurant-gaithersburg-md`,
 the seasonal and dish landing pages (`/new-years-eve`, `/birria-ramen`, `/friendsgiving` and
-`/valentines-day`), `/bar` and `/catering/cost` (client-approved H1s, entry 166), and
+`/valentines-day`), `/bar`, `/catering/cost` (client-approved H1s, entry 166), `/easter`,
+`/family-friendly` and `/restaurante-mexicano-germantown-md` (client-approved H1s, entry 171), and
 `/guides` and every guide under it (`/guides/<slug>`). Any other page keeps it out of the H1. See
-DESIGN-DEBT.md entries 137, 146 and 166.
+DESIGN-DEBT.md entries 137, 146, 166 and 171.
 
 ## SEO
 

@@ -5229,3 +5229,18 @@ Source: `ST-MenuDesign-Nov 17 2.23PM.pdf`, the new printed menu. Item-by-item co
 - **/la-dulceria:** Tres Leches gets sliced strawberries, the three-dessert deal is in the intro, and the coffee band lists espresso, cappuccino, latte and Americano (café de olla and cortado are not on the new menu).
 - **Kept on purpose:** Baby Maker on /valentines-day (seasonal), pozole on /new-years-eve and /friendsgiving (seasonal take-home).
 - **New photos** from Mario's 2026 shoots, square 320 / 640 / 1254 webp in `public/images/site/`: `dish-pollos-divorciados`, `drink-top-shelf-long-island`, `drink-cuban-mojito`, `drink-cantarito-exotico`. Moscow Mule uses the existing copper-mug photo. No photo yet (labeled placeholder): Tacos de Carne Asada, Coffee, Bottled Drinks, Vino.
+
+## 171. The 16 December batch: /easter, /family-friendly, the Spanish page, /margaritas refresh and a fact sync, 3 December
+
+Built on branch `preview/dec16-batch` from the approved copy, not merged to main until Mario says "merge".
+
+- **New pages (kit layout, entry 166):** `/easter` (HeroSplit, mariachi photo), `/family-friendly` (HeroSplit, kids-at-the-table photo), `/restaurante-mexicano-germantown-md` (HeroStats over the bar photo, without the stat bar). Schema on all three: `Service` + `FAQPage` + `BreadcrumbList`. No `AggregateRating`, no `Event`.
+- **Spanish page.** `Base.astro` takes a `lang` prop: `<html lang="es">`, `og:locale` es_US, and the header, mobile menu and footer are wrapped in `lang="en"` because they stay English. Schema carries `inLanguage: "es"` (`crumbLd`, `serviceLd`, `faqLd` take an optional language). `ReviewCard` has a Spanish label ("Reseña de Google · mayo de 2026", `reviewMonthEs` in `src/lib/reviews.js`). `Crumbs` takes an aria `label` ("Ruta de navegación"). No hreflang: there is no English twin. Reviews keep their own spelling.
+- **Reviews.** Six quotes from the copy added to `reviews.json` word for word, `hidden: true` (not on the homepage wall), month-only dates and `rating: null` because the star count was not in the source. `ReviewCard` hides the stars row when `rating` is null.
+- **/margaritas.** New "National Margarita Day" section above the margarita list, and a "Margarita questions" FAQ (3) with `FAQPage` JSON-LD. The page had no FAQ before. Title, meta and H1 unchanged.
+- **Inbound links.** Easter: homepage upcoming events slide (hides after 2027-03-29), /private-parties, the vegetarian guide's Lent section. Family: homepage Visit section, /menu kids heading, the Clarksburg "kid-friendly" FAQ. Spanish: footer "Español" (Visit column), /our-story.
+- **New photos:** `mariachi-group-2026` (1350x1800), `kids-at-the-table` (1600x900), plus `-800.webp` for those and for `brothers` and `celebration-cake`. "Photo requested": the Easter big family table, the family-friendly kids' meal plate. No photo of a quesabirria being dipped exists; the quesabirria-with-consommé photo stands in.
+- **Fact sync (site-wide):** since 2002 → 2003; "on Century Boulevard since 2015" → "in Germantown since 2015"; two for one / 2-for-1 → "buy one, get one free" ("Buy One, Get One Free" in headings, sizes kept); house nectar(s) → pulp(s) (agave nectar untouched); "pressed in-house / pressed here" → "made in-house / made here". "Pressed that morning / daily / by hand" left as is.
+- **Big Mami stays 56 oz** (entry 170). The approved copy said 54; the new pages use 56.
+- **Big Mami on Mondays:** included every Monday (/bar, approved Nov 19); only National Margarita Day leaves it out, which is what the new /margaritas copy says.
+- **Open for Mario:** /margaritas lists Pomegranate as a house pulp, the new copy lists only tamarindo, jamaica and jalapeño. Not changed.
