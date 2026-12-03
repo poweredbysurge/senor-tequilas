@@ -1,0 +1,244 @@
+---
+import Base from '../layouts/Base.astro';
+import Header5 from '../components/Header5.astro';
+import Footer2 from '../components/Footer2.astro';
+import Faq from '../components/seasonal/Faq.astro';
+import Kit from '../components/kit/Kit.astro';
+import Crumbs from '../components/kit/Crumbs.astro';
+import Photo from '../components/kit/Photo.astro';
+import ReviewCard from '../components/kit/ReviewCard.astro';
+import business from '../data/business.json';
+import { PHONE_HREF, assertFacts, faqLd } from '../lib/authored.js';
+import { PHOTOS, photoSrcset, HERO_SIZES, masDe, RATING, MAPS_URL, ADDRESS_LINE, PHONE_PAREN, HOURS_NOV16, reviewExcerpt, crumbLd, serviceLd } from '../lib/kit.js';
+
+/*
+  /restaurante-mexicano-germantown-md: the Spanish page, a service page on PAGE-TEMPLATES.md
+  blueprint 4.1, written in Spanish. Copy is verbatim from the Dec 16 to Jan 15 batch (final copy
+  of Dec 3, 2026). Roberto, the owner, edited the Spanish himself: do not run it through any
+  rewrite. The two Spanish reviews are quoted exactly as the guests wrote them, typos included.
+
+  lang="es" on the document (Base `lang`), with the shared nav, mobile menu and footer kept in
+  English under lang="en". Schema carries inLanguage "es". No hreflang: this is not a translation
+  of one English page.
+
+  Hero: HeroStats (the bar area on a game night behind the copy). Its three-fact bar is left out
+  because the copy has no three hero facts that are not already the hours table's or the week
+  table's (template rules 14 and 17); the trust line sits under the buttons instead.
+*/
+const PAGE = '/restaurante-mexicano-germantown-md';
+assertFacts(PAGE, { street: '20021 Century Blvd', phone: '301-569-4574', hours: HOURS_NOV16 });
+
+const CRUMBS = [{ name: 'Inicio', href: '/' }, { name: 'Restaurante mexicano', href: PAGE }];
+const HERO = PHOTOS.barFull;
+const R_MAMA = reviewExcerpt('Pamela Vasquez', 'Excelente atención, Pedi un asiento preferencial para mi hijo y nos dieron la acomodación sin ningún inconveniente, La atención de primera, La comida estaba del top');
+const R_BDAY = reviewExcerpt('Gaby Jordan', 'Un lugar muy bonito agradable Joni nuestro mesero nos brindo un exelente servicio vinimos a Celebrar el primer añito de mi hijo muy agradecida');
+
+const HOURS = [
+  { d: 'Lunes a miércoles', h: '3 PM a 10 PM' },
+  { d: 'Jueves', h: '3 PM a medianoche' },
+  { d: 'Viernes', h: '3 PM a 1 AM' },
+  { d: 'Sábado', h: '11 AM a 1 AM' },
+  { d: 'Domingo', h: '11 AM a 10 PM' },
+];
+
+const DISHES = [
+  { k: 'Fajitas y molcajetes', w: 'Para compartir. La Fajita Mazatlán trae res, pollo y camarón en el mismo plato hirviendo, estilo parrillada.' },
+  { k: 'Enchiladas de Mole', w: 'Bañadas en mole poblano. Si lo pides, te damos a probar el mole primero.' },
+  { k: 'Tacos de Quesabirria', w: 'Tres tacos con doble tortilla de maíz, rellenos de birria de res cocida por ocho horas, con su consomé para remojar.' },
+  { k: 'Birria Ramen', w: 'La misma birria, servida sobre fideos.' },
+  { k: 'Cinco Mamalones', w: 'Cinco tacos en un plato: asada, pollo, chorizo, carnitas y al pastor.' },
+  { k: 'Pozole y tamales', w: 'Pozole en taza o en plato hondo, y tamales de pollo, dos por orden.' },
+  { k: 'Postres', w: 'Churros con chocolate y caramelo, flan y tres leches.' },
+];
+
+const NIGHTS = [
+  { k: 'Lunes', w: 'Compra una margarita de la casa en las rocas y recibe otra gratis: limón, fresa o mango' },
+  { k: 'Martes', w: 'Bingo gratis con premios, de 8 PM a 10 PM' },
+  { k: 'Miércoles', w: 'Lotería gratis con premios, de 8 PM a 10 PM' },
+  { k: 'Jueves', w: 'Karaoke con DJ Willy, de 7:30 PM a medianoche' },
+  { k: 'Viernes y sábado', w: 'DJ en vivo de 9 PM a 1 AM. El área del bar es para mayores de 21 después de las 9 PM' },
+  { k: 'Domingo', w: 'Mariachi en vivo de 6:30 a 9:30' },
+];
+
+const FAQ = [
+  { q: "¿Dónde está Señor Tequila's?",
+    a: `En ${ADDRESS_LINE}, junto a Topgolf, saliendo de la I-270. El estacionamiento es gratis, en la puerta y alrededor del edificio. Abrimos a las 3 PM de la tarde de lunes a viernes y a las 11 AM de la mañana sábado y domingo.` },
+  { q: '¿Aceptan reservaciones?',
+    a: `Sí, para los comedores. Puedes reservar en línea hasta para doce personas. Si son más de doce, llama al ${PHONE_PAREN}. El área del bar no se reserva: es por orden de llegada. Reservar es gratis. Para cambiar o cancelar, usa el enlace de tu confirmación o llámanos.`,
+    link: { text: 'reservar en línea', href: business.reserveUrl } },
+  { q: '¿Hay mariachi?',
+    a: 'Sí. Todos los domingos hay mariachi en vivo en el comedor, de 6:30 a 9:30 de la noche. Si alguien cumple años, avísale a tu mesero y le tocan Las Mañanitas.' },
+  { q: '¿Pasan los partidos de México?',
+    a: 'Sí. Los partidos de México y de la Liga MX se ven en el área del bar, que tiene 108 lugares y más de 13 pantallas. El área del bar no se reserva, así que llega antes del inicio, porque se llena.' },
+  { q: '¿Tienen menú para niños?',
+    a: "Sí. Se llama Pa' los Niños: hamburguesa con queso, nuggets de pollo, quesadilla de pollo y mac and cheese, con arroz y frijoles o papas fritas." },
+  { q: '¿Hablan español?',
+    a: 'Sí. Nuestro personal te atiende en español.' },
+];
+
+const ld = [
+  serviceLd({ url: PAGE, name: 'Restaurante mexicano en Germantown, MD', serviceType: 'Restaurante mexicano', description: 'Restaurante mexicano en Germantown, MD: tortillas hechas en casa, birria de ocho horas, margaritas y mariachi en vivo los domingos.', inLanguage: 'es' }),
+  crumbLd(CRUMBS, 'es'),
+  faqLd(FAQ, 'es'),
+];
+---
+<Base lang="es" title="Restaurante Mexicano en Germantown, MD | Señor Tequila's" description="Restaurante mexicano en Germantown, MD: tortillas hechas en casa, birria de ocho horas, margaritas y mariachi en vivo los domingos. Reserva tu mesa hoy." canonical="https://senortequilas.com/restaurante-mexicano-germantown-md" ogImage={HERO.src} shareImage={{ src: HERO.src, w: HERO.w, h: HERO.h }} route={PAGE}>
+<div class="kt">
+  <Kit />
+  <div lang="en" style="display: contents;"><Header5 /></div>
+
+  <!-- 1. hero: HeroStats, without the stat bar (see the note above) -->
+  <section data-screen-label="Restaurante mexicano hero" data-hero="stats" class="kt-hero">
+    <figure class="kt-hero-bg">
+      <img src={HERO.src} srcset={photoSrcset(HERO)} sizes={HERO_SIZES.stats} alt={HERO.alt} width={HERO.w} height={HERO.h} loading="eager" fetchpriority="high" decoding="async" />
+    </figure>
+    <div class="kt-hero-in">
+      <Crumbs items={CRUMBS} label="Ruta de navegación" />
+      <div class="kt-hero-copy">
+        <div class="kt-eyebrow">Se habla español</div>
+        <h1 class="kt-h1">Restaurante Mexicano en Germantown, MD</h1>
+        <p class="kt-sub">Tortillas hechas en casa, birria cocida ocho horas y mariachi en vivo los domingos, a un lado de Topgolf.</p>
+        <p class="kt-p">Señor Tequila's es un restaurante mexicano y cantina localizado en {business.streetAddress}, Germantown, junto a Topgolf. Es de los hermanos Roberto y Alex Rivas y está en Germantown, Maryland desde el 2015. El estacionamiento es gratis, hay mucho alrededor del edificio.</p>
+        <p class="kt-p">Si buscas comida mexicana cerca de ti y quieres que sepa a casa, empieza por las tortillas: aquí se hacen frescas todos los días.</p>
+        <p class="kt-p">Hasta recientemente, nuestra página estaba solo en inglés. Ahora puedes mandarle esta a tu familiar, a tu mamá, tu amigo, tu compañero y hasta a tu abuelita, para que vea qué va a pedir antes de llegar.</p>
+        <div class="kt-ctas">
+          <a href={business.reserveUrl} target="_blank" rel="noopener" class="kt-btn">Reservar una mesa</a>
+          <a href="/menu" class="kt-btn is-ghost">Ver el menú</a>
+        </div>
+        <p class="kt-trust"><b aria-hidden="true">★★★★★</b><span>{RATING} estrellas en Google, con {masDe(business.reviews.total)} reseñas.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. horario: the hours table beside the tortilla griddle -->
+  <section id="horario" data-screen-label="Horario" class="kt-sec">
+    <div class="kt-wrap">
+      <div class="kt-split">
+        <div>
+          <h2 class="kt-h2">Horario: Abrimos a las 3 PM entre semana y a las 11 AM el fin de semana</h2>
+          <div class="kt-table">
+            <table>
+              <thead><tr><th scope="col">Día</th><th scope="col">Horario</th></tr></thead>
+              <tbody>
+                {HOURS.map((h) => <tr><th scope="row">{h.d}</th><td>{h.h}</td></tr>)}
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <Photo id="tortillaGriddle" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. qué pedir: a fact list on the cream band, the quesabirria beside it -->
+  <section id="que-pedir" data-screen-label="Qué pedir" data-band="cream" class="kt-sec">
+    <div class="kt-wrap">
+      <h2 class="kt-h2">Qué pedir</h2>
+      <div class="kt-split is-top">
+        <dl class="kt-facts">
+          {DISHES.map((d) => <div class="kt-fact"><dt>{d.k}</dt><dd>{d.w}</dd></div>)}
+        </dl>
+        <div>
+          <Photo id="quesabirria" />
+          <p class="kt-p">Las aguas frescas de horchata y jamaica se hacen en casa. El menú completo está en la <a href="/menu">página del menú</a>, aunque por el momento está en inglés.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. la cantina -->
+  <section id="cantina" data-screen-label="La cantina" class="kt-sec">
+    <div class="kt-wrap">
+      <h2 class="kt-h2">La cantina</h2>
+      <p class="kt-p">Las margaritas llevan pulpas que hacemos aquí en casa, por ejemplo: tamarindo, jamaica y jalapeño. Vienen en tres tamaños, 14 oz, 18 oz y hasta la Big Mami de 54 onzas. La michelada se prepara con una mezcla que hacemos en casa y le agregamos la cerveza que tú escojas y lleva una banderilla de tamarindo. El Cantarito se sirve en un jarrito de barro que después de tu visita te lo llevas a casa.</p>
+      <p class="kt-p">De barril hay Modelo, Miller Lite, una hazy IPA, Dos Equis Amber, Pacifico y una de temporada. La lista de tequilas y mezcales está en la <a href="/tequila-bar">página del tequila bar</a>.</p>
+      <p class="kt-p">El happy hour es de lunes a viernes, de 3 PM a 6 PM, solo en el área del bar: margarita de la casa a $6.</p>
+    </div>
+  </section>
+
+  <!-- 5. cada noche: the week table, then the copy and a review beside the mariachi -->
+  <section id="cada-noche" data-screen-label="Qué hay cada noche" data-band="raise" class="kt-sec">
+    <div class="kt-wrap">
+      <h2 class="kt-h2">Qué hay cada noche</h2>
+      <div class="kt-table">
+        <table>
+          <thead><tr><th scope="col">Noche</th><th scope="col">En Señor Tequila's</th></tr></thead>
+          <tbody>
+            {NIGHTS.map((n) => <tr><th scope="row">{n.k}</th><td>{n.w}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+      <div class="kt-split is-flip" style="margin-top: clamp(48px, 6vw, 80px);">
+        <div>
+          <p class="kt-p">Los comedores son para todas las edades todas las noches. Una mamá lo contó así:</p>
+          <ReviewCard review={R_MAMA} lang="es" />
+        </div>
+        <Photo id="mariachiGroup" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. México y la Liga MX -->
+  <section id="futbol" data-screen-label="México y la Liga MX" class="kt-sec">
+    <div class="kt-wrap">
+      <h2 class="kt-h2">Dónde ver a México y la Liga MX</h2>
+      <p class="kt-p">Los partidos de México llenan el bar antes del silbatazo, así que llega temprano. También pasamos la Liga MX, la Champions League, partidos internacionales y todos los partidos de la NFL, en más de 13 pantallas. La <a href="/game-day">página de game day</a> dice qué se juega hoy.</p>
+    </div>
+  </section>
+
+  <!-- 7. fiestas: the copy, one review card, then catering -->
+  <section id="fiestas" data-screen-label="Fiestas y catering" data-band="raise" class="kt-sec">
+    <div class="kt-wrap">
+      <div class="kt-split is-top">
+        <div>
+          <h2 class="kt-h2">Fiestas, quinceañeras y catering</h2>
+          <p class="kt-p">Tenemos cuatro salones privados para grupos desde 12 personas. Hacemos <a href="/private-parties/quinceaneras-celebrations">quinceañeras</a>, bautizos, primeras comuniones, cumpleaños y fiestas de empresa. Una familia celebró aquí un primer cumpleaños:</p>
+          <ReviewCard review={R_BDAY} lang="es" />
+        </div>
+        <div>
+          <p class="kt-p">El catering empieza desde $22 por persona para la barra de tacos y desde $26 para el buffet de fajitas. La entrega cuesta $30 hasta 20 millas de Germantown y pedimos 48 horas de aviso. Los detalles están en la <a href="/catering/cost">página de precios de catering</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. quiénes somos -->
+  <section data-screen-label="Quiénes somos" class="kt-sec">
+    <div class="kt-wrap">
+      <div class="kt-split">
+        <div>
+          <h2 class="kt-h2">Quiénes somos</h2>
+          <p class="kt-p">Somos un restaurante de familia desde 2003, de los hermanos Roberto y Alex Rivas. Alex lleva la cocina y Roberto el salón. Las tortillas se hacen en casa y la birria se cuece ocho horas. En Google tenemos {RATING} estrellas con {masDe(business.reviews.total)} reseñas.</p>
+        </div>
+        <Photo id="brothers" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. FAQ -->
+  <section id="preguntas" data-screen-label="Preguntas frecuentes" data-band="raise" class="kt-sec">
+    <div class="kt-wrap">
+      <div class="kt-faq-grid">
+        <div class="kt-faq-head"><h2 class="kt-h2">Preguntas frecuentes</h2></div>
+        <Faq items={FAQ} variant="rule" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. the closing band -->
+  <section id="ven-a-comer" data-screen-label="Ven a comer" class="kt-cta">
+    <div class="kt-wrap">
+      <h2 class="kt-h2">Ven a comer</h2>
+      <p class="kt-p">{business.name}, {ADDRESS_LINE}. <a href={PHONE_HREF} class="kt-tel">{PHONE_PAREN}</a>.</p>
+      <div class="kt-ctas">
+        <a href={business.reserveUrl} target="_blank" rel="noopener" class="kt-btn">Reservar una mesa</a>
+        <a href={MAPS_URL} target="_blank" rel="noopener" class="kt-btn is-ghost">Cómo llegar</a>
+      </div>
+    </div>
+  </section>
+
+  {ld.map((x) => <script type="application/ld+json" set:html={JSON.stringify(x)} />)}
+
+  <div lang="en" style="display: contents;"><Footer2 /></div>
+</div>
+</Base>
