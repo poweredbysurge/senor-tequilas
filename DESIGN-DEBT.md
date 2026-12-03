@@ -5244,3 +5244,13 @@ Built on branch `preview/dec16-batch` from the approved copy, not merged to main
 - **Big Mami stays 56 oz** (entry 170). The approved copy said 54; the new pages use 56.
 - **Big Mami on Mondays:** included every Monday (/bar, approved Nov 19); only National Margarita Day leaves it out, which is what the new /margaritas copy says.
 - **Open for Mario:** /margaritas lists Pomegranate as a house pulp, the new copy lists only tamarindo, jamaica and jalapeño. Not changed.
+## 172. Menu photo set ("Manu Link Tree Final Changes"), 3 December
+
+13 new photos from the client shoot, in `workspace/clients/senor-tequilas/design/photos/Manu Link Tree Final Changes/`. Each is a square webp at 320 / 640 / 1254 (`-640`, `-lg`), framed on the drink or plate and padded with the photo's own edge pixels where the original was tall or wide. Images are served `max-age=0, must-revalidate`, so files replaced in place show the new photo straight away.
+
+- **Replaced in place (same file names, every page using them updates):** `dish-carne-asada`, `drink-espresso-martini`, `drink-mezcalita`, `drink-sangria`, `drink-virgin-mangonada`, `drink-virgin-mojito`, `drinks/michelada.webp` (600 square, /birria-ramen and the birria ramen guide).
+- **New files filling dashed placeholders on /menu:** `dish-sope` (2 Sopes, 1 Sope), `drink-fresa-milkshake` (Malteadas Deluxe), `drink-tornado` (Tornado, also the mobile dish sheet in Base.astro), `drink-michelada` (Michelada), `drink-paloma` (Paloma), and `dish-tacos-carne-asada` in the empty "PHOTO" slot. Those thumbnails now open the full photo like the others.
+- **/bar carousel:** Paloma and Michelada cards added (menu descriptions), as the carousel's own note requested.
+- **Alt text** rewritten where the new photo shows something different: Carne Asada, Virgin Mangoneada, Mezcalita (/menu and /bar), Red sangria (/bar), Michelada (/birria-ramen, guide).
+- **Not used:** `Virgin piña colada .png`. /menu has one combined item, "Virgin Piña Colada, Daiquiri or Mojito", which keeps the virgin mojito photo.
+- Old placeholder files (`dishes/tornado.jpg`, `dishes/sopes.jpg`, `dishes/oreo-milkshake.jpg`, `5c21c70f06988a24.jpg`, `93308125b1ba716f.jpg`) are no longer referenced; left in `public/` so old image links still resolve.

@@ -40,19 +40,19 @@ const WEEK = [
 // The cocktail carousel (Mario, 19 November): every card has its own photograph. Cantarito and
 // Red sangria carry the approved copy's sentences; the others are drinks from /menu, with the
 // menu's own descriptions, chosen for range (mezcal, frozen, tequila, a mojito, a martini). The
-// Oaxaca Old Fashioned, the Paloma and the michelada have no photograph of their own, so their
-// approved sentences stay in the paragraph above the carousel. Requested: an Oaxaca Old
-// Fashioned in its smoking box, a Paloma and a michelada, to give each its card.
+// Oaxaca Old Fashioned has no photograph of its own, so its approved sentence stays in the
+// paragraph above the carousel (requested: one in its smoking box). The Paloma and the michelada
+// got their cards from the 3 December photo set, with the /menu descriptions.
 const S = (n) => ({ src: `/images/site/${n}-640.webp`, w: 640, h: 640 });
 const COCKTAILS = [
   { title: 'Cantarito', kicker: 'Clay cup to keep', text: 'The Cantarito comes in a handmade clay cup that goes home with you.',
     img: { src: '/images/dishes/cantarito.jpg', srcset: '/images/dishes/cantarito-800.webp 800w, /images/dishes/cantarito.jpg 1024w', w: 1024, h: 1536, alt: 'A bartender garnishing three Cantaritos in painted clay cups with chili-salt rims and citrus' } },
   { title: 'Mezcalita', kicker: 'Mezcal', text: 'Ilegal Joven mezcal, Grand Marnier, dry curaçao, house mix and OJ.',
-    img: { ...S('drink-mezcalita'), alt: 'A Mezcalita on the rocks in a sugar-rimmed glass with a dried orange wheel on top' } },
+    img: { ...S('drink-mezcalita'), alt: 'A Mezcalita on the rocks with a chili-salt rim and a charred orange slice' } },
   { title: 'Mangoneada', kicker: 'Frozen', text: 'Mango frozen margarita, chamoy, Tajín, a paleta and a tamarindo straw.',
     img: { ...S('drink-mangonada'), alt: 'A frozen mango Mangoneada streaked with chamoy, a tamarind straw and a mango lollipop across the rim' } },
   { title: 'Red sangria', kicker: 'Made in-house', text: 'Our house-made red sangria, in 14 oz. or 18 oz.',
-    img: { ...S('drink-sangria'), alt: 'Red sangria in a stemmed wine glass with orange slices, diced fruit and a cinnamon stick' } },
+    img: { ...S('drink-sangria'), alt: 'Red sangria in a stemmed wine glass with an orange wheel, a cherry and diced fruit' } },
   { title: 'Tamarindo Margarita', kicker: 'House pulp', text: 'Espolón Blanco, triple sec, our signature house mix and rich, house-made tamarindo pulp.',
     img: { src: '/images/site/margarita-tamarindo.webp', w: 800, h: 600, alt: 'A tamarindo margarita with a thick chili-salt rim and cucumber ribbons on top' } },
   { title: 'Top-Shelf Reposado Margarita', kicker: 'Reposado', text: 'Don Julio Reposado, Grand Marnier, dry curaçao, house mix and OJ.',
@@ -69,6 +69,10 @@ const COCKTAILS = [
     img: { src: '/images/site/margarita-jalapeno.webp', w: 663, h: 497, alt: 'Jalapeño margaritas in three sizes with chili-salt rims and fresh jalapeño slices' } },
   { title: 'Espresso Martini', kicker: 'After dinner', text: "Grey Goose vodka, espresso and coffee liqueur.",
     img: { ...S('drink-espresso-martini'), alt: 'An espresso martini in a coupe with a creamy foam top and three coffee beans' } },
+  { title: 'Paloma', kicker: 'Reposado', text: '16 oz. 1800 Reposado, Squirt and lime juice.',
+    img: { ...S('drink-paloma'), alt: 'A Paloma in a tall glass with a chili-salt rim and a grapefruit wedge' } },
+  { title: 'Michelada', kicker: 'Cerveza', text: '25 oz. Bottle or draft of your choice, lime juice, michelada mix and a banderilla de tamarindo.',
+    img: { ...S('drink-michelada'), alt: 'A michelada in a glass mug with a chili-salt rim, a tamarind stick and a lime wheel' } },
 ];
 
 const REVIEWS = [
