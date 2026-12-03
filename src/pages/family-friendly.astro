@@ -77,9 +77,9 @@ const ld = [
           </div>
           <p class="kt-trust"><b aria-hidden="true">★★★★★</b><span>{RATING} stars from {moreThan(business.reviews.total)} Google reviews.</span></p>
         </div>
-        <figure class="kt-hero-photo">
-          <div class="kt-frame" style={`aspect-ratio: ${HERO.w} / ${HERO.h};`}>
-            <img src={HERO.src} srcset={photoSrcset(HERO)} sizes={HERO_SIZES.split} alt={HERO.alt} width={HERO.w} height={HERO.h} loading="eager" fetchpriority="high" decoding="async" style="object-position: 55% 40%;" />
+        <figure class="kt-hero-photo" style="align-self: center;">
+          <div class="kt-frame" style={`aspect-ratio: ${HERO.w} / ${HERO.h}; height: auto;`}>
+            <img src={HERO.src} srcset={photoSrcset(HERO)} sizes={HERO_SIZES.split} alt={HERO.alt} width={HERO.w} height={HERO.h} loading="eager" fetchpriority="high" decoding="async" style="object-position: 50% 50%;" />
           </div>
         </figure>
       </div>
@@ -118,7 +118,7 @@ const ld = [
           <ReviewCard review={R_GRAN} />
           <p class="kt-p">The bar area is all ages too, except Friday and Saturday after 9 PM, when it goes 21 and over and anyone under 21 moves to a dining room by 10 PM.</p>
         </div>
-        <Photo id="mariachiGroup" />
+        <Photo id="mexicanRoom" />
       </div>
     </div>
   </section>
@@ -170,7 +170,7 @@ const ld = [
           <h2 class="kt-h2">Who we are</h2>
           <p class="kt-p">Señor Tequila's is owned by brothers Roberto and Alex Rivas, family-owned since 2003 and in Germantown since 2015. Alex runs the kitchen and Roberto runs the room. Google has the restaurant at {RATING} stars from {moreThan(business.reviews.total)} reviews. One location only, in Germantown.</p>
         </div>
-        <Photo id="brothers" />
+        <Photo id="tortillaGriddle" />
       </div>
     </div>
   </section>
