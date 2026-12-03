@@ -5254,3 +5254,7 @@ Built on branch `preview/dec16-batch` from the approved copy, not merged to main
 - **Alt text** rewritten where the new photo shows something different: Carne Asada, Virgin Mangoneada, Mezcalita (/menu and /bar), Red sangria (/bar), Michelada (/birria-ramen, guide).
 - **Not used:** `Virgin piña colada .png`. /menu has one combined item, "Virgin Piña Colada, Daiquiri or Mojito", which keeps the virgin mojito photo.
 - Old placeholder files (`dishes/tornado.jpg`, `dishes/sopes.jpg`, `dishes/oreo-milkshake.jpg`, `5c21c70f06988a24.jpg`, `93308125b1ba716f.jpg`) are no longer referenced; left in `public/` so old image links still resolve.
+
+## 173. Five generated photos on /menu (approved exception), 3 December
+
+Mario approved on 3 December 2026 an exception to the "no AI photos" rule for five generic items only: Cheeseburger and Chicken Nuggets (Pa' los Niños), Coffee and Bottled Drinks (La Dulcería), Vino (Margaritas & Cocktails). Generated in the studio style of the real dish photos. Files in `public/images/dishes/`: `cheeseburger`, `chicken-nuggets`, `coffee`, `bottled-drinks`, `vino`, each as a 1600x1062 `.jpg` and an 800x531 `-800.webp` (thumbnail; the `.jpg` opens full size). **Do not use these files anywhere else, and do not extend the exception to any other dish.** Replace them with real photos when the client has them. "2 Tacos Mañaneros" keeps its PHOTO placeholder.
