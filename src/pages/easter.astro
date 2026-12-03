@@ -1,0 +1,204 @@
+---
+import Base from '../layouts/Base.astro';
+import Header5 from '../components/Header5.astro';
+import Footer2 from '../components/Footer2.astro';
+import Faq from '../components/seasonal/Faq.astro';
+import Kit from '../components/kit/Kit.astro';
+import Crumbs from '../components/kit/Crumbs.astro';
+import Photo from '../components/kit/Photo.astro';
+import ReviewCard from '../components/kit/ReviewCard.astro';
+import business from '../data/business.json';
+import { PHONE_HREF, assertFacts, faqLd } from '../lib/authored.js';
+import { PHOTOS, photoSrcset, HERO_SIZES, moreThan, RATING, ADDRESS_LINE, PHONE_PAREN, HOURS_NOV16, reviewExcerpt, crumbLd, serviceLd } from '../lib/kit.js';
+
+/*
+  /easter, a seasonal service page on PAGE-TEMPLATES.md blueprint 4.1, in the family of
+  /valentines-day and /friendsgiving. Copy is verbatim from the Dec 16 to Jan 15 batch (final copy
+  of Dec 3, 2026, after the client's two rounds). Easter Sunday 2027 is March 28: normal Sunday
+  hours (11 AM to 10 PM, business.json), the regular menu, the Sunday mariachi as usual.
+
+  Hero: HeroSplit with the client's new mariachi photo (rule 15; /valentines-day, its seasonal
+  sibling, is HeroStats). No Event schema, by the brief: Service + FAQPage + BreadcrumbList.
+  Photo requested: a big family table (no such photo yet, so that slot is left out).
+*/
+const PAGE = '/easter';
+assertFacts(PAGE, { street: '20021 Century Blvd', phone: '301-569-4574', hours: HOURS_NOV16 });
+
+const CRUMBS = [{ name: 'Home', href: '/' }, { name: 'Easter Sunday', href: PAGE }];
+const HERO = PHOTOS.mariachiGroup;
+const R_TACOS = reviewExcerpt('Rabiya Dar Abbasi', 'I got the quesabirria tacos which were fantastic.');
+const R_DIET = reviewExcerpt('Emerson Perper', 'easily accomodated the dietary restriction requests we made.');
+const R_GROUP = reviewExcerpt('Family Harris', 'What a great time! Great food! A fun atmosphere. And Excellent service.');
+
+const HOURS = [
+  { t: '11 AM', w: 'Doors open with the regular menu. A table right after church? Why not!' },
+  { t: '6:30 PM', w: 'Live mariachi starts in the dining room' },
+  { t: '9:30 PM', w: 'The mariachi finishes' },
+  { t: '10 PM', w: 'Close' },
+];
+
+const FAQ = [
+  { q: 'Are you open on Easter Sunday?',
+    a: 'Yes. Easter Sunday is March 28, 2027, and we are open from 11 AM to 10 PM. That is early enough for lunch after a morning service and late enough for dinner with the mariachi, who start at 6:30 PM.' },
+  { q: 'Do you serve Easter brunch?',
+    a: 'There is no separate brunch menu. We open at 11 AM with the regular menu, so lunch right after church works. Saturday and Sunday are the two days we open at 11 AM. The rest of the week the doors open at 3 PM. Dinner on Easter runs until 10 PM.' },
+  { q: 'Do I need a reservation for Easter?',
+    a: `Yes, book ahead, and sooner for a big table. Reserve online for up to twelve. For more than twelve, call ${PHONE_PAREN} and we will set the table up in one of the dining rooms, which seat 112, 96 and 48. Reserving a table is free. To change or cancel, use the link in your confirmation text or email, or call us.`,
+    link: { text: 'Reserve online', href: business.reserveUrl } },
+  { q: 'What can we eat on Good Friday if we are not eating meat?',
+    a: "Good Friday is March 26, 2027, and we open at 3 PM. The meatless plates are Frida's Salmon, the Tacos de la Costa (crispy shrimp), the Enchiladas de Camarón, the Seasonal Ceviche, and four vegetarian mains, including the Enchiladas de Espinaca and the Dos Chiles Rellenos, filled with cheese and topped with red salsa. A true Mexican dish during Lent." },
+  { q: "Is there a kids' menu?",
+    a: "Yes. The Pa' los Niños menu has a cheeseburger, chicken nuggets, a chicken quesadilla and mac and cheese, each with rice and beans or fries. The cheese quesadilla and the chicken quesadilla are the hottest sellers on the kids' menu." },
+];
+
+const ld = [
+  serviceLd({ url: PAGE, name: "Easter Sunday dinner at Señor Tequila's", serviceType: 'Easter Sunday dinner', description: "Easter Sunday dinner on March 28, 2027: open 11 AM to 10 PM with the regular menu, a kids' menu, tables for the whole family and live mariachi from 6:30 PM." }),
+  crumbLd(CRUMBS),
+  faqLd(FAQ),
+];
+---
+<Base title="Easter Sunday Dinner in Germantown, MD | Señor Tequila's" description="Easter Sunday is March 28, 2027. Open from 11 AM with a kids' menu, tables for the whole family, live mariachi from 6:30 and free parking. Reserve a table." canonical="https://senortequilas.com/easter" ogImage={HERO.src} shareImage={{ src: HERO.src, w: HERO.w, h: HERO.h }} route={PAGE}>
+<div class="kt">
+  <Kit />
+  <Header5 />
+
+  <!-- 1. hero: HeroSplit -->
+  <section data-screen-label="Easter hero" data-hero="split" class="kt-hero">
+    <div class="kt-hero-in">
+      <Crumbs items={CRUMBS} />
+      <div class="kt-hero-grid">
+        <div>
+          <div class="kt-eyebrow">Reservations open now</div>
+          <h1 class="kt-h1">Easter Sunday Dinner in Germantown, MD: March 28, 2027</h1>
+          <p class="kt-sub">Doors at 11 AM, mariachi at 6:30 PM, and nobody in your family has to cook or do the dishes.</p>
+          <p class="kt-p">Easter Sunday 2027 is March 28. Señor Tequila's opens at 11 AM and closes at 10 PM, on Century Boulevard in Germantown next to Topgolf, with free parking at the door and on all sides of the building.</p>
+          <p class="kt-p">Somebody in every family ends up hosting Easter, and that person spends the day in the kitchen. Book one table here and the cook gets a chair, a plate and a margarita like everybody else.</p>
+          <div class="kt-ctas">
+            <a href={business.reserveUrl} target="_blank" rel="noopener" class="kt-btn">Reserve for Easter Sunday</a>
+          </div>
+          <p class="kt-trust"><b aria-hidden="true">★★★★★</b><span>{RATING} stars from {moreThan(business.reviews.total)} Google reviews.</span></p>
+        </div>
+        <figure class="kt-hero-photo">
+          <div class="kt-frame" style={`aspect-ratio: ${HERO.w} / ${HERO.h};`}>
+            <img src={HERO.src} srcset={photoSrcset(HERO)} sizes={HERO_SIZES.split} alt={HERO.alt} width={HERO.w} height={HERO.h} loading="eager" fetchpriority="high" decoding="async" style="object-position: 50% 30%;" />
+          </div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. the day: the timetable beside the two notes on it -->
+  <section id="hours" data-screen-label="Hour by hour" class="kt-sec">
+    <div class="kt-wrap">
+      <div class="kt-split is-top">
+        <div>
+          <h2 class="kt-h2">Easter Sunday, hour by hour</h2>
+          <div class="kt-table">
+            <table>
+              <thead><tr><th scope="col">Time</th><th scope="col">What is happening</th></tr></thead>
+              <tbody>
+                {HOURS.map((h) => <tr><th scope="row">{h.t}</th><td>{h.w}</td></tr>)}
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div>
+          <p class="kt-p">There is no separate brunch menu: the regular menu starts when the doors open.</p>
+          <p class="kt-p">The dining rooms are all ages. The Mexican Room seats 112, the International Room 96 and the Indoor Patio 48, so there is room for a table of ten.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. what to order: the cream band, two splits -->
+  <section id="menu" data-screen-label="What to order" data-band="cream" class="kt-sec">
+    <div class="kt-wrap">
+      <div class="kt-split">
+        <div>
+          <h2 class="kt-h2">What to order for a family table</h2>
+          <p class="kt-p">The fajitas and molcajetes are built for sharing. The Mazatlán Fajita brings tender steak, chicken and shrimp on a sizzling skillet with a bed of sauteed vegetables. The Enchiladas de Mole come drenched in mole poblano, with a free taste of the mole first if you ask. The Quesabirria Tacos are three double-stacked corn tortillas filled with birria beef braised eight hours, with the consommé for dipping. A guest who brought her mother in March wrote:</p>
+          <ReviewCard review={R_TACOS} />
+        </div>
+        <Photo id="quesabirria" />
+      </div>
+      <div class="kt-split is-flip" style="margin-top: clamp(48px, 6vw, 80px);">
+        <div>
+          <p class="kt-p">For the kids, Pa' los Niños has a cheeseburger, chicken nuggets, a chicken quesadilla and mac and cheese, each with rice and beans or fries.</p>
+          <p class="kt-p">For the table, the Big Mami is a 54 oz margarita in one glass. Dessert is churros with chocolate and caramel, flan, tres leches or the Volcán de Xocolate, a warm chocolate cake with a melted center under vanilla ice cream.</p>
+        </div>
+        <Photo id="volcan" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Lent: the copy beside one review card -->
+  <section id="lent" data-screen-label="Lent and Good Friday" class="kt-sec">
+    <div class="kt-wrap">
+      <div class="kt-split">
+        <div>
+          <h2 class="kt-h2">If you are keeping Lent through Good Friday</h2>
+          <p class="kt-p">Good Friday is March 26. We open at 3 PM on Fridays, and the seafood list covers a meatless dinner: Frida's Salmon, Tacos de la Costa (crispy shrimp), Enchiladas de Camarón and the Seasonal Ceviche. The <a href="/guides/vegetarian-mexican-food-germantown">vegetarian and meatless guide</a> has the full list.</p>
+        </div>
+        <div>
+          <p class="kt-p" style="margin-top: 0;">Tell your server what you are skipping. One table wrote that their server:</p>
+          <ReviewCard review={R_DIET} />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. big tables: a photo split -->
+  <section id="groups" data-screen-label="Big tables" data-band="raise" class="kt-sec">
+    <div class="kt-wrap">
+      <div class="kt-split is-flip">
+        <div>
+          <h2 class="kt-h2">Tables for ten, twelve or more</h2>
+          <p class="kt-p"><a href={business.reserveUrl} target="_blank" rel="noopener">Reserve online</a> for up to twelve. For more than twelve, call <a href={PHONE_HREF} class="kt-tel">{PHONE_PAREN}</a> and we will help you set it up. One family that came as a party of 20 wrote:</p>
+          <ReviewCard review={R_GROUP} />
+          <p class="kt-p"><a href="/private-parties">Private rooms</a> can be booked on Easter Sunday for groups from 12.</p>
+        </div>
+        <Photo id="fajitaMazatlan" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. who's cooking -->
+  <section data-screen-label="Who's cooking" class="kt-sec">
+    <div class="kt-wrap">
+      <div class="kt-split">
+        <div>
+          <h2 class="kt-h2">Who's cooking</h2>
+          <p class="kt-p">Señor Tequila's is owned by brothers Roberto and Alex Rivas, family-owned since 2003 and in Germantown since 2015. Alex runs the kitchen and Roberto runs the room. Tortillas are made in-house and the margarita pulps are made in the kitchen.</p>
+        </div>
+        <Photo id="brothers" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. FAQ -->
+  <section id="faq" data-screen-label="Easter FAQ" data-band="raise" class="kt-sec">
+    <div class="kt-wrap">
+      <div class="kt-faq-grid">
+        <div class="kt-faq-head"><h2 class="kt-h2">Easter Sunday questions</h2></div>
+        <Faq items={FAQ} variant="rule" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. the closing band -->
+  <section id="reserve" data-screen-label="Reserve" class="kt-cta">
+    <div class="kt-wrap">
+      <h2 class="kt-h2">Reserve</h2>
+      <p class="kt-p">{business.name}, {ADDRESS_LINE}. <a href={PHONE_HREF} class="kt-tel">{PHONE_PAREN}</a>. Open Easter Sunday from 11 AM. See the <a href="/menu">menu</a>, the <a href="/margaritas">margaritas</a> or <a href="/family-friendly">family-friendly dining</a>.</p>
+      <div class="kt-ctas">
+        <a href={business.reserveUrl} target="_blank" rel="noopener" class="kt-btn">Reserve for Easter Sunday</a>
+        <a href="/menu" class="kt-btn is-ghost">See the Menu</a>
+      </div>
+    </div>
+  </section>
+
+  {ld.map((x) => <script type="application/ld+json" set:html={JSON.stringify(x)} />)}
+
+  <Footer2 />
+</div>
+</Base>

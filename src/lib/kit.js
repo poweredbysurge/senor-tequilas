@@ -31,6 +31,14 @@ export const PHOTOS = {
   platters: { src: '/images/site/quince-platters.jpg', w: 1400, h: 1050, s: true, alt: 'A table covered edge to edge with party platters: a molcajete, tacos, tortas, shrimp, fries and margaritas' },
   valentinesRoom: { src: '/images/site/valentines-rose-room.jpg', w: 1600, h: 1020, s: true, alt: 'A dining room of painted wooden chairs and colorful tables in front of red curtains and a mural of a doorway framed in red roses' },
   intlRoom: { src: '/images/site/international-room-long-tables.webp', w: 1600, h: 900, s: true, alt: 'The International Room: long tables of hand-painted chairs under a turquoise wall hung with painted masks' },
+  // the Dec 16 batch (/easter, /family-friendly, /restaurante-mexicano-germantown-md). The first two
+  // were picked by the client in the approval doc (Dec 3); the rest were already in the repo.
+  mariachiGroup: { src: '/images/site/mariachi-group-2026.jpg', w: 1350, h: 1800, s: true, alt: 'The mariachi group at Señor Tequila\'s in front of the La Ultima y Nos Vamos neon flower wall' },
+  kidsTable: { src: '/images/site/kids-at-the-table.jpg', w: 1600, h: 900, s: true, alt: 'Two kids coloring at a booth at Señor Tequila\'s' },
+  birthdayTable: { src: '/images/site/celebration-cake.jpg', w: 1600, h: 1069, s: true, alt: 'A birthday table with a cake and a sparkler, staff in black shirts and the family cheering and taking photos' },
+  cheesePull: { src: '/images/4027f5f63b179fad.jpg', w: 573, h: 860, alt: 'A guest pulling apart a quesadilla, the melted cheese stretching between the two halves' },
+  tortillaGriddle: { src: '/images/9120a505c92f1281.jpg', w: 860, h: 574, alt: 'Two cooks making corn tortillas on the griddle in the kitchen' },
+  brothers: { src: '/images/site/brothers.jpg', w: 1600, h: 1600, s: true, alt: 'Two men in the restaurant\'s shirt and apron talking and laughing in front of a painted mural' },
   cincoTacos: { src: '/images/dishes/tacos-cinco-mamalones.jpg', w: 1579, h: 1201, s: true, alt: 'Five street tacos with different fillings around a bowl of green salsa, with lime wedges' },
 };
 export const photoSrcset = (p) => (p.s ? `${p.src.replace(/\.(jpg|webp)$/, '-800.webp')} 800w, ${p.src} ${p.w}w` : undefined);
@@ -40,6 +48,8 @@ export const HERO_SIZES = { split: '(max-width: 767px) 92vw, 46vw', stats: '100v
 
 // "more than 5,700": the copy's wording, the live count. Rounded down so it stays true.
 export const moreThan = (total) => roundedTotal(total).replace(/^over /, 'more than ');
+// the Spanish page's "más de 5,700": the same rounded-down count, the copy's own number format
+export const masDe = (total) => roundedTotal(total).replace(/^over /, 'más de ');
 export const RATING = business.reviews.rating;
 export const MAPS_URL = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(`${business.name}, ${business.streetAddress}, ${business.addressLocality}, ${business.addressRegion} ${business.postalCode}`);
 export const GOOGLE_REVIEWS_URL = business.sameAs.find((u) => u.includes('google.com/maps')) || business.reviews.writeUrl;
@@ -56,15 +66,16 @@ export function reviewExcerpt(author, words) {
   return { author: r.author, rating: r.rating, date: r.date, words };
 }
 
-export const crumbLd = (items) => ({
+export const crumbLd = (items, inLanguage) => ({
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
+  ...(inLanguage ? { inLanguage } : {}),
   itemListElement: items.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: business.siteUrl + c.href })),
 });
 
 /** Service: what the page offers, provided by the Restaurant node Base.astro defines. No rating
     and no price markup. */
-export const serviceLd = ({ url, name, serviceType, description, areaServed }) => ({
+export const serviceLd = ({ url, name, serviceType, description, areaServed, inLanguage }) => ({
   '@context': 'https://schema.org',
   '@type': 'Service',
   '@id': business.siteUrl + url + '#service',
@@ -74,6 +85,7 @@ export const serviceLd = ({ url, name, serviceType, description, areaServed }) =
   url: business.siteUrl + url,
   provider: { '@id': RESTAURANT_ID },
   areaServed: (areaServed || ['Germantown, MD']).map((a) => ({ '@type': 'City', name: a })),
+  ...(inLanguage ? { inLanguage } : {}),
 });
 
 // "(301) 569-4574", the way the page copy writes it, from business.json

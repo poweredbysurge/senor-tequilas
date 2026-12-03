@@ -50,9 +50,10 @@ export function faqHtml(f) {
   if (i < 0) throw new Error(`FAQ link text "${f.link.text}" is not in the answer`);
   return `${f.a.slice(0, i)}<a href="${f.link.href}" style="${LINK}">${f.link.text}</a>${f.a.slice(i + f.link.text.length)}`;
 }
-export const faqLd = (faq) => ({
+export const faqLd = (faq, inLanguage) => ({
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
+  ...(inLanguage ? { inLanguage } : {}),
   mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
 });
 

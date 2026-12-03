@@ -38,6 +38,20 @@
   .kt-note { font-size: 15px; line-height: 1.6; color: var(--muted); margin: 18px 0 0; max-width: 72ch; }
   .kt-head-wide { max-width: 26ch; }
 
+  /* ---- the trust line under a hero's buttons: the rating, once (template rule 11) ---- */
+  .kt-trust { display: flex; align-items: center; gap: 10px; margin: 22px 0 0; font-size: 15px; line-height: 1.5; color: rgba(246, 239, 228, 0.86); }
+  .kt-trust b { color: rgb(232, 178, 58); letter-spacing: 2px; font-size: 16px; font-weight: 400; }
+  .kt-hero[data-hero="stats"] .kt-trust { justify-content: center; }
+
+  /* a phone number inside a sentence: a 44px tap target that keeps the line (template rule 3) */
+  .kt-tel { display: inline-flex; align-items: center; min-height: 44px; vertical-align: middle; margin: -12px 0; }
+
+  /* ---- Checklist: one column of plain items (template rule 12) ---- */
+  .kt-check { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 10px; max-width: 760px; }
+  .kt-check li { position: relative; padding-left: 30px; font-size: 18px; line-height: 1.55; color: var(--body); text-align: left; }
+  .kt .kt-check li { text-align: left !important; }
+  .kt-check li::before { content: ""; position: absolute; left: 4px; top: 0.5em; width: 12px; height: 7px; border-left: 2px solid var(--gold); border-bottom: 2px solid var(--gold); transform: rotate(-45deg); }
+
   /* ---- buttons ---- */
   .kt-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
   .kt-btn { display: inline-flex; align-items: center; justify-content: center; background: rgb(56, 176, 73); color: rgb(12, 18, 13); font-weight: 800; font-size: 15px; padding: 16px 24px; border-radius: 12px; min-height: 52px; box-sizing: border-box; box-shadow: rgba(56, 176, 73, 0.35) 0px 0px 30px; border: 0; cursor: pointer; font-family: inherit; text-align: center; }

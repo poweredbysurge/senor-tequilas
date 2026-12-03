@@ -16,6 +16,15 @@ export function reviewMonth(iso) {
   return name ? `${name} ${y}` : '';
 }
 
+/** "2026-05-14" -> "mayo de 2026", for the Spanish page's review cards. */
+export function reviewMonthEs(iso) {
+  const [y, m] = String(iso || '').split('-');
+  if (!y || !m) return '';
+  const name = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio',
+    'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'][Number(m) - 1];
+  return name ? `${name} de ${y}` : '';
+}
+
 /** "Dee Williams" -> "DW". Falls back to one letter, then to a neutral dot. */
 export function initials(name) {
   const parts = String(name || '').trim().split(/\s+/).filter(Boolean);

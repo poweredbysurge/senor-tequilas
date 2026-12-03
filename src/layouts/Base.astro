@@ -10,7 +10,9 @@ import { isPreview } from '../data/preview-pages';
 
 // noindex: keep a page out of search. A page listed in src/data/preview-pages.ts gets it
 // automatically, along with the preview bar; ldExtra adds fields to this page's Restaurant node.
-const { title, description, canonical, ogImage, shareImage, lcp, extraTypes = [], route, noindex = false, ldExtra = {} } = Astro.props;
+// lang: the page's language. 'es' on the Spanish page only: the document is Spanish, and the
+// shared nav, mobile menu and footer, which stay in English, carry lang="en" (Dec 16 batch).
+const { title, description, canonical, ogImage, shareImage, lcp, extraTypes = [], route, noindex = false, ldExtra = {}, lang = 'en' } = Astro.props;
 const preview = isPreview(route);
 const robotsNoindex = noindex || preview;
 // Every absolute URL on the page is built on business.siteUrl, the one host that serves the
@@ -54,6 +56,10 @@ const LCP_IMAGE = {
   '/valentines-day': kitLcp(KIT_PHOTOS.mexicanRoom, KIT_HERO_SIZES.stats),
   '/mexican-restaurant-clarksburg-md': kitLcp(KIT_PHOTOS.exterior, KIT_HERO_SIZES.stats),
   '/catering/cost': kitLcp(KIT_PHOTOS.platters, KIT_HERO_SIZES.split),
+  // the Dec 16 batch
+  '/easter': kitLcp(KIT_PHOTOS.mariachiGroup, KIT_HERO_SIZES.split),
+  '/family-friendly': kitLcp(KIT_PHOTOS.kidsTable, KIT_HERO_SIZES.split),
+  '/restaurante-mexicano-germantown-md': kitLcp(KIT_PHOTOS.barFull, KIT_HERO_SIZES.stats),
   // each guide's hero, from src/data/guides.js, so the preload and the <img> share one set of strings
   ...GUIDE_LCP,
 };
@@ -120,7 +126,7 @@ const jsonLd = {
 };
 ---
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -134,7 +140,7 @@ const jsonLd = {
       : <link rel="canonical" href={pageUrl} />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={business.name} />
-    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale" content={lang === 'es' ? 'es_US' : 'en_US'} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={pageUrl} />
@@ -265,7 +271,7 @@ const jsonLd = {
       <script is:inline>document.documentElement.style.setProperty('--pv', document.querySelector('[data-preview-bar]').offsetHeight + 'px');</script>
     )}
     <slot />
-    <MobileMenu />
+    {lang === 'en' ? <MobileMenu /> : <div lang="en" style="display: contents;"><MobileMenu /></div>}
     <script is:inline>
       /* Scroll reveals. See DESIGN-DEBT.md entry 66.
 

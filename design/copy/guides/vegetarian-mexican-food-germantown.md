@@ -43,7 +43,7 @@ For Lent, or any Friday, the seafood list:
 - **Tacos de la Costa.** Crispy breaded shrimp tacos with pico de gallo, coleslaw, chipotle ranch and cotija.
 - **Daily Ceviche.** Changes with what is in. Ask your server what it is today.
 
-There are no fish tacos on the menu, only shrimp. If you are searching "fish tacos near me" for Friday, the honest answer is Tacos de la Costa or the salmon.
+There are no fish tacos on the menu, only shrimp. If you are searching "fish tacos near me" for Friday, the honest answer is Tacos de la Costa or the salmon. For Good Friday and the dinner after Lent, see [Easter Sunday](/easter).
 
 ## Dessert is all vegetarian
 
