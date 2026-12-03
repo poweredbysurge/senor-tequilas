@@ -25,7 +25,7 @@ export const GUIDES = {
       ],
       // the three /birria-ramen uses
       'What to Drink With It': [
-        { src: '/images/site/drinks/michelada.webp', w: 600, h: 600, alt: 'A michelada in a glass mug with a chili-salt rim and a lime wedge, on ice' },
+        { src: '/images/site/drinks/michelada.webp', w: 600, h: 600, alt: 'A michelada in a glass mug with a chili-salt rim, a tamarind stick and a lime wheel' },
         { src: '/images/site/drinks/mexican-coke.webp', w: 600, h: 600, alt: 'A cold Mexican Coca-Cola in the glass bottle' },
         { src: '/images/site/drinks/negra-modelo.webp', w: 600, h: 600, alt: 'A cold bottle of Negra Modelo' },
       ],
