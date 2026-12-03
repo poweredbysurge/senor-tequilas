@@ -29,7 +29,7 @@ const PAGE = '/restaurante-mexicano-germantown-md';
 assertFacts(PAGE, { street: '20021 Century Blvd', phone: '301-569-4574', hours: HOURS_NOV16 });
 
 const CRUMBS = [{ name: 'Inicio', href: '/' }, { name: 'Restaurante mexicano', href: PAGE }];
-const HERO = PHOTOS.barFull;
+const HERO = PHOTOS.barTvs;
 const R_MAMA = reviewExcerpt('Pamela Vasquez', 'Excelente atención, Pedi un asiento preferencial para mi hijo y nos dieron la acomodación sin ningún inconveniente, La atención de primera, La comida estaba del top');
 const R_BDAY = reviewExcerpt('Gaby Jordan', 'Un lugar muy bonito agradable Joni nuestro mesero nos brindo un exelente servicio vinimos a Celebrar el primer añito de mi hijo muy agradecida');
 
@@ -139,7 +139,7 @@ const ld = [
           {DISHES.map((d) => <div class="kt-fact"><dt>{d.k}</dt><dd>{d.w}</dd></div>)}
         </dl>
         <div>
-          <Photo id="quesabirria" />
+          <Photo id="quesabirriaDip" />
           <p class="kt-p">Las aguas frescas de horchata y jamaica se hacen en casa. El menú completo está en la <a href="/menu">página del menú</a>, aunque por el momento está en inglés.</p>
         </div>
       </div>
@@ -149,10 +149,15 @@ const ld = [
   <!-- 4. la cantina -->
   <section id="cantina" data-screen-label="La cantina" class="kt-sec">
     <div class="kt-wrap">
-      <h2 class="kt-h2">La cantina</h2>
-      <p class="kt-p">Las margaritas llevan pulpas que hacemos aquí en casa, por ejemplo: tamarindo, jamaica y jalapeño. Vienen en tres tamaños, 14 oz, 18 oz y hasta la Big Mami de 56 onzas. La michelada se prepara con una mezcla que hacemos en casa y le agregamos la cerveza que tú escojas y lleva una banderilla de tamarindo. El Cantarito se sirve en un jarrito de barro que después de tu visita te lo llevas a casa.</p>
-      <p class="kt-p">De barril hay Modelo, Miller Lite, una hazy IPA, Dos Equis Amber, Pacifico y una de temporada. La lista de tequilas y mezcales está en la <a href="/tequila-bar">página del tequila bar</a>.</p>
-      <p class="kt-p">El happy hour es de lunes a viernes, de 3 PM a 6 PM, solo en el área del bar: margarita de la casa a $6.</p>
+      <div class="kt-split is-flip">
+        <div>
+          <h2 class="kt-h2">La cantina</h2>
+          <p class="kt-p">Las margaritas llevan pulpas que hacemos aquí en casa, por ejemplo: tamarindo, jamaica y jalapeño. Vienen en tres tamaños, 14 oz, 18 oz y hasta la Big Mami de 56 onzas. La michelada se prepara con una mezcla que hacemos en casa y le agregamos la cerveza que tú escojas y lleva una banderilla de tamarindo. El Cantarito se sirve en un jarrito de barro que después de tu visita te lo llevas a casa.</p>
+          <p class="kt-p">De barril hay Modelo, Miller Lite, una hazy IPA, Dos Equis Amber, Pacifico y una de temporada. La lista de tequilas y mezcales está en la <a href="/tequila-bar">página del tequila bar</a>.</p>
+          <p class="kt-p">El happy hour es de lunes a viernes, de 3 PM a 6 PM, solo en el área del bar: margarita de la casa a $6.</p>
+        </div>
+        <Photo id="cantinaDrinks" ratio="4 / 5" />
+      </div>
     </div>
   </section>
 
@@ -173,7 +178,7 @@ const ld = [
           <p class="kt-p">Los comedores son para todas las edades todas las noches. Una mamá lo contó así:</p>
           <ReviewCard review={R_MAMA} lang="es" />
         </div>
-        <Photo id="mariachiGroup" />
+        <Photo id="mariachiFlag" />
       </div>
     </div>
   </section>
