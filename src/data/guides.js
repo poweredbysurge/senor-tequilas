@@ -76,7 +76,7 @@ export const GUIDES = {
         { src: '/images/site/dining-room-night.webp', w: 1500, h: 880, srcset: '/images/site/dining-room-night-800.webp 800w, /images/site/dining-room-night.webp 1500w', alt: 'The bar area on a busy night: guests at painted tables under a flower ceiling and woven lanterns, the lit heart-shaped back bar and TVs along the wall', caption: 'The bar area: 108 seats and 13-plus TVs.' },
       ],
       'What to order for the game': [
-        { src: '/images/dishes/tacos-cinco-mamalones.jpg', w: 1579, h: 1201, ratio: '1 / 1', srcset: '/images/dishes/tacos-cinco-mamalones-800.webp 800w, /images/dishes/tacos-cinco-mamalones.jpg 1579w', alt: 'Five street tacos with different fillings around a bowl of green salsa, with lime wedges', caption: 'Cinco Mamalones, Birria Fries and Mexican Chicken Wings.' },
+        { src: '/images/dishes/tacos-cinco-mamalones.jpg', w: 1579, h: 1201, ratio: '1 / 1', srcset: '/images/dishes/tacos-cinco-mamalones-800.webp 800w, /images/dishes/tacos-cinco-mamalones.jpg 1579w', alt: 'Five street tacos with different fillings around a bowl of green salsa, with lime wedges', caption: 'Cinco Mamalones, Birria Fries and Chicken Wings.' },
         { src: '/images/dishes/birria-fries.jpg', w: 1600, h: 871, ratio: '1 / 1', srcset: '/images/dishes/birria-fries-800.webp 800w, /images/dishes/birria-fries.jpg 1600w', alt: 'Fries under shredded birria and white queso on a long plate, with a cup of consommé behind' },
         { src: '/images/dishes/mexican-chicken-wings.jpg', w: 1253, h: 1050, ratio: '1 / 1', srcset: '/images/dishes/mexican-chicken-wings-800.webp 800w, /images/dishes/mexican-chicken-wings.jpg 1253w', alt: 'Bone-in chicken wings in a wire basket with two dipping sauces, carrot and celery sticks' },
       ],
@@ -94,13 +94,12 @@ export const GUIDES = {
     },
     sections: {
       'The vegetarian mains': [
-        { src: '/images/site/dish-garden-fajita-lg.webp', w: 1254, h: 1254, alt: 'A skillet of grilled vegetables with tortillas, rice, black beans and salad on the side', caption: 'The Garden Fajita and Dos Chiles Rellenos.' },
-        { src: '/images/site/dish-dos-chiles-rellenos-lg.webp', w: 1254, h: 1254, alt: 'Two stuffed poblano peppers in red salsa with crema, beside a mound of rice' },
+        { src: '/images/dishes/vegetarian-burrito.jpg', w: 1592, h: 1116, ratio: '1 / 1', alt: 'A garden burrito under flor de calabaza sauce and sour cream', caption: 'The Garden Burrito and Quesa Veggie Tacos.' },
+        { src: '/images/dishes/quesaveggies.jpg', w: 1540, h: 951, ratio: '1 / 1', alt: 'Quesa veggie tacos with radish and two dipping sauces' },
       ],
       'Vegetarian starters and sides': [
-        { src: '/images/dishes/guacamole.jpg', w: 1530, h: 900, ratio: '1 / 1', srcset: '/images/dishes/guacamole-800.webp 800w, /images/dishes/guacamole.jpg 1530w', alt: 'A bowl of fresh guacamole with tomato and onion, ringed by tortilla chips', caption: 'Guacamole, Esquites and Plátanos Fritos.' },
+        { src: '/images/dishes/guacamole.jpg', w: 1530, h: 900, ratio: '1 / 1', srcset: '/images/dishes/guacamole-800.webp 800w, /images/dishes/guacamole.jpg 1530w', alt: 'A bowl of fresh guacamole with tomato and onion, ringed by tortilla chips', caption: 'Guacamole and Esquites.' },
         { src: '/images/dishes/esquites.jpg', w: 1600, h: 1067, ratio: '1 / 1', srcset: '/images/dishes/esquites-800.webp 800w, /images/dishes/esquites.jpg 1600w', alt: 'A bowl of grilled street corn with cotija, chili powder, cilantro and a lime wedge' },
-        { src: '/images/site/dish-platanos-fritos-lg.webp', w: 1254, h: 1254, alt: 'Fried sweet plantain slices drizzled with crema around a tortilla bowl of refried beans and cotija' },
       ],
       'Meatless Fridays: the seafood': [
         { src: '/images/dishes/fridas-salmon.jpg', w: 1556, h: 1151, ratio: '4 / 3', srcset: '/images/dishes/fridas-salmon-800.webp 800w, /images/dishes/fridas-salmon.jpg 1556w', alt: 'A grilled salmon fillet under yellow flor de calabaza sauce with rice, grilled zucchini and squash', caption: "Frida's Salmon." },

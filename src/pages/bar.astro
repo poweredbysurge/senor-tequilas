@@ -47,18 +47,18 @@ const S = (n) => ({ src: `/images/site/${n}-640.webp`, w: 640, h: 640 });
 const COCKTAILS = [
   { title: 'Cantarito', kicker: 'Clay cup to keep', text: 'The Cantarito comes in a handmade clay cup that goes home with you.',
     img: { src: '/images/dishes/cantarito.jpg', srcset: '/images/dishes/cantarito-800.webp 800w, /images/dishes/cantarito.jpg 1024w', w: 1024, h: 1536, alt: 'A bartender garnishing three Cantaritos in painted clay cups with chili-salt rims and citrus' } },
-  { title: 'Mezcalita', kicker: 'Mezcal', text: 'Ilegal Joven mezcal, triple sec, dry curaçao, margarita mix and a touch of OJ. Tajín and Miguelito rim.',
+  { title: 'Mezcalita', kicker: 'Mezcal', text: 'Ilegal Joven mezcal, Grand Marnier, dry curaçao, house mix and OJ.',
     img: { ...S('drink-mezcalita'), alt: 'A Mezcalita on the rocks in a sugar-rimmed glass with a dried orange wheel on top' } },
-  { title: 'Mangonada', kicker: 'Frozen', text: 'Mango frozen margarita, chamoy, Tajín, Miguelito rim and a mango lollipop.',
-    img: { ...S('drink-mangonada'), alt: 'A frozen mango Mangonada streaked with chamoy, a tamarind straw and a mango lollipop across the rim' } },
-  { title: 'Red sangria', kicker: 'Made in-house', text: 'The red sangria is made in-house and finished with brandy-soaked fruit.',
+  { title: 'Mangoneada', kicker: 'Frozen', text: 'Mango frozen margarita, chamoy, Tajín, a paleta and a tamarindo straw.',
+    img: { ...S('drink-mangonada'), alt: 'A frozen mango Mangoneada streaked with chamoy, a tamarind straw and a mango lollipop across the rim' } },
+  { title: 'Red sangria', kicker: 'Made in-house', text: 'Our house-made red sangria, in 14 oz. or 18 oz.',
     img: { ...S('drink-sangria'), alt: 'Red sangria in a stemmed wine glass with orange slices, diced fruit and a cinnamon stick' } },
   { title: 'Tamarindo Margarita', kicker: 'House nectar', text: 'Espolón Blanco, triple sec, our signature house mix and rich, house-made tamarindo nectar.',
     img: { src: '/images/site/margarita-tamarindo.webp', w: 800, h: 600, alt: 'A tamarindo margarita with a thick chili-salt rim and cucumber ribbons on top' } },
   { title: 'Top-Shelf Reposado Margarita', kicker: 'Reposado', text: 'Don Julio Reposado, Grand Marnier, dry curaçao, house mix and OJ.',
     img: { ...S('drink-top-shelf-reposado'), alt: 'The top-shelf reposado margarita in three sizes with chili rims and dried citrus wheels' } },
-  { title: 'Mexican Mojito', kicker: 'Tequila', text: '1800 Blanco, mint, limes, agave nectar and soda.',
-    img: { ...S('drink-mexican-mojito'), alt: 'A tall Mexican Mojito packed with mint and lime, a sugarcane stick and a lime wheel on top' } },
+  { title: 'Cuban Mojito', kicker: 'Rum', text: 'Bacardi Blanco, mint leaves, lime, agave nectar and soda.',
+    img: { ...S('drink-cuban-mojito'), alt: 'A tall Cuban mojito with fresh mint and a lime wheel on the rim' } },
   { title: 'Jamaica Margarita', kicker: 'House nectar', text: 'Espolón Reposado, triple sec, homemade Jamaica nectar, house mix and lime juice.',
     img: { src: '/images/site/margarita-jamaica.webp', w: 755, h: 566, alt: 'Three jamaica margaritas in deep red with chili rims, topped with dried hibiscus' } },
   { title: 'Blue Diamond Margarita', kicker: 'Blanco', text: 'Espolón Blanco, blue curaçao, house mix, triple sec and lime juice.',
@@ -67,7 +67,7 @@ const COCKTAILS = [
     img: { ...S('drink-bulldog'), alt: 'Three frozen margaritas, each with a small beer bottle tipped upside down into the glass' } },
   { title: 'Jalapeño Margarita', kicker: 'House nectar', text: '1800 Blanco, triple sec, lime juice, house mix and house-made jalapeño nectar.',
     img: { src: '/images/site/margarita-jalapeno.webp', w: 663, h: 497, alt: 'Jalapeño margaritas in three sizes with chili-salt rims and fresh jalapeño slices' } },
-  { title: 'Espresso Martini', kicker: 'After dinner', text: "Tito's, espresso and Kahlúa.",
+  { title: 'Espresso Martini', kicker: 'After dinner', text: "Grey Goose vodka, espresso and coffee liqueur.",
     img: { ...S('drink-espresso-martini'), alt: 'An espresso martini in a coupe with a creamy foam top and three coffee beans' } },
 ];
 
@@ -88,7 +88,7 @@ const FAQ = [
     a: 'Fifteen minutes before closing: 9:45 PM Monday, Tuesday, Wednesday and Sunday, 11:45 PM Thursday, 12:45 AM Friday and Saturday. The kitchen serves the full menu to anyone seated before close, except Friday and Saturday after midnight, when the late night menu runs until 1 AM.',
     link: { text: 'late night menu', href: '/late-night' } },
   { q: 'Do you have beer on draft?',
-    a: 'Yes. Modelo, Miller Lite, a hazy IPA, Dos Equis Amber, Pacifico and a seasonal tap, in 22 oz pours, $6 during happy hour.' },
+    a: 'Yes. Modelo, Miller Lite, Stella, Blue Moon, Pacifico, Dos Equis Amber, 60 Minute IPA and Little Hazy IPA, in 22 oz pours, $6 during happy hour.' },
 ];
 
 const ld = [
@@ -134,7 +134,7 @@ const ld = [
         <div>
           <div class="kt-eyebrow">Made in this kitchen</div>
           <h2 class="kt-h2">What's behind the bar</h2>
-          <p class="kt-p">The margaritas run on nectars made in this kitchen: tamarindo, jamaica and jalapeño are cooked and strained here, not poured from a jug. Even the chamoy is made in our kitchen. The house margarita comes in 14 oz, 18 oz and the 54 oz Big Mami, on the rocks or frozen, in lime, mango, strawberry, guava, blackberry or passion fruit. Rims are salt, sugar, or house-made chamoy and Tajín.</p>
+          <p class="kt-p">The margaritas run on nectars made in this kitchen: tamarindo, jamaica and jalapeño are cooked and strained here, not poured from a jug. Even the chamoy is made in our kitchen. The house margarita comes in 14 oz, 18 oz and the 56 oz Big Mami, on the rocks or frozen, in lime, mango, strawberry, guava, blackberry or passion fruit. Rims are salt, sugar, or house-made chamoy and Tajín.</p>
         </div>
         <Photo id="margaritas" ratio="4 / 3" />
       </div>
@@ -178,7 +178,7 @@ const ld = [
         </table>
       </div>
       <div class="kt-split is-top" style="margin-top: clamp(8px, 1.4vw, 20px);">
-        <p class="kt-p"><a href="/happy-hour">Happy hour</a> is Monday to Friday, 3 to 6, in the bar area only: the $6 house margarita, $13 handcrafted margaritas, a Margarita Flight of three 5 oz pours for $13, 22 oz drafts for $6, and a short food list from $6. No happy hour on weekends.</p>
+        <p class="kt-p"><a href="/happy-hour">Happy hour</a> is Monday to Friday, 3 to 6, in the bar area only: the $7 house margarita, $14 handcrafted margaritas, a Margarita Flight of three 5 oz pours for $13, 22 oz drafts for $6, and a short food list from $6. No happy hour on weekends.</p>
         <p class="kt-p">Every NFL game is on every day we are open during the season, with the sound up on the big ones. Liga MX and Premier League matches run on weekends, Champions League during the week. Mexico and other international soccer matches fill the room before kickoff, so get here early for those. The <a href="/game-day">game day page</a> lists what is on.</p>
       </div>
     </div>

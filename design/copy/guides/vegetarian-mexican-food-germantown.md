@@ -13,30 +13,27 @@ draft: false
 
 # Vegetarian and Meatless Mexican Food in Germantown, MD: What's on the Menu
 
-Four mains, five starters, every dessert and the seafood for Lent Fridays, with straight notes on what is not vegan.
+Three mains, three starters, every dessert and the seafood for Lent Fridays, with straight notes on what is not vegan.
 
-Señor Tequila's has a vegetarian section on [the menu](/menu) with four mains, five vegetarian appetizers scattered through the rest of it, every dessert meat-free, and four seafood plates for anyone keeping meatless Fridays. Lent 2027 runs from Ash Wednesday, February 10, to Easter Sunday, March 28, so this list is as much a Friday plan as a vegetarian one.
+Señor Tequila's has a vegetarian section on [the menu](/menu) with three mains, three vegetarian appetizers scattered through the rest of it, every dessert meat-free, and three seafood plates for anyone keeping meatless Fridays. Lent 2027 runs from Ash Wednesday, February 10, to Easter Sunday, March 28, so this list is as much a Friday plan as a vegetarian one.
 
 What we do not have is a vegan menu. A few dishes come close, and the questions worth asking your server are below.
 
 ## The vegetarian mains
 
-Four plates, all marked V on the menu:
+Three plates, all marked V on the menu:
 
 - **Enchiladas de Espinaca.** Three spinach and cheese enchiladas drenched in flor de calabaza (squash blossom) cream sauce, topped with queso fresco and sour cream.
-- **Garden Fajita.** A sizzling skillet of zucchini, yellow squash, carrots, onions, mushrooms, bell peppers and tomatoes. More on the [fajitas and molcajetes page](/fajitas-molcajetes).
-- **Garden Burrito.** The same vegetables rolled in a flour tortilla, topped with salsa verde, lettuce, pico de gallo and sour cream.
-- **Dos Chiles Rellenos.** Two roasted poblanos stuffed with cheese, egg-battered and fried, over rice with salsa roja and sour cream. Un Chile Relleno, the single, is on the appetizer list.
+- **Garden Burrito.** A flour tortilla filled with zucchini, squash, carrots, mushrooms, onions, bell peppers, tomatoes, white rice and black beans, topped with flor de calabaza sauce, sour cream and cilantro.
+- **Quesa Veggie Tacos.** Three double-stacked 6" corn tortillas filled with zucchini, carrots, squash, mushrooms and melted cheese, with aioli, chipotle ranch and limes.
 
 ## Vegetarian starters and sides
 
 - **Guacamole Fresco Bowl**, 8 ounces, made with avocado, cilantro, tomato, onion, lime and salt.
 - **Queso Bowl**, 8 ounces of the house white cheese dip (skip the chorizo add-on).
 - **Esquites**, grilled street corn with mayo, Tajín, cotija, cilantro and lime.
-- **Plátanos Fritos**, nine fried sweet plantain slices with sour cream and cotija, with black or refried beans.
-- **Un Chile Relleno**, one stuffed poblano over rice.
 
-At [happy hour](/happy-hour), Monday to Friday 3 to 6, the vegetarian picks are Chips and Queso, Platanitos and Esquites, each $6.
+At [happy hour](/happy-hour), Monday to Friday 3 to 6, the vegetarian picks are Chips and Queso and Platanitos, $7 each, and Esquites, $6.
 
 ## Meatless Fridays: the seafood
 
@@ -44,14 +41,13 @@ For Lent, or any Friday, the seafood list:
 
 - **Frida's Salmon.** An 8-ounce grilled fillet over zucchini, squash and carrots with flor de calabaza sauce.
 - **Tacos de la Costa.** Crispy breaded shrimp tacos with pico de gallo, coleslaw, chipotle ranch and cotija.
-- **Enchiladas de Camarón.** Three shrimp enchiladas in flor de calabaza cream sauce.
-- **Seasonal Ceviche.** Changes with what is in. Ask your server what it is this week.
+- **Daily Ceviche.** Changes with what is in. Ask your server what it is today.
 
 There are no fish tacos on the menu, only shrimp. If you are searching "fish tacos near me" for Friday, the honest answer is Tacos de la Costa or the salmon.
 
 ## Dessert is all vegetarian
 
-Everything in [La Dulcería](/la-dulceria) is marked V: churros with chocolate and caramel, flan, tres leches, the Cheesecake Chimichanga, the Volcán de Xocolate (warm chocolate cake, melted center, vanilla ice cream), fried ice cream and the Oreo or strawberry Malteadas. The aguas frescas, horchata and jamaica, are house-made, and the Virgin Mangonada is mango, chamoy and Tajín with a mango paleta.
+Everything in [La Dulcería](/la-dulceria) is marked V: churros with chocolate and caramel, flan, tres leches, the Cheesecake Chimichanga, the Volcán de Xocolate (warm chocolate cake, melted center, vanilla ice cream), fried ice cream and the Oreo or strawberry Malteadas. The aguas frescas, horchata and jamaica, are house-made, and the Virgin Mangoneada is mango, chamoy and Tajín with a mango paleta.
 
 ## Kids who don't eat meat
 
@@ -69,11 +65,11 @@ Señor Tequila's is owned by brothers Roberto and Alex Rivas, family-owned since
 
 **Does Señor Tequila's have vegan options?**
 
-There is no vegan menu. The Guacamole Fresco Bowl is avocado, cilantro, tomato, onion, lime and salt, and the Garden Fajita is a skillet of vegetables. For beans, rice and tortillas, ask your server how they are prepared.
+There is no vegan menu. The Guacamole Fresco Bowl is avocado, cilantro, tomato, onion, lime and salt, and the Garden Burrito and Quesa Veggie Tacos are built on vegetables. For beans, rice and tortillas, ask your server how they are prepared.
 
 **What can I eat for Lent on a Friday?**
 
-Four seafood plates, Frida's Salmon, Tacos de la Costa, Enchiladas de Camarón and the Seasonal Ceviche, plus the four vegetarian mains and every dessert. Lent 2027 is February 10 to March 28.
+Three seafood plates, Frida's Salmon, Tacos de la Costa and the Daily Ceviche, plus the three vegetarian mains and every dessert. Lent 2027 is February 10 to March 28.
 
 **Do you have fish tacos?**
 
