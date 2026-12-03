@@ -1,0 +1,204 @@
+---
+import Base from '../layouts/Base.astro';
+import Header5 from '../components/Header5.astro';
+import Footer2 from '../components/Footer2.astro';
+import Faq from '../components/seasonal/Faq.astro';
+import Kit from '../components/kit/Kit.astro';
+import Crumbs from '../components/kit/Crumbs.astro';
+import Photo from '../components/kit/Photo.astro';
+import ReviewCard from '../components/kit/ReviewCard.astro';
+import business from '../data/business.json';
+import { PHONE_HREF, assertFacts, faqLd } from '../lib/authored.js';
+import { PHOTOS, photoSrcset, HERO_SIZES, moreThan, RATING, MAPS_URL, ADDRESS_LINE, PHONE_PAREN, HOURS_NOV16, reviewExcerpt, crumbLd, serviceLd } from '../lib/kit.js';
+
+/*
+  /family-friendly, a service page on PAGE-TEMPLATES.md blueprint 4.1. Copy is verbatim from the
+  Dec 16 to Jan 15 batch (final copy of Dec 3, 2026, after the client's two rounds).
+
+  Hero: HeroSplit, the client's kids-at-the-table photo as the lead photo, as the brief asks.
+  Photo requested: a kids' meal on a plate (no such photo yet, so that slot is left out).
+*/
+const PAGE = '/family-friendly';
+assertFacts(PAGE, { street: '20021 Century Blvd', phone: '301-569-4574', hours: HOURS_NOV16 });
+
+const CRUMBS = [{ name: 'Home', href: '/' }, { name: 'Family-Friendly Dining', href: PAGE }];
+const HERO = PHOTOS.kidsTable;
+const R_GRAN = reviewExcerpt('Maddy Cat', 'Sergio was an awesome server. He was very patient with my grandchildren. He made the evening very enjoyable.');
+const R_TEAM = reviewExcerpt('George Ju', 'they set up a dedicated space for us on the outdoor patio that worked perfectly for our group... our server, Emil, was able to split checks by family');
+
+const NIGHTS = [
+  { k: 'Saturday and Sunday', w: 'Open at 11 AM for lunch, and open late: until 1 AM Saturday, 10 PM Sunday' },
+  { k: 'Sunday', w: 'Live mariachi, 6:30 PM to 9:30 PM' },
+  { k: 'Tuesday', w: 'Free bingo with prizes, 8 PM to 10 PM, open to all ages.' },
+  { k: 'Wednesday', w: 'Free lotería with prizes, 8 PM to 10 PM, open to all ages' },
+  { k: 'Any weekday', w: 'Doors at 3 PM, so an early dinner is easy' },
+];
+
+const FAQ = [
+  { q: "Do you have a kids' menu?",
+    a: "Yes. Pa' los Niños has a cheeseburger, chicken nuggets, a chicken quesadilla and mac and cheese. Every kids' meal comes with rice and beans or french fries, and every kids' meal is $8. Kid drinks are a virgin daiquiri, a virgin piña colada, soda or juice in orange, pineapple, cranberry or apple." },
+  { q: 'Do you have high chairs and a changing table?',
+    a: "Yes. There are plenty of high chairs and booster seats, and a changing station in both the men's and women's restrooms." },
+  { q: 'Can kids sit in the bar area?',
+    a: 'Yes, except after 9 PM on Friday and Saturday, when the bar area is 21 and over and anyone under 21 moves to a dining room by 10 PM. Bingo on Tuesday and lotería on Wednesday are open to everyone. The dining rooms are all ages every night.' },
+  { q: 'What can my picky or vegetarian kid eat?',
+    a: 'Mac and cheese, or a cheese quesadilla without chicken, with rice and beans or fries. There are churros and fried ice cream for dessert, and every dessert on the menu is vegetarian. The vegetarian guide lists the meatless plates for the rest of the table.',
+    link: { text: 'vegetarian guide', href: '/guides/vegetarian-mexican-food-germantown' } },
+  { q: 'Can we reserve for a birthday or a team dinner?',
+    a: `Yes. Reserve online for up to twelve, or call ${PHONE_PAREN} for a bigger group. Groups of 12 or more can also book one of four private rooms, and each has a microphone and a TV. Order dessert, tell your server it is a birthday, and the staff will make sure to celebrate with you, right at your table.`,
+    link: { text: 'Reserve online', href: business.reserveUrl } },
+];
+
+const ld = [
+  serviceLd({ url: PAGE, name: "Family-friendly dining at Señor Tequila's", serviceType: 'Family-friendly restaurant', description: "A family-friendly Mexican restaurant in Germantown, MD: the Pa' los Niños kids' menu at $8 a meal with rice and beans or fries, dining rooms that are all ages every night, high chairs and booster seats, changing stations, and live mariachi on Sundays." }),
+  crumbLd(CRUMBS),
+  faqLd(FAQ),
+];
+---
+<Base title="Kid-Friendly Restaurant in Germantown, MD | Señor Tequila's" description="A family-friendly Mexican restaurant in Germantown, MD: a kids' menu with rice and beans or fries, all-ages dining rooms, Sunday mariachi. Reserve a table." canonical="https://senortequilas.com/family-friendly" ogImage={HERO.src} shareImage={{ src: HERO.src, w: HERO.w, h: HERO.h }} route={PAGE}>
+<div class="kt">
+  <Kit />
+  <Header5 />
+
+  <!-- 1. hero: HeroSplit -->
+  <section data-screen-label="Family-friendly hero" data-hero="split" class="kt-hero">
+    <div class="kt-hero-in">
+      <Crumbs items={CRUMBS} />
+      <div class="kt-hero-grid">
+        <div>
+          <div class="kt-eyebrow">Open seven days a week</div>
+          <h1 class="kt-h1">Family-Friendly Restaurant in Germantown, MD</h1>
+          <p class="kt-sub">A kids' menu they will eat, dining rooms that are all ages every night, and a staff team that understands how to treat your family.</p>
+          <p class="kt-p">Señor Tequila's is a Mexican restaurant on Century Boulevard in Germantown, next to Topgolf, where the dining rooms are all ages every night. There is a kids' menu, Pa' los Niños, and free parking at the door. We open at 3 PM on weekdays and 11 AM on weekends.</p>
+          <p class="kt-p">Alex and Roberto Rivas know from their own nights out with kids that dinner with children tends to go wrong in three places: a restaurant that does not care about your child, a menu with nothing they will eat, and a quiet room where every dropped fork is an event. Here there is a kids' menu, a room that is all ages every night, and a staff that takes care of your family, from the high chair to the birthday song.</p>
+          <div class="kt-ctas">
+            <a href={business.reserveUrl} target="_blank" rel="noopener" class="kt-btn">Reserve a Table</a>
+            <a href="/menu#cat-kids" class="kt-btn is-ghost">See the Kids' Menu</a>
+          </div>
+          <p class="kt-trust"><b aria-hidden="true">★★★★★</b><span>{RATING} stars from {moreThan(business.reviews.total)} Google reviews.</span></p>
+        </div>
+        <figure class="kt-hero-photo">
+          <div class="kt-frame" style={`aspect-ratio: ${HERO.w} / ${HERO.h};`}>
+            <img src={HERO.src} srcset={photoSrcset(HERO)} sizes={HERO_SIZES.split} alt={HERO.alt} width={HERO.w} height={HERO.h} loading="eager" fetchpriority="high" decoding="async" style="object-position: 55% 40%;" />
+          </div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. the kids' menu: the cream band, a checklist beside the cheese pull -->
+  <section id="kids-menu" data-screen-label="Kids menu" data-band="cream" class="kt-sec">
+    <div class="kt-wrap">
+      <div class="kt-split">
+        <div>
+          <h2 class="kt-h2">The kids' menu: Pa' los Niños</h2>
+          <p class="kt-p">Four meals, $8 each, with a choice of rice and beans or french fries:</p>
+          <ul class="kt-check">
+            <li>Cheeseburger</li>
+            <li>Chicken Nuggets</li>
+            <li>Chicken Quesadilla (ask for it without chicken for a cheese quesadilla)</li>
+            <li>Mac &amp; Cheese</li>
+          </ul>
+          <p class="kt-p">Kid drinks are a virgin daiquiri, a virgin piña colada, soda or juice: orange, pineapple, cranberry or apple. The aguas frescas, horchata and jamaica, are made in-house.</p>
+          <p class="kt-p">For dessert there are churros with chocolate and caramel, fried ice cream, and Oreo or strawberry Malteadas. The Virgin Mangonada is mango, chamoy and Tajín with a mango paleta.</p>
+        </div>
+        <Photo id="cheesePull" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. the room: the copy and one review card beside the mariachi -->
+  <section id="room" data-screen-label="The room" class="kt-sec">
+    <div class="kt-wrap">
+      <div class="kt-split is-flip">
+        <div>
+          <h2 class="kt-h2">The room</h2>
+          <p class="kt-p">The dining rooms are all ages every night. The Mexican Room seats 112, the International Room 96 and the Indoor Patio 48, so there is room for a table of eight. There are plenty of high chairs and booster seats, and both the men's and women's restrooms have a changing station.</p>
+          <p class="kt-p">Nobody will look up when your table is enjoying themselves and occasionally gets loud. Sunday has a live mariachi in the dining room from 6:30 to 9:30, and the staff sings happy birthday when you tell your server. A grandmother wrote in January:</p>
+          <ReviewCard review={R_GRAN} />
+          <p class="kt-p">The bar area is all ages too, except Friday and Saturday after 9 PM, when it goes 21 and over and anyone under 21 moves to a dining room by 10 PM.</p>
+        </div>
+        <Photo id="mariachiGroup" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. the week: a table -->
+  <section id="nights" data-screen-label="Nights with kids" data-band="raise" class="kt-sec">
+    <div class="kt-wrap">
+      <h2 class="kt-h2">Nights that work with kids</h2>
+      <div class="kt-table">
+        <table>
+          <thead><tr><th scope="col">When</th><th scope="col">What is on</th></tr></thead>
+          <tbody>
+            {NIGHTS.map((n) => <tr><th scope="row">{n.k}</th><td>{n.w}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+      <p class="kt-p">Friday and Saturday a DJ starts in the bar area at 9 PM.</p>
+    </div>
+  </section>
+
+  <!-- 5. birthdays and teams: the birthday table photo -->
+  <section id="groups" data-screen-label="Birthdays and teams" class="kt-sec">
+    <div class="kt-wrap">
+      <div class="kt-split">
+        <div>
+          <h2 class="kt-h2">Birthdays, teams and big tables</h2>
+          <p class="kt-p">Kids' sports teams and birthday tables are a weekly thing here. One group of more than twenty from a kids' team:</p>
+          <ReviewCard review={R_TEAM} />
+          <p class="kt-p"><a href={business.reserveUrl} target="_blank" rel="noopener">Reserve online</a> for up to twelve. For more than twelve, call <a href={PHONE_HREF} class="kt-tel">{PHONE_PAREN}</a>. Groups from 12 can also book one of four <a href="/private-parties">private rooms</a>. Reserving a table is free. To change or cancel, use the link in your confirmation text or email, or call us.</p>
+        </div>
+        <Photo id="birthdayTable" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. for the adults -->
+  <section data-screen-label="For the adults" data-band="raise" class="kt-sec">
+    <div class="kt-wrap">
+      <h2 class="kt-h2">For the adults at the table</h2>
+      <p class="kt-p">The margaritas are built on pulps we make in our kitchen: tamarindo, jamaica and jalapeño. Monday is buy one, get one free on house margaritas on the rocks. The tortillas are made in-house and the birria braises for eight hours.</p>
+    </div>
+  </section>
+
+  <!-- 7. who we are -->
+  <section data-screen-label="Who we are" class="kt-sec">
+    <div class="kt-wrap">
+      <div class="kt-split is-flip">
+        <div>
+          <h2 class="kt-h2">Who we are</h2>
+          <p class="kt-p">Señor Tequila's is owned by brothers Roberto and Alex Rivas, family-owned since 2003 and in Germantown since 2015. Alex runs the kitchen and Roberto runs the room. Google has the restaurant at {RATING} stars from {moreThan(business.reviews.total)} reviews. One location only, in Germantown.</p>
+        </div>
+        <Photo id="brothers" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. FAQ -->
+  <section id="faq" data-screen-label="Family dining FAQ" data-band="raise" class="kt-sec">
+    <div class="kt-wrap">
+      <div class="kt-faq-grid">
+        <div class="kt-faq-head"><h2 class="kt-h2">Family dining questions</h2></div>
+        <Faq items={FAQ} variant="rule" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. the closing band -->
+  <section id="visit" data-screen-label="Come eat" class="kt-cta">
+    <div class="kt-wrap">
+      <h2 class="kt-h2">Come eat</h2>
+      <p class="kt-p">{business.name}, {ADDRESS_LINE}. <a href={PHONE_HREF} class="kt-tel">{PHONE_PAREN}</a>. Free parking at the door and on all sides of the building. For the next family holiday, see <a href="/easter">Easter Sunday</a>.</p>
+      <div class="kt-ctas">
+        <a href={business.reserveUrl} target="_blank" rel="noopener" class="kt-btn">Reserve a Table</a>
+        <a href={MAPS_URL} target="_blank" rel="noopener" class="kt-btn is-ghost">Get Directions</a>
+      </div>
+    </div>
+  </section>
+
+  {ld.map((x) => <script type="application/ld+json" set:html={JSON.stringify(x)} />)}
+
+  <Footer2 />
+</div>
+</Base>
