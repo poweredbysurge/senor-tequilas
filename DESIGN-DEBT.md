@@ -5269,4 +5269,5 @@ Sam approved on 4 December 2026 publishing the party and catering quote page as 
 - **Coffee (La Dulcería):** `site/dish-coffee`, the real photo of americano, latte, cappuccino and espresso together, replaces the generated `dishes/coffee`.
 - **Frozen Piña Colada:** `site/drink-frozen-pina-colada` replaced in place with Roberto's `PinaColada-3.jpg`.
 - Generated files from entry 173 (`dishes/cheeseburger`, `chicken-nuggets`, `coffee`) are no longer referenced on /menu; left in `public/` so old links resolve. Bottled Drinks and Vino are still generated.
+- **Appetizer Flautitas (Mario, same day):** `dishes/flautitas.jpg` replaced in place with the same Flautitas HH photo, so the /menu appetizer and the homepage Flautitas card show the new plating. Mario also confirmed Frozen Piña Colada as the slot for `PinaColada-3.jpg` and the mug on the /happy-hour House Margarita card.
 - **Checked:** `npm run build` and `npm run check-build` pass; every `/images/` reference in `dist/` resolves; /menu street tacos, happy hour and kids sections screenshotted.
