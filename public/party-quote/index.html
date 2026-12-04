@@ -168,16 +168,16 @@ tfoot tr:last-child :is(th,td){font-weight:800;font-size:17px}
 .done p{line-height:1.6;margin:0 0 12px}
 .done p b{color:var(--fink)}
 .call{color:var(--fgold);font-weight:800;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
-details{margin:18px 0;font-size:14px;border:1px solid var(--fl);border-radius:12px;padding:10px 14px;background:var(--fcard)}
-summary{cursor:pointer;font-weight:600;color:var(--fgold)}
-pre{background:rgb(18,18,16);color:var(--txt);padding:12px;border-radius:10px;overflow-x:auto;font-size:12px;line-height:1.5;margin:10px 0 0}
+.flow details{margin:18px 0;font-size:14px;border:1px solid var(--fl);border-radius:12px;padding:10px 14px;background:var(--fcard)}
+.flow summary{cursor:pointer;font-weight:600;color:var(--fgold)}
+.flow pre{background:rgb(18,18,16);color:var(--txt);padding:12px;border-radius:10px;overflow-x:auto;font-size:12px;line-height:1.5;margin:10px 0 0}
 
 /* sections below the hero */
 .sec{background:var(--bg);border-top:1px solid rgba(185,156,102,.2);padding:clamp(40px,7vw,88px) 0}
 .wrap{max-width:1180px;margin:0 auto;padding:0 var(--gut)}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:24px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
-.card img{width:100%;aspect-ratio:16/9;object-fit:cover;background:rgb(35,33,28)}
+.card img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:rgb(35,33,28)}
 .card .cb{padding:20px;display:flex;flex-direction:column;gap:8px}
 .card .lab{font:600 11px/1.3 'Barlow Condensed',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--green)}
 .card .ct{font-weight:700;font-size:16px;color:var(--cream)}
@@ -187,6 +187,29 @@ pre{background:rgb(18,18,16);color:var(--txt);padding:12px;border-radius:10px;ov
 .pbox h3{color:var(--cream);font:400 clamp(24px,3.4vw,36px)/1.02 'Archivo Black',sans-serif;margin:8px 0 0;text-transform:uppercase}
 .pbox p{font-size:15px;line-height:1.7;color:rgba(234,226,214,.85);margin:0;text-wrap:pretty}
 .pbox strong{color:var(--cream)}
+
+/* rooms, add-ons and FAQ, brought over from /private-parties */
+.sec.raise{background:rgb(26,25,22)}.sec.raise .card{background:var(--bg)}
+.rt{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.rn{font:400 20px/1.1 'Archivo Black',sans-serif;text-transform:uppercase;color:var(--cream)}
+.seat{font:400 15px/1.1 'Archivo Black',sans-serif;text-transform:uppercase;color:var(--green)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.tags span{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-hi);border:1px solid rgba(185,156,102,.35);border-radius:999px;padding:4px 9px}
+.ctas.c{justify-content:center;margin-top:28px}
+.swipe{display:none}
+.faq-sec{background:linear-gradient(rgba(70,8,14,.7),rgba(40,4,8,.86)),url(/party-quote/img/faq-bg.webp) center/cover no-repeat rgb(40,4,8);border-top:1px solid rgba(191,30,46,.3);padding:clamp(44px,7vw,88px) 0}
+.faq-in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:clamp(24px,4vw,56px);align-items:start}
+.faq-in .h2{margin-top:0}
+.tel-lg{display:inline-block;margin-top:16px;font:400 clamp(22px,3vw,30px)/1 'Archivo Black',sans-serif;color:var(--green)}
+.faq{display:grid;gap:10px}
+.faq details{background:rgba(18,18,16,.72);border:1px solid rgba(185,156,102,.3);border-radius:14px;overflow:hidden}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;min-height:52px;cursor:pointer;font-weight:700;font-size:15px;color:var(--cream)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';flex:0 0 auto;width:28px;height:28px;border-radius:50%;border:1px solid rgba(185,156,102,.5);display:inline-flex;align-items:center;justify-content:center;color:var(--gold-hi);font-size:16px;line-height:1}
+.faq details[open] summary::after{content:'\2212'}
+.faq summary:is(:hover,:focus-visible){color:var(--gold-hi)}
+.faq details p{font-size:14px;line-height:1.6;color:rgba(234,226,214,.82);padding:0 18px 16px;margin:0}
+.faq details a{color:var(--gold-hi);text-decoration:underline;text-underline-offset:3px}
 
 /* Footer2, green theme (tweaks.css entry 52) */
 .site-f{position:relative;background:linear-gradient(rgba(6,52,20,.86),rgba(6,52,20,.93)),url(/images/site/folklore-green-sm.webp) center/cover no-repeat rgb(6,52,20);border-top:1px solid rgba(185,156,102,.3);padding:clamp(44px,7vw,88px) 0 clamp(24px,3vw,36px);overflow:hidden}
@@ -227,7 +250,13 @@ h1{font-size:clamp(2rem,9.4vw,3.5rem);letter-spacing:-.02em;max-width:100%;margi
 .lede{margin-left:auto;margin-right:auto}
 .hero-copy .eyebrow,.facts{justify-content:center}
 .ctas{display:grid;grid-template-columns:minmax(0,1fr)}.ctas .btn{width:100%}
-.sec{padding:80px 0}.price-sec{padding:80px 0}
+.sec{padding:80px 0}.price-sec{padding:80px 0}.faq-sec{padding:80px 0}
+.rt{align-items:center}.tags{justify-content:center}.ctas.c{display:grid}
+/* rooms and add-ons swipe sideways on a phone instead of stacking seven cards deep */
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-left:calc(-1 * var(--gut));margin-right:calc(-1 * var(--gut));padding:0 var(--gut) 6px;scroll-padding:0 var(--gut)}
+.rail::-webkit-scrollbar{display:none}.rail .card{flex:0 0 80%;scroll-snap-align:start}
+.swipe{display:block;margin:14px 0 0;text-align:center;font:600 13px/1.3 'Barlow Condensed',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgba(234,226,214,.7)}
+.faq-in>div:first-child{text-align:center}.faq-in .p{margin-left:auto;margin-right:auto}
 .sec .eyebrow{justify-content:center}.sec .h2,.sec .p{text-align:center;margin-left:auto;margin-right:auto}
 .card .cb{text-align:center}
 .pbox{text-align:center}.pbox .eyebrow{justify-content:center}
@@ -290,11 +319,66 @@ h1{font-size:clamp(2rem,9.4vw,3.5rem);letter-spacing:-.02em;max-width:100%;margi
 </div>
 </section>
 
+<section class="sec raise" id="rooms" data-screen-label="Spaces">
+<div class="wrap">
+<div class="eyebrow">The spaces</div>
+<h2 class="h2">Four Rooms, Two Patios, One Kitchen</h2>
+<p class="p">Room for 12 to 400. Tomas helps you pick the right space on your call.</p>
+<div class="cards rail">
+<div class="card"><img src="/images/site/mexican-room-800.webp" width="640" height="426" alt="The Mexican Room set for dinner with painted wooden chairs and star lanterns" loading="lazy"><div class="cb"><div class="rt"><span class="rn">Mexican Room</span><span class="seat">Seats 112</span></div><p>Our main dining room.</p><div class="tags"><span>Private</span><span>A/V wired</span></div></div></div>
+<div class="card"><img src="/party-quote/img/room-international.webp" width="640" height="428" alt="The International Room" loading="lazy"><div class="cb"><div class="rt"><span class="rn">International Room</span><span class="seat">Seats 96</span></div><p>Our second dining room, and where most private events happen.</p><div class="tags"><span>Private</span><span>Most booked</span></div></div></div>
+<div class="card"><img src="/party-quote/img/room-indoor-patio.webp" width="640" height="961" alt="The indoor patio" loading="lazy"><div class="cb"><div class="rt"><span class="rn">Indoor Patio</span><span class="seat">Seats 48</span></div><p>Under a roof, windows open all summer, warm and closed in for winter.</p><div class="tags"><span>Private</span><span>Year-round</span></div></div></div>
+<div class="card"><img src="/party-quote/img/room-bar.webp" width="640" height="853" alt="The bar area" loading="lazy"><div class="cb"><div class="rt"><span class="rn">Bar Area</span><span class="seat">Seats 108, up to 150 standing</span></div><p>Sixteen tables, two long tables, a 20-seat counter, and the DJ booth.</p><div class="tags"><span>DJ booth</span><span>Standing 150</span></div></div></div>
+<div class="card"><img src="/party-quote/img/room-vallarta.webp" width="640" height="360" alt="The Vallarta patio" loading="lazy"><div class="cb"><div class="rt"><span class="rn">Vallarta</span><span class="seat">Seats 60</span></div><p>Outdoor patio, open in the summer.</p><div class="tags"><span>Outdoor</span><span>Summer</span></div></div></div>
+<div class="card"><img src="/party-quote/img/room-tulum.webp" width="640" height="360" alt="The Tulum patio" loading="lazy"><div class="cb"><div class="rt"><span class="rn">Tulum</span><span class="seat">Seats 60</span></div><p>Outdoor patio, open in the summer.</p><div class="tags"><span>Outdoor</span><span>Summer</span></div></div></div>
+<div class="card"><img src="/party-quote/img/room-whole-house.webp" width="640" height="360" alt="Señor Tequila's from the outside at dusk" loading="lazy"><div class="cb"><div class="rt"><span class="rn">The Whole House</span><span class="seat">Up to 400</span></div><p>Nobody's done it yet. We'd love to be talked into it.</p><div class="tags"><span>Full buyout</span><span>Ask us</span></div></div></div>
+</div>
+<p class="swipe" aria-hidden="true">Swipe for more</p>
+<div class="ctas c"><a class="btn grn" href="#quote">Start Your Quote</a></div>
+</div>
+</section>
+
+<section class="sec" id="entertainment" data-screen-label="Entertainment add-ons">
+<div class="wrap">
+<div class="eyebrow">Book the night</div>
+<h2 class="h2">Entertainment Add-Ons</h2>
+<p class="p">Beyond the room and the food, we can book the night for you. Ask Tomas about any of these on your call.</p>
+<div class="cards rail">
+<div class="card"><img src="/party-quote/img/addon-sound-light.webp" width="640" height="360" alt="The DJ booth with its sound and lighting rig" loading="lazy"><div class="cb"><div class="lab">Sound and light</div><div class="ct">DJ booth with professional sound and lighting</div></div></div>
+<div class="card"><img src="/party-quote/img/addon-hosts.webp" width="640" height="360" alt="Staff leading a table celebration with sparklers" loading="lazy"><div class="cb"><div class="lab">Hosts</div><div class="ct">DJs and party hosts</div></div></div>
+<div class="card"><img src="/party-quote/img/addon-karaoke.webp" width="640" height="360" alt="Karaoke night in the bar area" loading="lazy"><div class="cb"><div class="lab">Sing</div><div class="ct">Karaoke</div></div></div>
+<div class="card"><img src="/party-quote/img/addon-live-music.webp" width="640" height="360" alt="A saxophone player in the dining room" loading="lazy"><div class="cb"><div class="lab">Live music</div><div class="ct">Live acoustic guitar or saxophone</div></div></div>
+<div class="card"><img src="/party-quote/img/addon-mariachi.webp" width="640" height="360" alt="A seven-piece mariachi in burgundy charro suits with violin, trumpets, guitar and vihuela" loading="lazy"><div class="cb"><div class="lab">Mariachi</div><div class="ct">Mariachi</div></div></div>
+<div class="card"><img src="/party-quote/img/addon-dance-floor.webp" width="640" height="360" alt="The LED dance floor, lit" loading="lazy"><div class="cb"><div class="lab">Dance floor</div><div class="ct">LED dance floor, brought in for the night</div></div></div>
+<div class="card"><img src="/party-quote/img/addon-transformers.webp" width="640" height="360" alt="A transformer performer on the floor" loading="lazy"><div class="cb"><div class="lab">Show</div><div class="ct">Transformer performers</div></div></div>
+</div>
+<p class="swipe" aria-hidden="true">Swipe for more</p>
+<div class="ctas c"><a class="btn grn" href="#quote">Start Your Quote</a></div>
+</div>
+</section>
+
 <section class="price-sec" data-screen-label="Quote pricing">
 <div class="wrap"><div class="pbox">
 <div><div class="eyebrow">Pricing</div><h3>What the range covers</h3></div>
 <p><strong>Your range is an estimate.</strong> It is the food and bar you pick, priced per guest, times your headcount. Room fees for private parties and any catering fees come on top where they apply. Tomas confirms the final number on your call.</p>
 </div></div>
+</section>
+<section class="faq-sec" id="faq" data-screen-label="Quote FAQ">
+<div class="wrap faq-in">
+<div><h2 class="h2">Common questions</h2>
+<p class="p">Didn't find it? The events team picks up.</p>
+<a class="tel-lg" href="tel:3015694574">301-569-4574</a>
+<div class="ctas"><a class="btn grn" href="#quote">Start Your Quote</a></div></div>
+<div class="faq">
+<details open><summary>Can we bring our own cake or décor?</summary><p>Yes, you can bring your own cake, but a small $20 fee will be applied. Décor is welcome. Please check with management before bringing in your décor.</p></details>
+<details><summary>What does it cost?</summary><p>Build your quote at the top of this page and you get a price range on the spot. Tomas confirms the final number on your call. Because every event is different, deposits are set contract by contract. We walk you through it before you commit.</p></details>
+<details><summary>Open bar?</summary><p>Open bar, cash bar or drink tickets, your call. A dedicated bartender and a mini bar in your room are available as upgrades.</p></details>
+<details><summary>How does the food work?</summary><p>Two ways. A short menu of our most popular dishes handed to your guests when they sit down, or a buffet: tacos, appetizers, fajitas, enchiladas, anything on the menu, built the way you want it.</p></details>
+<details><summary>Which dates are unavailable?</summary><p>Cinco de Mayo, Valentine's Day, Thanksgiving and July 4. We are closed December 24 and 25. On New Year's Eve, private rooms are available at holiday rates, see <a href="/new-years-eve">New Year's Eve</a>. All other nights are open.</p></details>
+<details><summary>How far out should we book?</summary><p>The sooner, the better. Rooms book fast.</p></details>
+<details><summary>Do you do kids' menus and dietary needs?</summary><p>Every event menu has vegetarian, vegan and gluten-free built in. Kids eat from their own menu.</p></details>
+</div>
+</div>
 </section>
 </main>
 
