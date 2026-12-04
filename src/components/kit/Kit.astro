@@ -41,6 +41,8 @@
   /* ---- buttons ---- */
   .kt-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
   .kt-btn { display: inline-flex; align-items: center; justify-content: center; background: rgb(56, 176, 73); color: rgb(12, 18, 13); font-weight: 800; font-size: 15px; padding: 16px 24px; border-radius: 12px; min-height: 52px; box-sizing: border-box; box-shadow: rgba(56, 176, 73, 0.35) 0px 0px 30px; border: 0; cursor: pointer; font-family: inherit; text-align: center; }
+  /* [data-c1p-root] a (0,1,1) paints links gold and beat .kt-btn, leaving gold text on the green button. */
+  [data-c1p-root] .kt-btn:not(.is-ghost) { color: rgb(12, 18, 13); }
   .kt-btn.is-ghost { background: rgba(18, 18, 16, 0.4); color: rgb(234, 226, 214); font-weight: 700; border: 1.5px solid rgba(185, 156, 102, 0.75); box-shadow: none; }
   .kt-sec[data-band="cream"] .kt-btn.is-ghost { background: transparent; color: rgb(18, 18, 16); border-color: rgba(18, 18, 16, 0.55); }
   .kt-btn:focus-visible, .kt-route:focus-visible { outline: 2px solid rgb(214, 188, 133); outline-offset: 3px; }
