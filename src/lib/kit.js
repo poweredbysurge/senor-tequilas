@@ -31,7 +31,7 @@ export const PHOTOS = {
   platters: { src: '/images/site/quince-platters.jpg', w: 1400, h: 1050, s: true, alt: 'A table covered edge to edge with party platters: a molcajete, tacos, tortas, shrimp, fries and margaritas' },
   valentinesRoom: { src: '/images/site/valentines-rose-room.jpg', w: 1600, h: 1020, s: true, alt: 'A dining room of painted wooden chairs and colorful tables in front of red curtains and a mural of a doorway framed in red roses' },
   intlRoom: { src: '/images/site/international-room-long-tables.webp', w: 1600, h: 900, s: true, alt: 'The International Room: long tables of hand-painted chairs under a turquoise wall hung with painted masks' },
-  cincoTacos: { src: '/images/dishes/tacos-cinco-mamalones.jpg', w: 1579, h: 1201, s: true, alt: 'Five street tacos with different fillings around a bowl of green salsa, with lime wedges' },
+  cincoTacos: { src: '/images/dishes/tacos-cinco-mamalones.jpg', w: 1579, h: 1201, s: true, alt: 'Five street tacos with different fillings around three salsas, with cucumber, radish and lime' },
 };
 export const photoSrcset = (p) => (p.s ? `${p.src.replace(/\.(jpg|webp)$/, '-800.webp')} 800w, ${p.src} ${p.w}w` : undefined);
 // for Base.astro's LCP_IMAGE map: the same strings the hero <img> carries
