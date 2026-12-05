@@ -1,0 +1,17 @@
+---
+// The EN / ES switch in every header (Mario, 4 Dec 2026). On an English page it points at the
+// Spanish twin when there is one (src/data/es/index.mjs), else at the Spanish home. The Spanish
+// pages are written from the English ones after the build, and scripts/es/build-es.mjs turns
+// this link round to point back at the English page. See DESIGN-DEBT.md entry 177.
+import { esTwin } from '../data/es/index.mjs';
+const href = esTwin(Astro.url.pathname) || '/es';
+---
+<a data-lang-toggle href={href} hreflang="es" lang="es" aria-label="Ver esta página en español" class="lang-toggle">ES</a>
+<style is:global>
+  .lang-toggle { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; box-sizing: border-box; padding: 0 10px; border-radius: 999px; border: 1px solid rgb(46, 44, 37); color: rgba(234, 226, 214, 0.85); font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 14px; letter-spacing: 0.08em; text-decoration: none; }
+  /* A phone header has no room for it beside Reserve and Order: there it lives in the menu panel. */
+  @media (max-width: 479px) { header .lang-toggle { display: none; } }
+  /* The Spanish nav is longer: tighter tracking keeps it clear of the buttons at 1200. */
+  html[lang="es"] header nav a { letter-spacing: 0.02em !important; }
+  .lang-toggle:hover { border-color: rgba(185, 156, 102, 0.75); color: rgb(246, 239, 228); }
+</style>
