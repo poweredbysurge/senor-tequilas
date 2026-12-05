@@ -3,6 +3,7 @@ import '../styles/site.css';
 import '../styles/overlay.css';
 import '../styles/tweaks.css';
 import MobileMenu from '../components/MobileMenu.astro';
+import LangToggle from '../components/LangToggle.astro';
 import business from '../data/business.json';
 import { GUIDE_LCP } from '../data/guides.js';
 import { PHOTOS as KIT_PHOTOS, HERO_SIZES as KIT_HERO_SIZES, kitLcp } from '../lib/kit.js';
@@ -272,6 +273,7 @@ const jsonLd = {
       <script is:inline>document.documentElement.style.setProperty('--pv', document.querySelector('[data-preview-bar]').offsetHeight + 'px');</script>
     )}
     <slot />
+    <LangToggle />
     <MobileMenu />
     <script is:inline>
       /* Scroll reveals. See DESIGN-DEBT.md entry 66.
