@@ -3,10 +3,12 @@ import '../styles/site.css';
 import '../styles/overlay.css';
 import '../styles/tweaks.css';
 import MobileMenu from '../components/MobileMenu.astro';
+import LangToggle from '../components/LangToggle.astro';
 import business from '../data/business.json';
 import { GUIDE_LCP } from '../data/guides.js';
 import { PHOTOS as KIT_PHOTOS, HERO_SIZES as KIT_HERO_SIZES, kitLcp } from '../lib/kit.js';
 import { isPreview } from '../data/preview-pages';
+import { esTwin } from '../data/es/index.mjs';
 
 // noindex: keep a page out of search. A page listed in src/data/preview-pages.ts gets it
 // automatically, along with the preview bar; ldExtra adds fields to this page's Restaurant node.
@@ -21,6 +23,9 @@ const site = business.siteUrl;
 const onSite = (u) => site + new URL(u, site).pathname;
 const absolute = (u) => (u.startsWith('http') ? onSite(u) : site + u);
 const pageUrl = onSite(canonical);
+// The Spanish twin, if this page has one: hreflang both ways. scripts/es/build-es.mjs copies
+// these three tags onto the Spanish page unchanged. See DESIGN-DEBT.md entry 177.
+const esAlt = esTwin(new URL(canonical, site).pathname);
 
 // The LCP element per route. See the preload in the head below.
 const LCP_IMAGE = {
@@ -132,6 +137,9 @@ const jsonLd = {
     {robotsNoindex
       ? <meta name="robots" content="noindex, nofollow" />
       : <link rel="canonical" href={pageUrl} />}
+    {esAlt && !robotsNoindex && <link rel="alternate" hreflang="en" href={pageUrl} />}
+    {esAlt && !robotsNoindex && <link rel="alternate" hreflang="es" href={site + esAlt} />}
+    {esAlt && !robotsNoindex && <link rel="alternate" hreflang="x-default" href={pageUrl} />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={business.name} />
     <meta property="og:locale" content="en_US" />
@@ -265,6 +273,7 @@ const jsonLd = {
       <script is:inline>document.documentElement.style.setProperty('--pv', document.querySelector('[data-preview-bar]').offsetHeight + 'px');</script>
     )}
     <slot />
+    <LangToggle />
     <MobileMenu />
     <script is:inline>
       /* Scroll reveals. See DESIGN-DEBT.md entry 66.
@@ -444,7 +453,12 @@ const jsonLd = {
         function render() {
           var s = status();
           if (!s) return;
-          var text = s.open
+          /* Spanish pages (DESIGN-DEBT.md entry 177) are <html lang="es"> */
+          var es = document.documentElement.lang === 'es';
+          var ES_DAY = { tomorrow: 'mañana', Monday: 'el lunes', Tuesday: 'el martes', Wednesday: 'el miércoles', Thursday: 'el jueves', Friday: 'el viernes', Saturday: 'el sábado', Sunday: 'el domingo' };
+          var text = es
+            ? (s.open ? 'Abierto ahora, hasta las ' + label(s.until) : 'Cerrado, abrimos ' + (s.day ? ES_DAY[s.day] + ' ' : '') + 'a las ' + label(s.next))
+            : s.open
             ? 'Open now, until ' + label(s.until)
             : 'Closed, opens ' + (s.day ? s.day + ' ' : '') + label(s.next);
           for (var i = 0; i < pills.length; i++) {
@@ -686,8 +700,8 @@ const jsonLd = {
               img: '/images/dishes/fajita-mazatlan.jpg', alt: 'Mixed fajitas skillet with shrimp and steak', href: '/fajitas-molcajetes' }
           ],
           'Margaritas': [
-            { name: 'The Big Mami', short: 'Fifty-six ounces, one glass',
-              full: 'Fifty-six ounces in one glass. Meant to be shared, photographed, and regretted slightly. Two for one on Mondays.',
+            { name: 'The Big Mami', short: 'Fifty-four ounces, one glass',
+              full: 'Fifty-four ounces in one glass. Meant to be shared, photographed, and regretted slightly. Two for one on Mondays.',
               img: '/images/dishes/big-mami.jpg', alt: 'A spread of hand crafted margaritas on the bar', href: '/margaritas' },
             { name: 'Tamarindo', short: 'Pulp made from scratch in-house',
               full: 'Tamarind pulp made from scratch in-house, not a syrup. Sweet, sour, a little sticky.',
