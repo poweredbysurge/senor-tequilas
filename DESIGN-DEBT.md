@@ -5323,3 +5323,20 @@ Roberto's edits to the four Dec 16 batch pages (Mario approved applying them and
 - **`/easter`:** Big Mami 56 oz to 54 oz.
 - **Super Bowl guide:** `design/copy/guides/super-bowl-germantown-md.md` still said "56-ounce" (missed in entry 176, also live). Now 54-ounce.
 - **Checked:** `npm run build` passes; `dist/` has no "56 oz", "56-ounce", "Fifty-six" or "56 onzas"; no "$6" margarita on the Spanish page; no "$13" on /margaritas; no em dashes on the four pages. `npm run check-build` was not run on this Mac (Playwright's browser is not installed here).
+
+## 180. New /family-friendly hero photo, and the language toggle in brand green, 7 December
+
+Mario approved both and publishing them, 7 December.
+
+- **`/family-friendly` hero:** this replaces the kids-at-the-table photo (`kidsTable`, still in `kit.js`, unused) with a 4:5 portrait of kids eating a kids' meal in a painted booth. The portrait version was made in Higgsfield from the kids-meal photo shared on 7 December, so like entry 173 it is an **approved exception** to the "never generate an image" rule. The original is kept byte for byte, untracked, at `workspace/clients/senor-tequilas/design/photos/kids-meal-2026-12-07/kids-meal-portrait-4x5.png` (1856x2304). The site files follow the `/images/site/` pattern, made with sharp, which drops metadata: `kids-meal-booth.webp` (1600x1986), `kids-meal-booth-800.webp`, and a plain `kids-meal-booth.jpg` (1200x1490, q85) for share cards and for embedding in a Google Doc by URL. The `kit.js` entry is `kidsMeal`, and its alt text is "Kids sharing quesadillas, fries and a cheeseburger in a painted booth at Señor Tequila's in Germantown". `Base.astro`'s LCP preload now points at the new photo. og:image and twitter now use the JPG instead of the old webp.
+- **Portrait layout:**
+  - **Desktop:** the hero figure is `align-self: stretch` instead of `center`, so the frame runs the full height of the copy column rather than staying at the 440px minimum. That keeps a portrait photo from being cut down to a letterbox.
+  - **Phones:** the frame keeps the kit's 4:3. `object-position: 50% 62%` keeps the kids' faces and the plates, which sit in the lower half of the photo, in frame.
+  - **Checked:** the built page at 1440 and 375.
+- **Language toggle (`LangToggle.astro`):** the floating ESPAÑOL / ENGLISH pill was dark and easy to miss. It now matches the header Order button:
+  - **Colors:** `--st-green` (rgb 56, 176, 73) background, `--st-ink` (rgb 12, 18, 13) text and globe. The contrast is 6.75:1.
+  - **Hover and focus:** `--st-green-hi` (rgb 76, 201, 95), 8.87:1, with the same green glow as `.scp2`.
+  - **Unchanged:** the size, the position and the rule that lifts it above the guides' foot bar.
+  - **Both languages:** the Spanish pages get the same component from the post-build transform, so English and `/es` look the same. Checked on `/family-friendly` and `/es`.
+- **Spanish pages:** no English copy changed on a page with a Spanish twin, and `/family-friendly` is not one of the `/es` pages, so `scripts/es/extract.mjs` was not needed.
+- **Checked:** `npm run build` passes, and there are 5 Spanish pages.

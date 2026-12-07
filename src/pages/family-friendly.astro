@@ -15,14 +15,17 @@ import { PHOTOS, photoSrcset, HERO_SIZES, moreThan, RATING, MAPS_URL, ADDRESS_LI
   /family-friendly, a service page on PAGE-TEMPLATES.md blueprint 4.1. Copy is verbatim from the
   Dec 16 to Jan 15 batch (final copy of Dec 3, 2026, after the client's two rounds).
 
-  Hero: HeroSplit, the client's kids-at-the-table photo as the lead photo, as the brief asks.
-  Photo requested: a kids' meal on a plate (no such photo yet, so that slot is left out).
+  Hero: HeroSplit. Since 7 Dec 2026 the lead photo is the portrait kids'-meal booth photo (entry 180);
+  the figure stretches to the copy column on desktop so the 4:5 photo is not cut to a letterbox,
+  and object-position keeps the kids and the plates (the lower half) in frame on phones.
 */
 const PAGE = '/family-friendly';
 assertFacts(PAGE, { street: '20021 Century Blvd', phone: '301-569-4574', hours: HOURS_NOV16 });
 
 const CRUMBS = [{ name: 'Home', href: '/' }, { name: 'Family-Friendly Dining', href: PAGE }];
-const HERO = PHOTOS.kidsTable;
+const HERO = PHOTOS.kidsMeal;
+// share cards get the plain JPG copy of the hero (also the URL a Google Doc embeds)
+const SHARE = { src: '/images/site/kids-meal-booth.jpg', w: 1200, h: 1490 };
 const R_GRAN = reviewExcerpt('Maddy Cat', 'Sergio was an awesome server. He was very patient with my grandchildren. He made the evening very enjoyable.');
 const R_TEAM = reviewExcerpt('George Ju', 'they set up a dedicated space for us on the outdoor patio that worked perfectly for our group... our server, Emil, was able to split checks by family');
 
@@ -55,7 +58,7 @@ const ld = [
   faqLd(FAQ),
 ];
 ---
-<Base title="Kid-Friendly Restaurant in Germantown, MD | Señor Tequila's" description="A family-friendly Mexican restaurant in Germantown, MD: a kids' menu with rice and beans or fries, all-ages dining rooms, Sunday mariachi. Reserve a table." canonical="https://senortequilas.com/family-friendly" ogImage={HERO.src} shareImage={{ src: HERO.src, w: HERO.w, h: HERO.h }} route={PAGE}>
+<Base title="Kid-Friendly Restaurant in Germantown, MD | Señor Tequila's" description="A family-friendly Mexican restaurant in Germantown, MD: a kids' menu with rice and beans or fries, all-ages dining rooms, Sunday mariachi. Reserve a table." canonical="https://senortequilas.com/family-friendly" ogImage={SHARE.src} shareImage={SHARE} route={PAGE}>
 <div class="kt">
   <Kit />
   <Header5 />
@@ -77,9 +80,9 @@ const ld = [
           </div>
           <p class="kt-trust"><b aria-hidden="true">★★★★★</b><span>{RATING} stars from {moreThan(business.reviews.total)} Google reviews.</span></p>
         </div>
-        <figure class="kt-hero-photo" style="align-self: center;">
+        <figure class="kt-hero-photo" style="align-self: stretch;">
           <div class="kt-frame" style={`aspect-ratio: ${HERO.w} / ${HERO.h}; height: auto;`}>
-            <img src={HERO.src} srcset={photoSrcset(HERO)} sizes={HERO_SIZES.split} alt={HERO.alt} width={HERO.w} height={HERO.h} loading="eager" fetchpriority="high" decoding="async" style="object-position: 50% 50%;" />
+            <img src={HERO.src} srcset={photoSrcset(HERO)} sizes={HERO_SIZES.split} alt={HERO.alt} width={HERO.w} height={HERO.h} loading="eager" fetchpriority="high" decoding="async" style="object-position: 50% 62%;" />
           </div>
         </figure>
       </div>

@@ -35,6 +35,8 @@ export const PHOTOS = {
   // were picked by the client in the approval doc (Dec 3); the rest were already in the repo.
   mariachiGroup: { src: '/images/site/mariachi-group-2026.jpg', w: 1350, h: 1800, s: true, alt: 'The mariachi group at Señor Tequila\'s in front of the La Ultima y Nos Vamos neon flower wall' },
   kidsTable: { src: '/images/site/kids-at-the-table-hd.webp', w: 1600, h: 1026, s: true, alt: 'Two kids coloring at a booth at Señor Tequila\'s' },
+  // the /family-friendly hero from 7 Dec 2026 (Mario): portrait 4:5, the kids and the food sit in the lower half
+  kidsMeal: { src: '/images/site/kids-meal-booth.webp', w: 1600, h: 1986, s: true, alt: "Kids sharing quesadillas, fries and a cheeseburger in a painted booth at Señor Tequila's in Germantown" },
   birthdayTable: { src: '/images/site/celebration-cake.jpg', w: 1600, h: 1069, s: true, alt: 'A birthday table with a cake and a sparkler, staff in black shirts and the family cheering and taking photos' },
   cheesePull: { src: '/images/4027f5f63b179fad.jpg', w: 573, h: 860, alt: 'A guest pulling apart a quesadilla, the melted cheese stretching between the two halves' },
   tortillaGriddle: { src: '/images/9120a505c92f1281.jpg', w: 860, h: 574, alt: 'Two cooks making corn tortillas on the griddle in the kitchen' },
