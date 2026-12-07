@@ -49,7 +49,7 @@ Screens also run in the International Room and the patio, most likely with the s
 
 Feb 14 is also Valentine's Day, so the kitchen runs a limited menu that day: our top 30 dishes plus the Valentine's specials. These are the game-day regulars to look for:
 
-- **The Big Mami.** A 56-ounce margarita in one glass for the table. Lime, mango, strawberry, guava, blackberry or passion fruit, rocks or frozen.
+- **The Big Mami.** A 54-ounce margarita in one glass for the table. Lime, mango, strawberry, guava, blackberry or passion fruit, rocks or frozen.
 - **Cinco Mamalones.** Five [street tacos](/street-tacos) on one plate: grilled steak, grilled chicken, chorizo, carnitas and al pastor.
 - **Birria Fries.** Seasoned fries under eight-hour birria and house white queso, with consommé on the side.
 - **Chicken Wings.** Six naked bone-in wings with cilantro aioli and chipotle ranch.
