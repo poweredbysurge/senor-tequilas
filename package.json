@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Señor Tequila's, Claude Design port",
   "scripts": {
-    "build": "astro build",
+    "build": "astro build && node scripts/es/build-es.mjs",
     "build:drafts": "GUIDES_DRAFTS=1 astro build --outDir dist-drafts",
     "preview": "astro preview",
     "extract": "node scripts/extract.mjs",

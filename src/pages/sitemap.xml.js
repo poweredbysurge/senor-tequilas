@@ -12,6 +12,7 @@ import { readFileSync } from 'node:fs';
 import business from '../data/business.json';
 import { PREVIEW_PAGES } from '../data/preview-pages';
 import { publishedGuides, isoDate } from '../lib/guides.js';
+import { ES_ROUTES } from '../data/es/index.mjs';
 
 const files = Object.keys(import.meta.glob('./**/*.astro'));
 
@@ -66,7 +67,11 @@ const pages = files
     return { path, lastmod: path === '/guides' ? guidesModified : lastModified(f, boundary) };
   })
   .concat(guides.map((g) => ({ path: g.data.url, lastmod: isoDate(g.data.date_modified) })))
-  .filter((p) => !PREVIEW_PAGES.includes(p.path))
+  .filter((p) => !PREVIEW_PAGES.includes(p.path));
+// The Spanish twins (DESIGN-DEBT.md entry 177) are written after the build, so they are not in
+// src/pages; each takes its English page's lastmod, since it is rebuilt from that page.
+pages.push(...pages.filter((p) => ES_ROUTES[p.path]).map((p) => ({ path: ES_ROUTES[p.path], lastmod: p.lastmod })));
+pages
   .sort((a, b) => (a.path === '/' ? -1 : b.path === '/' ? 1 : a.path.localeCompare(b.path)));
 
 const dated = pages.filter((p) => p.lastmod).length;

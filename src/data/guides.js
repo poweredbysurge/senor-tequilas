@@ -76,7 +76,7 @@ export const GUIDES = {
         { src: '/images/site/dining-room-night.webp', w: 1500, h: 880, srcset: '/images/site/dining-room-night-800.webp 800w, /images/site/dining-room-night.webp 1500w', alt: 'The bar area on a busy night: guests at painted tables under a flower ceiling and woven lanterns, the lit heart-shaped back bar and TVs along the wall', caption: 'The bar area: 108 seats and 13-plus TVs.' },
       ],
       'What to order for the game': [
-        { src: '/images/dishes/tacos-cinco-mamalones.jpg', w: 1579, h: 1201, ratio: '1 / 1', srcset: '/images/dishes/tacos-cinco-mamalones-800.webp 800w, /images/dishes/tacos-cinco-mamalones.jpg 1579w', alt: 'Five street tacos with different fillings around a bowl of green salsa, with lime wedges', caption: 'Cinco Mamalones, Birria Fries and Chicken Wings.' },
+        { src: '/images/dishes/tacos-cinco-mamalones.jpg', w: 1579, h: 1201, ratio: '1 / 1', srcset: '/images/dishes/tacos-cinco-mamalones-800.webp 800w, /images/dishes/tacos-cinco-mamalones.jpg 1579w', alt: 'Five street tacos with different fillings around three salsas, with cucumber, radish and lime', caption: 'Cinco Mamalones, Birria Fries and Chicken Wings.' },
         { src: '/images/dishes/birria-fries.jpg', w: 1600, h: 871, ratio: '1 / 1', srcset: '/images/dishes/birria-fries-800.webp 800w, /images/dishes/birria-fries.jpg 1600w', alt: 'Fries under shredded birria and white queso on a long plate, with a cup of consommé behind' },
         { src: '/images/dishes/mexican-chicken-wings.jpg', w: 1253, h: 1050, ratio: '1 / 1', srcset: '/images/dishes/mexican-chicken-wings-800.webp 800w, /images/dishes/mexican-chicken-wings.jpg 1253w', alt: 'Bone-in chicken wings in a wire basket with two dipping sauces, carrot and celery sticks' },
       ],

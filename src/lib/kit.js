@@ -46,7 +46,7 @@ export const PHOTOS = {
   mariachiFlag: { src: '/images/site/mariachi-trio-flag.webp', w: 1200, h: 1600, s: true, alt: 'A mariachi trio in Mexico jerseys playing under a Mexican flag in the bar' },
   tacosOverhead: { src: '/images/site/tacos-overhead-margarita.webp', w: 1024, h: 1536, s: true, alt: 'Plates of tacos with salsas and a big red margarita on a painted table, seen from above' },
   intlRoomParty: { src: '/images/site/international-room-airplane-delivery.webp', w: 1600, h: 1069, s: true, alt: 'Staff celebrating with a family table in the International Room' },
-  cincoTacos: { src: '/images/dishes/tacos-cinco-mamalones.jpg', w: 1579, h: 1201, s: true, alt: 'Five street tacos with different fillings around a bowl of green salsa, with lime wedges' },
+  cincoTacos: { src: '/images/dishes/tacos-cinco-mamalones.jpg', w: 1579, h: 1201, s: true, alt: 'Five street tacos with different fillings around three salsas, with cucumber, radish and lime' },
 };
 export const photoSrcset = (p) => (p.s ? `${p.src.replace(/\.(jpg|webp)$/, '-800.webp')} 800w, ${p.src} ${p.w}w` : undefined);
 // for Base.astro's LCP_IMAGE map: the same strings the hero <img> carries
