@@ -5361,3 +5361,17 @@ Mario sent a different portrait photo and asked to use it on /family-friendly in
 - **Wiring:** the `kit.js` entry `kidsMeal` points at the new files, with w/h 1108/1420, which also sets the frame's aspect-ratio. The LCP preload follows it. The alt text is unchanged.
 - **Phones:** `object-position` is now `50% 60%`. The 4:3 frame shows about 25% to 84% of the photo's height, so the faces (about 35 to 55%) and the plates (about 75%) stay in frame. Desktop keeps entry 180's stretched figure.
 - **Removed:** the entry 180 files `kids-meal-booth.webp`, `-800.webp` and `.jpg`. Nothing in the repo or workspace referenced them.
+
+## 183. Upcoming events: Easter gets the family photo, every photo card is portrait 4:5, 7 December
+
+Mario, on the homepage: the Easter Sunday and Valentine's Day cards sit next to each other and looked like the same picture, and the picture should be portrait. He asked for a family photo on Easter.
+
+- **Cause:** not a shared URL or a CSS override. In `src/components/UpcomingEvents.astro`, Valentine's used `addon-mariachi-ensemble-800.webp` (16:9 landscape) and Easter used `mariachi-group-2026-800.webp` (3:4). Both are the same burgundy mariachi in front of the same flower wall, so back to back they read as one repeated image. On desktop each card's art takes its `photo.ratio`, so Valentine's showed as a landscape strip.
+- **Fix, scoped to the events data:**
+  - **Easter:** `kids-booth-800.webp` (800x1025), the `/family-friendly` hero from entry 182, with its `kit.js` alt text. Already tracked; no new image files.
+  - **Valentine's Day:** the portrait `mariachi-group-2026-800.webp`, moved over from Easter, so its live mariachi line keeps a mariachi photo. The landscape ensemble photo is no longer used in this section.
+  - **Ratio:** Holiday Parties, Valentine's and Easter now carry `ratio: '4 / 5'`, like the nightly carousel cards. Holiday Parties also gets its `w`/`h`.
+  - **Left as is:** the NYE card stays 3:4, because it is a text flyer and a 4:5 crop would cut its lettering.
+- **Crop note:** `mexican-room-800.webp` (Holiday Parties) is landscape (800x533). At 4:5 it shows the center of the room only. It was already cropped (to 9:16 before), so this is milder, but a portrait room photo would be better when one is supplied.
+- **Spanish:** `/es` is generated from the English page. The new alt has a Spanish line in `src/data/es/p-home.json`.
+- **Checked:** `npm run build` passes, 5 Spanish pages. Built `dist/index.html` and `dist/es/index.html` card art: Holiday Parties, NYE, Valentine's and Easter measure 202x253, 193x257, 202x253 and 202x253 at 390 wide, and 322x403, 322x430, 322x403 and 322x403 at 1440.
