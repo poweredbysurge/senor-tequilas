@@ -5340,3 +5340,11 @@ Mario approved both and publishing them, 7 December.
   - **Both languages:** the Spanish pages get the same component from the post-build transform, so English and `/es` look the same. Checked on `/family-friendly` and `/es`.
 - **Spanish pages:** no English copy changed on a page with a Spanish twin, and `/family-friendly` is not one of the `/es` pages, so `scripts/es/extract.mjs` was not needed.
 - **Checked:** `npm run build` passes, and there are 5 Spanish pages.
+
+## 181. The nightly carousel in Spanish: right night, right photo, 7 December
+
+Mario's phone, Monday evening on /es: the "Hay una razón para venir cada noche" rail showed Karaoke (Thursday) as HOY, and the cards showed the old stock art (a molcajete on Karaoke) instead of the nightly flyers.
+
+Cause: `tonightCarousel()` in `src/layouts/Base.astro` found each card's night by matching the English labels (Mondays, Tuesdays ...). The Spanish twins made by `scripts/es` (entry 177) carry Lunes, Martes ..., so no card matched. Nothing was rotated, the badge stayed where the design draws it (Thursday), and `data-day` was left empty, so the flyer overrides in `tweaks.css` entry 23 (keyed on `data-day`) never applied and the design's original images showed through.
+
+Fix: the function now reads the label in either language and stamps `data-day` in English, so the existing flyer CSS and today logic work unchanged on /es and /es/happy-hour. English pages behave exactly as before.
