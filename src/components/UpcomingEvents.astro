@@ -105,7 +105,7 @@ const EVENTS = [
       'Fajita buffet from $26',
       'December weekends are going fast',
     ],
-    photo: { src: '/images/site/mexican-room-800.webp', alt: 'The Mexican Room set for dinner: long tables, painted wooden chairs and a star lantern' },
+    photo: { src: '/images/site/mexican-room-800.webp', w: 800, h: 533, ratio: '3 / 4', alt: 'The Mexican Room set for dinner: long tables, painted wooden chairs and a star lantern' },
     hideAfter: '2026-12-24',
     gallery: null,
   },
@@ -140,7 +140,8 @@ const EVENTS = [
       "A limited menu: our top 30 dishes plus Valentine's Day specials",
       'The Super Bowl in the bar area',
     ],
-    photo: { src: '/images/site/addon-mariachi-ensemble-800.webp', w: 800, h: 450, ratio: '16 / 9', alt: 'A seven-piece mariachi in burgundy charro suits with guitars, a violin and a trumpet, in front of a wall of flowers' },
+    // portrait 3:4, the NYE flyer's shape, so every card matches (DESIGN-DEBT.md entry 183)
+    photo: { src: '/images/site/mariachi-group-2026-800.webp', w: 800, h: 1067, ratio: '3 / 4', alt: "The mariachi group at Señor Tequila's in front of the La Ultima y Nos Vamos neon flower wall" },
     hideAfter: '2027-02-15',
     gallery: null,
   },
@@ -155,7 +156,8 @@ const EVENTS = [
       'Live mariachi in the dining room from 6:30 PM',
       "A kids' menu and tables for the whole family",
     ],
-    photo: { src: '/images/site/mariachi-group-2026-800.webp', w: 800, h: 1067, ratio: '3 / 4', alt: "The mariachi group at Señor Tequila's in front of the La Ultima y Nos Vamos neon flower wall" },
+    // the /family-friendly hero photo (entry 182), so Easter no longer repeats Valentine's mariachi
+    photo: { src: '/images/site/kids-booth-800.webp', w: 800, h: 1025, ratio: '3 / 4', alt: "Kids sharing quesadillas, fries and a cheeseburger in a painted booth at Señor Tequila's in Germantown" },
     hideAfter: '2027-03-29',
     gallery: null,
   },
