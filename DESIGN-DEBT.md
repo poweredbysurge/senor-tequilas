@@ -5348,3 +5348,16 @@ Mario's phone, Monday evening on /es: the "Hay una razón para venir cada noche"
 Cause: `tonightCarousel()` in `src/layouts/Base.astro` found each card's night by matching the English labels (Mondays, Tuesdays ...). The Spanish twins made by `scripts/es` (entry 177) carry Lunes, Martes ..., so no card matched. Nothing was rotated, the badge stayed where the design draws it (Thursday), and `data-day` was left empty, so the flyer overrides in `tweaks.css` entry 23 (keyed on `data-day`) never applied and the design's original images showed through.
 
 Fix: the function now reads the label in either language and stamps `data-day` in English, so the existing flyer CSS and today logic work unchanged on /es and /es/happy-hour. English pages behave exactly as before.
+
+## 181. /family-friendly hero swapped to Mario's supplied photo, 7 December
+
+Mario sent a different portrait photo and asked to use it on /family-friendly in place of the entry 180 hero. He approved publishing.
+
+- **Original:** `kids-mexican-restaurant-booth-moment.png` (1108x1420, sha256 6e48e62b…6ccfb). It is kept byte for byte, untracked, at `workspace/clients/senor-tequilas/design/photos/kids-meal-2026-12-07/`.
+- **Site files:** sharp, metadata stripped, no upscaling. The new names mean no cache can serve the old photo:
+  - `public/images/site/kids-booth.webp` (1108x1420)
+  - `kids-booth-800.webp`
+  - `kids-booth.jpg` (1100x1410, q85), used for og:image and twitter
+- **Wiring:** the `kit.js` entry `kidsMeal` points at the new files, with w/h 1108/1420, which also sets the frame's aspect-ratio. The LCP preload follows it. The alt text is unchanged.
+- **Phones:** `object-position` is now `50% 60%`. The 4:3 frame shows about 25% to 84% of the photo's height, so the faces (about 35 to 55%) and the plates (about 75%) stay in frame. Desktop keeps entry 180's stretched figure.
+- **Removed:** the entry 180 files `kids-meal-booth.webp`, `-800.webp` and `.jpg`. Nothing in the repo or workspace referenced them.
