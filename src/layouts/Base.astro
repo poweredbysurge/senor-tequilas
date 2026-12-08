@@ -6,7 +6,8 @@ import MobileMenu from '../components/MobileMenu.astro';
 import LangToggle from '../components/LangToggle.astro';
 import business from '../data/business.json';
 import { GUIDE_LCP } from '../data/guides.js';
-import { PHOTOS as KIT_PHOTOS, HERO_SIZES as KIT_HERO_SIZES, kitLcp } from '../lib/kit.js';
+import { PHOTOS as KIT_PHOTOS, HERO_SIZES as KIT_HERO_SIZES, kitLcp, crumbLd } from '../lib/kit.js';
+import { crumbTrail } from '../data/crumbs.js';
 import { isPreview } from '../data/preview-pages';
 import { esTwin } from '../data/es/index.mjs';
 
@@ -129,6 +130,10 @@ const jsonLd = {
   },
   ...ldExtra,
 };
+
+// BreadcrumbList on every inner page named in src/data/crumbs.js. The templated pages and the
+// guides emit their own with crumbLd() and are not in that map. See DESIGN-DEBT.md entry 184.
+const crumbs = crumbTrail(new URL(canonical, site).pathname);
 ---
 <!doctype html>
 <html lang={lang}>
@@ -173,6 +178,7 @@ const jsonLd = {
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/barlow-400.woff2" />
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/barlow-condensed-600.woff2" />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    {crumbs && <script type="application/ld+json" set:html={JSON.stringify(crumbLd(crumbs))} />}
     <!-- GA4. Out of the critical path: this inline block is a few hundred bytes and does no
          network work; gtag.js itself is injected async only after the window load event, so it
          can never block rendering or compete with the LCP image. Hits are sent only from the

@@ -25,14 +25,40 @@ function swapText(raw) {
   return lead + dict[k] + trail;
 }
 
+// JSON-LD: the page's own url becomes the Spanish one. Whole URLs only (the url itself, or the
+// url plus a fragment or query), so a longer URL that merely starts with it is left alone: on
+// the homepage, whose url is the bare host, that is the image and the restaurant's @id. The
+// English breadcrumb is dropped; crumbTag() writes the Spanish one. DESIGN-DEBT.md entry 184.
+function swapLd(tag, enPath, esPath) {
+  if (/"@type":"BreadcrumbList"/.test(tag)) return '';
+  const own = (site + enPath).replace(/[.*+?^${}()|[\]\\\/]/g, '\\$&');
+  return tag.replace(new RegExp(own + (enPath === '/' ? '(?=")' : '(?=["#?])'), 'g'), site + esPath);
+}
+
+// A Spanish page's breadcrumb name, by its English path. The trail starts at the Spanish
+// homepage, and that page itself hangs off the English one.
+const ES_CRUMB = { '/': 'Español', '/menu': 'Menú', '/contact': 'Contacto', '/private-parties': 'Fiestas privadas', '/happy-hour': 'Happy Hour' };
+function crumbTag(enPath, esPath) {
+  if (!(enPath in ES_CRUMB)) { console.warn(`es: no breadcrumb name for ${enPath}, add it to ES_CRUMB`); return ''; }
+  const trail = enPath === '/'
+    ? [['Home', '/'], [ES_CRUMB['/'], esPath]]
+    : [['Inicio', ES_ROUTES['/']], [ES_CRUMB[enPath], esPath]];
+  const ld = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    inLanguage: 'es',
+    itemListElement: trail.map(([name, href], i) => ({ '@type': 'ListItem', position: i + 1, name, item: site + href })),
+  };
+  return `<script type="application/ld+json">${JSON.stringify(ld)}</script>`;
+}
+
 function swapTag(tag, enPath, esPath) {
   if (/^<nav\b/i.test(tag) && inHeader) inNav = true;
   if (/^<\/nav/i.test(tag)) inNav = false;
   if (/^<header\b/i.test(tag)) inHeader = true;
   if (/^<\/header/i.test(tag)) inHeader = false;
   if (/^<(script|style|!--)/i.test(tag)) {
-    // JSON-LD: the page's own url
-    if (/application\/ld\+json/.test(tag)) return tag.split(JSON.stringify(site + (enPath === '/' ? '/' : enPath)).slice(1, -1)).join(site + esPath);
+    if (/application\/ld\+json/.test(tag)) return swapLd(tag, enPath, esPath);
     return tag;
   }
   if (/^<html\b/i.test(tag)) return tag.replace(/lang="en"/, 'lang="es"');
@@ -64,7 +90,8 @@ function swapTag(tag, enPath, esPath) {
 
 for (const [enPath, esPath] of Object.entries(ES_ROUTES)) {
   const html = readFileSync(file(enPath), 'utf8');
-  const out = tokenize(html).map((tok) => (tok.t === 'text' ? swapText(tok.v) : swapTag(tok.v, enPath, esPath))).join('');
+  const out = tokenize(html).map((tok) => (tok.t === 'text' ? swapText(tok.v) : swapTag(tok.v, enPath, esPath))).join('')
+    .replace('</head>', () => crumbTag(enPath, esPath) + '</head>');
   mkdirSync('dist' + esPath, { recursive: true });
   writeFileSync(file(esPath), out);
 }

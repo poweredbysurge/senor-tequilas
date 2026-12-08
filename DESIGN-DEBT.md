@@ -5377,3 +5377,14 @@ Mario, on the homepage: the Easter Sunday and Valentine's Day cards sit next to 
   - `npm run build` passes and writes 5 Spanish pages.
   - In both `dist/index.html` and `dist/es/index.html`, all four cards carry `aspect-ratio: 3 / 4`.
   - At 390 wide, every flyer frame computes to 253px high. At 1440 wide, every card's art is 322x430.
+
+## 184. BreadcrumbList schema on every inner page, 8 December
+
+The HQ on-page check (SEO-12, site-health) flagged 31 inner pages with no BreadcrumbList: the 26 English pages not built from the section kit, and the 5 Spanish pages.
+
+- **English:** `src/data/crumbs.js` names each of the 26 pages and builds the trail (Home, then each named parent, then the page). `Base.astro` emits it with `crumbLd()` from `src/lib/kit.js`, the same shape the templated pages use. The 7 templated pages and the guides already emit their own and are not in the map, so no page carries two. The homepage has none. A new page goes in the map or brings its own.
+- **Spanish:** `scripts/es/build-es.mjs` drops the English breadcrumb and writes a Spanish one (`inLanguage: es`): Inicio (`/es`), then the page. `/es` itself is Home (`/`), then Español. Names are in `ES_CRUMB` in that script; a new Spanish route without a name logs a warning.
+- **Also fixed in build-es:** the JSON-LD url swap matched by prefix. On `/es`, whose English url is the bare host, the old code as written would also have rewritten the restaurant's `@id` and the image URL (to `/esimages/...`); on `/es/private-parties` it would have rewritten URLs of the pages under `/private-parties`. It now matches whole URLs only (the url, or the url plus a fragment or query). The old output was not captured before the change, so this is from reading the code.
+- **Schema only:** no visible breadcrumb was added to these pages, so no markup or CSS changed.
+- **Checked:** `npm run build` passes and writes 5 Spanish pages. All 42 inner pages in `dist/` carry exactly one BreadcrumbList and `dist/index.html` carries none. On `dist/es/index.html` the Restaurant node reads `url: .../es`, `@id: .../#restaurant` and an image under `/images/`. `npm run check-build` could not run in the HQ sandbox (no Playwright browser installed), so run it locally before merging.
+- **Not done in this change:** the same check's speed findings on the homepage (10 images over 300 KB, 28 images without width and height). They are on the web board.
