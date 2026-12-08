@@ -5349,7 +5349,7 @@ Cause: `tonightCarousel()` in `src/layouts/Base.astro` found each card's night b
 
 Fix: the function now reads the label in either language and stamps `data-day` in English, so the existing flyer CSS and today logic work unchanged on /es and /es/happy-hour. English pages behave exactly as before.
 
-## 181. /family-friendly hero swapped to Mario's supplied photo, 7 December
+## 182. /family-friendly hero swapped to Mario's supplied photo, 7 December
 
 Mario sent a different portrait photo and asked to use it on /family-friendly in place of the entry 180 hero. He approved publishing.
 
