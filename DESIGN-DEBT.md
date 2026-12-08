@@ -5377,3 +5377,12 @@ Mario, on the homepage: the Easter Sunday and Valentine's Day cards sit next to 
   - `npm run build` passes and writes 5 Spanish pages.
   - In both `dist/index.html` and `dist/es/index.html`, all four cards carry `aspect-ratio: 3 / 4`.
   - At 390 wide, every flyer frame computes to 253px high. At 1440 wide, every card's art is 322x430.
+
+## 184. /menu: full-size Flautitas photo in Appetizers, Mr. Burrito photo on the Handheld Burrito, 8 December
+
+The client texted two final menu changes (the menu is what their Linktree points to). Mario approved publishing.
+
+- **Appetizers, Flautitas:** the card showed the happy hour plate (four flautitas over lettuce), the same shot the Happy Hour section uses. It now uses the client's full-size `Flautitas.jpg` (8256x5504, sha256 4630594b…), resized to `public/images/dishes/flautitas-appetizer.jpg` (1600x1067, q84, metadata stripped). The new name means no cache serves the old photo. The Happy Hour flautitas card keeps `hh-flautitas*.webp`. The old `flautitas.jpg` is left in place, unreferenced. New alt text has its Spanish line in `src/data/es/p-menu1.json`.
+- **Handheld Burrito:** it showed `burrito.jpg`, which is a smothered burrito with shrimp, not the handheld one. It now uses `mr-burrito.jpg`, already in the repo and made from the client's `Mr. Burrito.jpg` (foil-wrapped halves, two sauces). The card also gets `data-photo-full` so tapping opens the full photo, like the other cards.
+- **Background:** both client shots are already on the black studio backdrop, so no background removal was needed.
+- **Originals:** byte for byte, untracked, at `workspace/clients/senor-tequilas/design/photos/menu-swap-2026-12-08/`.
