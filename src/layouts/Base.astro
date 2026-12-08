@@ -547,6 +547,7 @@ const jsonLd = {
 
           var DAYS = ['Sundays', 'Mondays', 'Tuesdays', 'Wednesdays', 'Thursdays', 'Fridays', 'Saturdays'];
           var today = DAYS[new Date().getDay()];
+          var ES_DAYS = { 'Domingos': 'Sundays', 'Lunes': 'Mondays', 'Martes': 'Tuesdays', 'Miércoles': 'Wednesdays', 'Jueves': 'Thursdays', 'Viernes': 'Fridays', 'Sábados': 'Saturdays' };
 
           var badge = rail.querySelector('[data-dc-tpl="96"]');
           var ACTIVE = 'rgb(56, 176, 73)';
@@ -554,10 +555,14 @@ const jsonLd = {
 
           var todayCard = null;
           cards.forEach(function (card) {
-            var label = (card.textContent || '').match(/(Sundays|Mondays|Tuesdays|Wednesdays|Thursdays|Fridays|Saturdays)/);
-            card.setAttribute('data-day', label ? label[1] : '');
+            // The Spanish twins (/es, /es/happy-hour) carry Lunes, Martes and so on, so the
+            // label is read in either language and stamped in English: data-day drives the
+            // flyer photos in tweaks.css entry 23. DESIGN-DEBT.md entry 181.
+            var m = (card.textContent || '').match(/(Sundays|Mondays|Tuesdays|Wednesdays|Thursdays|Fridays|Saturdays|Domingos|Lunes|Martes|Miércoles|Jueves|Viernes|Sábados)/);
+            var day = m ? (ES_DAYS[m[1]] || m[1]) : '';
+            card.setAttribute('data-day', day);
             card.style.borderColor = IDLE;
-            if (label && label[1] === today) todayCard = card;
+            if (day && day === today) todayCard = card;
           });
 
           if (todayCard) {
