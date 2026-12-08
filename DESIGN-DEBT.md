@@ -5377,3 +5377,13 @@ Mario, on the homepage: the Easter Sunday and Valentine's Day cards sit next to 
   - `npm run build` passes and writes 5 Spanish pages.
   - In both `dist/index.html` and `dist/es/index.html`, all four cards carry `aspect-ratio: 3 / 4`.
   - At 390 wide, every flyer frame computes to 253px high. At 1440 wide, every card's art is 322x430.
+
+## 184. WQA title and meta description rewrites on eleven pages, 8 December
+
+The site audit (WQA, fulfillment map B-06, SEO-12) flagged eleven URLs with high impressions and a low click rate at positions 3 to 6. Only the `title` and `description` passed to `Base` changed. No H1, body copy, schema or URL changed.
+
+- **Pages:** `/catering`, `/margaritas` (the audit's `/drinks/`, which 301s here), `/game-day`, `/happy-hour`, `/menu`, `/mexican-restaurant-gaithersburg-md`, `/our-story`, `/private-parties`, `/taco-tuesday`, `/takeout-delivery`, `/tequila-bar`.
+- **Rules:** titles are 50 to 60 characters, lead with the page's keyword and end in "| Señor Tequila's" (six of the old ones said "Señor Tequilas" or had no brand). Descriptions are 140 to 160 characters, name the town and end in an action.
+- **Facts:** every claim was already on the page it describes ($22 a person and 48 hours' notice on `/catering`, the $7 happy hour items from entry 179, free bingo 8 to 10 PM). The phone number is out of the `/takeout-delivery` description, so no business fact is hardcoded in a meta tag.
+- **H1s left alone:** the audit rows ask for title and meta only, each page already has one H1, and the "Germantown" H1 rule above stands.
+- **Spanish:** `/es/menu` and `/es/happy-hour` look up their title by the English string, so the keys in `src/data/es/p-menu1.json` and `p-contact-hh.json` were renamed to the new English titles.
