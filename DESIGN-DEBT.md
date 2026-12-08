@@ -5386,3 +5386,12 @@ The client texted two final menu changes (the menu is what their Linktree points
 - **Handheld Burrito:** it showed `burrito.jpg`, which is a smothered burrito with shrimp, not the handheld one. It now uses `mr-burrito.jpg`, already in the repo and made from the client's `Mr. Burrito.jpg` (foil-wrapped halves, two sauces). The card also gets `data-photo-full` so tapping opens the full photo, like the other cards.
 - **Background:** both client shots are already on the black studio backdrop, so no background removal was needed.
 - **Originals:** byte for byte, untracked, at `workspace/clients/senor-tequilas/design/photos/menu-swap-2026-12-08/`.
+
+## 185. /menu: the Handheld Burrito is renamed Mr. Burrito, 8 December
+
+Mario asked for the Handheld Burrito card on /menu to read "Mr. Burrito", which matches the photo from entry 184. He approved publishing.
+
+- **Change:** the card heading in `src/pages/menu.astro` now reads "Mr. Burrito". The description, price and photo are unchanged.
+- **Alt text:** now "Mr. Burrito, foil-wrapped and cut in half, with two dipping sauces", which describes the entry 184 photo.
+- **Spanish:** in `src/data/es/p-menu1.json`, the "Handheld Burrito" and old alt keys are replaced by `"Mr. Burrito": "Mr. Burrito"` and the new alt line, so `/es/menu` shows the same name.
+- **Other mentions:** a grep of `src/`, `public/` and `scripts/` found no other "Handheld Burrito" text.
