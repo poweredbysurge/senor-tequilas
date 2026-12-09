@@ -5395,3 +5395,10 @@ Mario asked for the Handheld Burrito card on /menu to read "Mr. Burrito", which 
 - **Alt text:** now "Mr. Burrito, foil-wrapped and cut in half, with two dipping sauces", which describes the entry 184 photo.
 - **Spanish:** in `src/data/es/p-menu1.json`, the "Handheld Burrito" and old alt keys are replaced by `"Mr. Burrito": "Mr. Burrito"` and the new alt line, so `/es/menu` shows the same name.
 - **Other mentions:** a grep of `src/`, `public/` and `scripts/` found no other "Handheld Burrito" text.
+
+## 186. Spam URLs: the `?shop/` query now answers 410 too, 9 December
+
+Search Console, 7 November to 6 December: 1,150 URLs had impressions and 1,110 were spam from the old hacked WordPress site (down from about 2,789 in the October 90-day pull and 1,450 on 3 November). Run through `isSpam()` from `middleware.js` (entry 152), 1,109 already answer 410. The one that passed was `/?shop/c/c368010003/`, a shop-style query that still served the homepage with a 200.
+
+- **Change:** `SPAM_QUERY` now also matches `shop/` and `product/` at the start of a query parameter. Checked: all 1,150 Search Console URLs (1,110 answer 410, the 40 real or old ones pass), and `?utm_source`, `?gclid` and `?shopping=1` still pass.
+- **What's left is Google's index catching up.** Most remaining spam URLs were last crawled before the 410s went live. They drop as Google recrawls them, and the Search Console Removals tool can hide the big prefix groups (`/?collections`, `/collections/`) in the meantime.

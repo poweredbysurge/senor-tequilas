@@ -10,6 +10,7 @@
 //   - /eightvo/t2u3r3n4e5y229639              a dictionary word, then letters and digits (380)
 //   - /collections/products/A3677911756/      and /shop/pg/36781159147 (88)
 //   - /?p=179                                  old WordPress post IDs, also answered 200
+//   - /?shop/c/c368010003/                    a shop-style query (Search Console, 9 December)
 // The property overview counted 1,728,161 not-indexed URLs against 529,653 indexed.
 
 export const config = {
@@ -19,7 +20,7 @@ export const config = {
 };
 
 // Query strings the site never uses. Marketing parameters (utm_*, gclid, fbclid) are untouched.
-const SPAM_QUERY = /(^|&)(collections|products)\/|(^|&)(p|page_id|attachment_id)=\d/i;
+const SPAM_QUERY = /(^|&)(collections|products?|shop)\/|(^|&)(p|page_id|attachment_id)=\d/i;
 
 // Store-style paths. The site has never had a shop.
 const SPAM_PATH = /^\/(collections|products?|shop|product-category|cart|checkout)(\/|$)/i;
