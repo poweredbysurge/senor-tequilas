@@ -178,7 +178,7 @@ export function toInquiry(q, cfg, d = describe(q, cfg)) {
 // One flat record for the leads sheet, posted to the Zapier hook. The first fourteen keys are
 // the sheet's own columns, in its order; the rest are there for a zap that wants them (the
 // calendar step reads callStart and callEnd).
-export function sheetRow(q, cfg, { d = describe(q, cfg), leadId = '', toastOk = false, now = new Date() } = {}) {
+export function sheetRow(q, cfg, { d = describe(q, cfg), leadId = '', toastOk = false, onCalendar = false, now = new Date() } = {}) {
   const received = new Intl.DateTimeFormat('en-US', { timeZone: cfg.call.timeZone, year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: '2-digit' }).format(now);
   const campaign = q.utm.campaign || (q.utm.source ? `${q.utm.source}${q.utm.medium ? ' / ' + q.utm.medium : ''}` : 'Website quote');
   return {
@@ -193,7 +193,7 @@ export function sheetRow(q, cfg, { d = describe(q, cfg), leadId = '', toastOk = 
     picks: d.picks.join(', '), eventStart: clock(q.start), eventEnd: clock(q.end),
     occasion: q.occasion, privateRoom: q.room, delivery: q.delivery, utensils: q.utensils, flexibleDate: q.type === 'party' ? q.flexible : '',
     callStart: d.callStart, callEnd: d.callEnd, callText: d.callText, callWith: cfg.call.with,
-    inToast: toastOk ? 'Yes' : 'No',
+    inToast: toastOk ? 'Yes' : 'No', onCalendar: onCalendar ? 'Yes' : 'No',
     utmSource: q.utm.source, utmMedium: q.utm.medium, utmCampaign: q.utm.campaign, utmContent: q.utm.content, utmTerm: q.utm.term,
     guestNote: q.notes,
   };
