@@ -10,7 +10,7 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import business from '../data/business.json';
-import { PREVIEW_PAGES } from '../data/preview-pages';
+import { PREVIEW_PAGES, LANDING_PAGES } from '../data/preview-pages';
 import { publishedGuides, isoDate } from '../lib/guides.js';
 import { ES_ROUTES } from '../data/es/index.mjs';
 
@@ -47,8 +47,10 @@ function lastModified(file, boundary) {
 const noindexHeaders = (JSON.parse(readFileSync('vercel.json', 'utf8')).headers || [])
   .filter((h) => (h.headers || []).some((x) => /x-robots-tag/i.test(x.key) && /noindex/i.test(x.value)))
   .map((h) => h.source).sort();
-if (JSON.stringify(noindexHeaders) !== JSON.stringify([...PREVIEW_PAGES].sort())) {
-  throw new Error(`preview pages out of step: preview-pages.ts has ${JSON.stringify(PREVIEW_PAGES)}, vercel.json noindex headers have ${JSON.stringify(noindexHeaders)}`);
+// Landing pages (the quote page the ads open) are kept out the same way and held to the same check.
+const OFF_SITEMAP = [...PREVIEW_PAGES, ...LANDING_PAGES];
+if (JSON.stringify(noindexHeaders) !== JSON.stringify([...OFF_SITEMAP].sort())) {
+  throw new Error(`preview and landing pages out of step: preview-pages.ts has ${JSON.stringify(OFF_SITEMAP)}, vercel.json noindex headers have ${JSON.stringify(noindexHeaders)}`);
 }
 
 const boundary = shallowBoundary();
@@ -67,7 +69,7 @@ const pages = files
     return { path, lastmod: path === '/guides' ? guidesModified : lastModified(f, boundary) };
   })
   .concat(guides.map((g) => ({ path: g.data.url, lastmod: isoDate(g.data.date_modified) })))
-  .filter((p) => !PREVIEW_PAGES.includes(p.path));
+  .filter((p) => !OFF_SITEMAP.includes(p.path));
 // The Spanish twins (DESIGN-DEBT.md entry 177) are written after the build, so they are not in
 // src/pages; each takes its English page's lastmod, since it is rebuilt from that page.
 pages.push(...pages.filter((p) => ES_ROUTES[p.path]).map((p) => ({ path: ES_ROUTES[p.path], lastmod: p.lastmod })));

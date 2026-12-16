@@ -39,7 +39,7 @@ export function buildToastLead(inq, toast) {
   const mins = minutesOf(inq.time);
   const values = map.type === 'catering'
     ? [[f.guests, inq.guests], [f.utensils, inq.utensils], [f.delivery, inq.delivery], [f.occasion, inq.details]]
-    : [[f.guests, inq.guests], [f.occasion, map.occasion], [f.notes, inq.details], [f.room, inq.room], [f.flexible, inq.flexible]];
+    : [[f.guests, inq.guests], [f.occasion, inq.occasion || map.occasion], [f.notes, inq.details], [f.room, inq.room], [f.flexible, inq.flexible]];
   return {
     firstName: parts[0],
     lastName: parts.slice(1).join(' '),

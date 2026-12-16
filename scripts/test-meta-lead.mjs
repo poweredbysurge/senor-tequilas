@@ -40,7 +40,7 @@ globalThis.fetch = async (url, init) => {
 const ENV = { META_LEAD_SECRET: 's3cret', TWILIO_ACCOUNT_SID: 'AC1', TWILIO_AUTH_TOKEN: 'tok', TWILIO_MESSAGING_SERVICE_SID: 'MG1', TWILIO_FROM: '+12402557959', LEAD_SMS_TO: '+1 (240) 555-0001, 3015550002', RESEND_API_KEY: 're', INQUIRY_FROM: 'Site <a@example.com>', INQUIRY_TO: 'm1@example.com,m2@example.com' };
 const call = async (body, { env = {}, headers = { 'x-lead-secret': 's3cret' }, method = 'POST' } = {}) => {
   calls = []; const saved = { ...process.env };
-  for (const k of [...Object.keys(ENV), 'META_LEADS', 'TOAST_LEADS', 'INQUIRY_BCC', 'LEAD_SMS_TO_CATERING']) delete process.env[k];
+  for (const k of [...Object.keys(ENV), 'META_LEADS', 'TOAST_LEADS', 'INQUIRY_BCC', 'INQUIRY_TO_ALSO', 'LEAD_SMS_TO_CATERING']) delete process.env[k];
   Object.assign(process.env, ENV, env);
   const out = {}; const res = { setHeader() {}, status: (c) => { out.status = c; return res; }, json: (j) => { out.json = j; return res; } };
   const log = console.log, err = console.error; console.log = () => {}; console.error = () => {};
@@ -98,5 +98,9 @@ r = await call({ ...LEAD, leadgen_id: 'L6' }); assert.equal(r.status, 502);
 twilioStatus = 201;
 r = await call({ ...LEAD, leadgen_id: 'L6' }); assert.equal(r.status, 200, 'a failed lead is not remembered, so the retry runs'); assert.equal(r.json.sms.sent, 2);
 resendStatus = 200;
+
+// INQUIRY_TO_ALSO adds people to the ad lead email
+r = await call({ ...LEAD, leadgen_id: 'L7' }, { env: { INQUIRY_TO_ALSO: 'tomas@example.com' } });
+assert.equal(r.status, 200); assert.ok(JSON.parse(of('resend').at(-1).init.body).to.includes('tomas@example.com'));
 
 console.log('api/meta-lead.js: all checks pass');

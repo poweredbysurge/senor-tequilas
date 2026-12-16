@@ -10,6 +10,10 @@
 //   INQUIRY_TO_CATERING, INQUIRY_TO_PRIVATE_PARTY, INQUIRY_TO_QUINCEANERA, INQUIRY_TO_WEDDING,
 //   INQUIRY_TO_CONTACT
 //                    optional. Recipients for one form only, replacing INQUIRY_TO for it.
+//   INQUIRY_TO_ALSO  optional. Addresses added to every event lead email, on top of INQUIRY_TO
+//                    or the per-form list: the website event forms here, the ad leads in
+//                    api/meta-lead.js and the quotes in api/quote.js. Not the contact form.
+//                    The one place to add a person to every lead path at once.
 //   INQUIRY_BCC      optional. Addresses blind copied on the managers' notification, for
 //                    someone watching the forms. Not shown to the managers, not copied on the
 //                    guest's confirmation, and not part of any reply-to.
@@ -160,7 +164,9 @@ export default async function handler(req, res) {
   const key = env('RESEND_API_KEY').replace(/\s/g, '');
   const from = env('INQUIRY_FROM');
   const perForm = env('INQUIRY_TO_' + inq.form.toUpperCase().replace(/-/g, '_'));
-  const to = list(perForm || env('INQUIRY_TO'));
+  // One address once, however the lists overlap or are capitalised.
+  const also = FORMS[inq.form].event ? list(env('INQUIRY_TO_ALSO')) : [];
+  const to = [...new Map([...list(perForm || env('INQUIRY_TO')), ...also].map((a) => [a.toLowerCase(), a])).values()];
   const bcc = list(env('INQUIRY_BCC'));
   if (!key || !from || !to.length) {
     console.error('inquiry: not configured', { key: !!key, from: !!from, to: to.length });

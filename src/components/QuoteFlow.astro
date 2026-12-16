@@ -1,0 +1,358 @@
+---
+// The instant quote: eight questions, a price range, then a call booked with Tomas. Used on
+// /party-quote (the landing page the ads open), /private-parties, its two child pages and
+// /catering. A page can hold more than one: each card takes an `id` and keeps its own answers.
+// The prices, limits and call hours come from src/data/quote.json, which
+// api/_lib/quote.js reads too, so the server checks the same numbers the guest saw. Booking
+// posts to api/quote.js. Every rule below is scoped to .qf so the card looks the same on the
+// dark site pages as on the landing page. See DESIGN-DEBT.md entry 187.
+//
+// Props: type = 'party' | 'catering' starts the quote on that type (the guest can still go
+// back and change it). Without it the first question asks. occasion = one of quote.json's
+// occasions, picked in advance on a page that is about one (the guest can change it).
+// id = the card's own id and anchor, 'quote' unless a page has a second card.
+import business from '../data/business.json';
+import quote from '../data/quote.json';
+const { type = '', occasion = '', id = 'quote' } = Astro.props;
+const tel = business.telephone.replace(/^\+1-/, '');
+const config = {
+  name: business.name, city: business.addressLocality, region: business.addressRegion, street: business.streetAddress,
+  tel, telHref: 'tel:' + tel.replace(/\D/g, ''),
+  toastTerms: business.toast.termsUrl, toastPrivacy: business.toast.privacyUrl,
+  guests: quote.guests, appetizers: quote.appetizers, dessert: quote.dessert, tickets: quote.tickets, bar: quote.bar, entree: quote.entree,
+  call: { hours: quote.call.hours, minutes: quote.call.minutes, leadMinutes: quote.call.leadMinutes, days: quote.call.days, lookahead: quote.call.lookahead },
+};
+---
+<div class="qf" id={id} data-type={type} data-occasion={occasion}>
+  <div class="fhead"><img src="/images/site/tomas-headshot.webp" width="288" height="288" alt="Tomas, private party and catering coordinator" /><div><div class="t">Build your quote</div><div class="s">About a minute. You see your price range before you share any contact details.</div></div></div>
+  <div class="prog" aria-hidden="true"><span id={`${id}-bar`}></span></div>
+  <p class="stepn" id={`${id}-stepn`}></p>
+  <div id={`${id}-q`}></div>
+  <p class="err" id={`${id}-err`} role="alert"></p>
+  <div class="nav"><button type="button" class="btn out sm" id={`${id}-back`}>Back</button><button type="button" class="btn grn sm" id={`${id}-next`}>Next</button></div>
+  <aside class="ticket" id={`${id}-ticket`} aria-label="Your estimate so far"></aside>
+  <div class="hp" aria-hidden="true"><label>Company<input type="text" id={`${id}-company`} name="company" tabindex="-1" autocomplete="off" /></label></div>
+  <noscript><p>The quote needs JavaScript. Call us at <a href={config.telHref}>{tel}</a> and we will price it with you.</p></noscript>
+  <script type="application/json" data-qf-config set:html={JSON.stringify(config)}></script>
+</div>
+
+<style is:global>
+.qf{--green:rgb(56,176,73);--green-hi:rgb(76,201,95);--ink:rgb(12,18,13);--cream:rgb(246,239,228);--txt:rgb(234,226,214);--dur:160ms;--ease:cubic-bezier(.2,.6,.3,1);--cp:clamp(16px,2.4vw,22px);
+position:relative;font-family:Barlow,system-ui,-apple-system,sans-serif;font-size:16px;font-weight:400;line-height:1.5;letter-spacing:0;text-transform:none;text-align:left}
+.qf,.qf *{box-sizing:border-box;min-width:0}
+.qf [hidden]{display:none!important}
+/* the site's phone pass centers headings and copy inside every section; the card keeps its own alignment */
+.qf.qf :is(h2,p,dt,dd){text-align:left!important}
+.qf.qf :is(h2,p){margin-left:0!important;margin-right:0!important}
+.qf.qf .tot small{text-align:right!important}
+.qf button{font-family:inherit}
+.qf a,.qf button{transition:background-color var(--dur) var(--ease),border-color var(--dur) var(--ease),color var(--dur) var(--ease),box-shadow var(--dur) var(--ease),transform var(--dur) var(--ease)}
+.qf :focus-visible{outline:2px solid var(--fgold);outline-offset:2px}
+.qf .nw{white-space:nowrap}
+.qf .btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;border-radius:12px;min-height:52px;padding:16px 22px;font-size:15px;text-transform:uppercase;letter-spacing:.04em;cursor:pointer;box-sizing:border-box}
+.qf .btn.grn{background:var(--green);color:var(--ink);font-weight:800;border:0}
+.qf .btn.grn:is(:hover,:focus-visible){background:var(--green-hi);box-shadow:0 0 24px rgba(56,176,73,.55)}
+.qf .btn.out{border:1.5px solid rgba(18,18,16,.55);font-weight:700}
+.qf .btn.sm{min-height:48px;padding:12px 20px}
+.qf .btn[disabled]{opacity:.65;cursor:default}
+.qf .hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+.qf .fine{font-size:12px;line-height:1.55;color:var(--fmut);margin:14px 0 0;text-wrap:pretty}
+.qf .fine a{color:var(--fgold);text-decoration:underline;text-underline-offset:2px}
+.qf .note{font-size:13px;line-height:1.5;color:var(--fgold);font-weight:600;margin:0 0 12px}
+.qf noscript p{font-size:15px;line-height:1.6;color:var(--fink);margin:12px 0 0}
+.qf{--fink:rgb(18,18,16);--fbody:rgba(18,18,16,.84);--fmut:rgba(18,18,16,.66);--fgold:rgb(112,82,24);--fcard:rgb(255,252,246);--fl:rgba(18,18,16,.16);--fl2:rgba(18,18,16,.3);
+background:var(--cream);color:var(--fbody);border:1px solid rgba(185,156,102,.6);border-radius:18px;padding:var(--cp);scroll-margin-top:76px;overflow:hidden;color-scheme:light;box-shadow:0 20px 56px rgba(0,0,0,.5)}
+.qf :focus-visible{outline-color:var(--fgold)}
+.qf .fhead{display:flex;align-items:center;gap:12px;padding-bottom:16px}
+.qf .fhead img{flex:0 0 auto;width:56px;height:56px;border-radius:14px;border:1px solid var(--fl);object-fit:cover;background:rgb(230,222,208)}
+.qf .fhead .t{font:400 20px/1.1 'Archivo Black',sans-serif;text-transform:uppercase;color:var(--fink)}
+.qf .fhead .s{font-size:14px;line-height:1.45;color:var(--fbody);margin-top:3px}
+.qf .prog{height:4px;border-radius:4px;background:var(--fl);overflow:hidden}
+.qf .prog span{display:block;height:100%;width:0;background:var(--green);transition:width .35s var(--ease)}
+.qf .stepn{margin:16px 0 6px;font:600 13px/1.3 'Barlow Condensed',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--fgold)}
+.qf [id$="-qh"]{color:var(--fink);font:400 clamp(22px,2.6vw,28px)/1.06 'Archivo Black',sans-serif;text-transform:uppercase;margin:0 0 10px;outline:none;text-wrap:balance}
+.qf .hint{font-size:15px;line-height:1.6;color:var(--fmut);margin:0 0 16px;text-wrap:pretty}
+.qf .opts{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.qf .opt{all:unset;box-sizing:border-box;position:relative;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:14px;padding:13px 46px 13px 13px;min-height:76px;border:1.5px solid rgba(18,18,16,.38);border-radius:14px;background:var(--fcard);color:var(--fbody);box-shadow:0 2px 0 rgba(18,18,16,.16),0 8px 22px rgba(56,176,73,.2);transition:border-color var(--dur) var(--ease),background-color var(--dur) var(--ease),box-shadow var(--dur) var(--ease),transform var(--dur) var(--ease)}
+.qf .opt .emo{font-style:normal;font-size:27px;line-height:1;width:50px;height:50px;border-radius:12px;display:grid;place-items:center;background:rgb(226,240,222);border:1px solid rgba(56,176,73,.35)}
+.qf .opt .ot{display:flex;flex-direction:column;gap:3px}
+.qf .opt b{font-size:17px;font-weight:800;line-height:1.25;color:var(--fink)}
+.qf .opt .ot>span{font-size:14px;line-height:1.45;color:var(--fmut)}
+.qf .opt em{font-style:normal;font-weight:700;color:var(--fgold)}
+.qf .opt::after{content:'';position:absolute;top:50%;right:20px;width:9px;height:9px;margin-top:-5px;border-top:2.5px solid var(--fink);border-right:2.5px solid var(--fink);transform:rotate(45deg);opacity:.55;transition:transform var(--dur) var(--ease),opacity var(--dur) var(--ease)}
+.qf .opt:is(:hover,:focus-visible){border-color:var(--green);background:rgb(255,255,255);transform:translateY(-2px);box-shadow:0 3px 0 rgba(18,18,16,.16),0 0 0 3px rgba(56,176,73,.25),0 12px 28px rgba(56,176,73,.38)}
+.qf .opt:is(:hover,:focus-visible)::after{opacity:1;transform:translateX(3px) rotate(45deg)}
+.qf .opt:active{transform:translateY(0);box-shadow:0 1px 0 rgba(18,18,16,.16),0 0 0 3px rgba(56,176,73,.25)}
+.qf .opt:focus-visible{outline:2px solid var(--fgold);outline-offset:2px}
+.qf .opt.on{border-color:var(--green);background:rgb(226,240,222);box-shadow:inset 0 0 0 1.5px var(--green),0 2px 0 rgba(18,18,16,.16),0 8px 22px rgba(56,176,73,.28)}
+.qf .opt.on .emo{background:rgb(255,252,246)}
+.qf .opt.on::after{top:50%;right:14px;width:24px;height:24px;margin-top:-12px;border:0;border-radius:50%;opacity:1;transform:none;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230c120d' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/14px no-repeat}
+.qf .opts.c{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.qf .opt.sm{min-height:58px;padding:8px 34px 8px 8px;gap:10px}
+.qf .opt.sm .emo{width:40px;height:40px;font-size:21px;border-radius:10px}
+.qf .opt.sm b{font-size:15px;line-height:1.2}
+.qf .opt.sm .ot>span{font-size:13px;line-height:1.35}
+.qf .opt.sm::after{display:none}
+.qf .opt.sm.on::after{display:block;right:8px;width:20px;height:20px;margin-top:-10px;background-size:12px}
+.qf .grp+.grp{margin-top:18px}
+.qf .gl{margin:0 0 8px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--fgold)}
+.qf .grp label{margin-top:0}
+.qf .chk{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--fink);cursor:pointer;min-height:44px}
+.qf .chk input{width:22px;height:22px;min-height:0;padding:0;flex:0 0 auto;accent-color:var(--green);cursor:pointer}
+.qf .fields{display:grid;gap:12px}
+.qf label,.qf .lbl{display:grid;gap:6px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--fgold)}
+.qf label .o{color:var(--fmut)}
+.qf input,.qf select,.qf textarea{font:inherit;font-size:16px;font-weight:400;letter-spacing:0;text-transform:none;padding:13px 14px;min-height:48px;border-radius:10px;border:1px solid var(--fl2);background:var(--fcard);color:var(--fink);width:100%;color-scheme:light}
+.qf select{height:48px;padding:0 12px}
+.qf textarea{resize:vertical}
+.qf input::placeholder,.qf textarea::placeholder{color:rgba(18,18,16,.45)}
+.qf :is(input,select,textarea):focus{outline:none;border-color:var(--fgold);box-shadow:0 0 0 3px rgba(112,82,24,.2)}
+.qf .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.qf .dow{margin:-4px 0 0;font-size:14px;font-weight:400;color:var(--fmut);text-transform:none;letter-spacing:0}
+.qf .stepper{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.qf .stepper input{width:112px;text-align:center;font:400 24px/1 'Archivo Black',sans-serif;padding:8px;color:var(--fink)}
+.qf .stepper button{min-width:52px;min-height:48px;border-radius:999px;border:1px solid var(--fl2);background:var(--fcard);color:var(--fink);font-size:16px;font-weight:700;cursor:pointer}
+.qf .stepper button:is(:hover,:focus-visible),.qf .chip:is(:hover,:focus-visible),.qf .slot:is(:hover,:focus-visible){border-color:var(--fgold);background-color:rgb(240,230,212)}
+.qf .tk{margin-top:16px}
+.qf .nav{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
+.qf [id$="-next"]{margin-left:auto}
+.qf .btn.grn{box-shadow:0 6px 18px rgba(56,176,73,.32)}
+.qf .btn.out{background:transparent;color:var(--fink);border-color:rgba(18,18,16,.55)}
+.qf .btn.out:is(:hover,:focus-visible){background-color:rgba(18,18,16,.06);border-color:var(--fink);color:var(--fink)}
+.qf .err{display:flex;gap:8px;align-items:flex-start;color:rgb(150,44,20);font-weight:700;font-size:14px;line-height:1.5;margin:14px 0 0}
+.qf .err::before{content:'';flex:0 0 16px;height:16px;margin-top:2px;border-radius:50%;border:1.5px solid currentColor;background:linear-gradient(currentColor,currentColor) 50% 3px/1.5px 5px no-repeat,linear-gradient(currentColor,currentColor) 50% 10px/1.5px 1.5px no-repeat}
+.qf .err:empty{display:none}
+.qf .range{font:400 clamp(30px,4.2vw,44px)/1.02 'Archivo Black',sans-serif;letter-spacing:-.01em;color:var(--fink);margin:2px 0 12px}
+.qf .range.sm{font-size:clamp(20px,2.4vw,24px);line-height:1.15}
+.qf .sent{font-size:16px;line-height:1.6;margin:0 0 16px;color:var(--fbody)}
+.qf table{width:100%;border-collapse:collapse;font-size:15px;margin:0 0 14px}
+.qf th,.qf td{padding:10px 0;border-bottom:1px solid var(--fl);text-align:left;font-weight:500;color:var(--fbody)}
+.qf td{text-align:right;white-space:nowrap;font-weight:600;color:var(--fink);padding-left:12px}
+.qf thead th{font:600 12px/1.3 'Barlow Condensed',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--fgold)}
+.qf thead th+th{text-align:right}
+.qf tfoot th,.qf tfoot td{font-weight:700;color:var(--fink);border-bottom:0}
+.qf tfoot tr:last-child :is(th,td){font-weight:800;font-size:17px}
+.qf .qdays{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;margin:0 0 14px}
+.qf .chip{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:56px;padding:6px 4px;border-radius:14px;border:1px solid var(--fl2);background:var(--fcard);color:var(--fink);font-size:15px;font-weight:700;line-height:1.2;cursor:pointer}
+.qf .chip small{font:600 11px/1.3 'Barlow Condensed',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--fgold)}
+.qf .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin:0 0 18px}
+.qf .slot{min-height:44px;border-radius:999px;border:1px solid var(--fl2);background:var(--fcard);color:var(--fink);font-size:15px;font-weight:600;white-space:nowrap;cursor:pointer}
+.qf :is(.chip,.slot).on,.qf :is(.chip,.slot).on:is(:hover,:focus-visible){background:var(--green);border-color:var(--green);color:var(--ink)}
+.qf .chip.on small{color:var(--ink)}
+.qf .ticket{margin:20px calc(-1 * var(--cp)) calc(-1 * var(--cp));padding:14px var(--cp) 16px;border-top:1px dashed rgba(112,82,24,.45);background:var(--fcard)}
+.qf .ticket[hidden]{display:none}
+.qf .ticket dl{margin:0 0 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px 16px}
+.qf .ticket dl div{display:grid;gap:1px}
+.qf .ticket dt{font:600 11px/1.3 'Barlow Condensed',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--fgold)}
+.qf .ticket dd{margin:0;font-size:14px;font-weight:600;color:var(--fink)}
+.qf .mut{color:rgba(18,18,16,.45);font-weight:400}
+.qf .tot{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px}
+.qf .tot>span{font:600 13px/1.3 'Barlow Condensed',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--fgold)}
+.qf .tot b{font:400 22px/1.15 'Archivo Black',sans-serif;color:var(--fink)}
+.qf .tot b.wait{font:600 15px/1.4 Barlow,sans-serif;color:var(--fmut)}
+.qf .tot small{flex-basis:100%;text-align:right;font-size:13px;color:var(--fmut)}
+.qf .donemark{width:56px;height:56px;border-radius:50%;background:var(--green);display:grid;place-items:center;margin:4px 0 14px}
+.qf .done p{line-height:1.6;margin:0 0 12px}
+.qf .done p b{color:var(--fink)}
+.qf .qcall{color:var(--fgold);font-weight:800;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
+.qf details{margin:18px 0;font-size:14px;border:1px solid var(--fl);border-radius:12px;padding:10px 14px;background:var(--fcard)}
+.qf summary{cursor:pointer;font-weight:600;color:var(--fgold)}
+.qf pre{background:rgb(18,18,16);color:var(--txt);padding:12px;border-radius:10px;overflow-x:auto;font-size:12px;line-height:1.5;margin:10px 0 0}
+@media(max-width:767px){.qf .ticket dl{display:none}.qf .nav .btn{flex:1 1 auto}}
+@media(max-width:420px){.qf .two{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.qf a,.qf button,.qf .opt,.qf .opt::after,.qf .prog span{transition:none}.qf .opt:is(:hover,:focus-visible){transform:none}}
+</style>
+
+<script>
+// One closure per card on the page. P is the card's id prefix, so two cards never share an id.
+document.querySelectorAll('.qf').forEach((root)=>{
+const P=root.id+'-';
+const C=JSON.parse(root.querySelector('[data-qf-config]').textContent);
+const $=s=>root.querySelector(s);
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const STEPS=['type','when','guests','details','apps','bar','entree','dessert','quote','book','done'];
+const QS=STEPS.slice(0,8);
+const BAR=C.bar;
+const ENT=C.entree,G=C.guests,TK=C.tickets,CALL=C.call;
+const HOURS=CALL.hours;
+const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const TEL=C.tel;
+const init=()=>({type:'',date:'',start:'',end:'',flex:false,occasion:'',room:'',delivery:'',utensils:'',guests:25,apps:'',bar:'',tickets:2,entree:'',dessert:'',day:0,slot:null,name:'',phone:'',email:'',notes:''});
+const S=init();let i=0,at,first=true,busy=false,result={};
+
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'$'+Math.round(n).toLocaleString('en-US');
+const fmt=m=>{if(m>=1440)return'12:00am';const h=Math.floor(m/60);return(h%12||12)+':'+String(m%60).padStart(2,'0')+(h<12?'am':'pm')};
+const ord=d=>d+((d%100>=11&&d%100<=13)?'th':(['th','st','nd','rd'][d%10]||'th'));
+const iso=(y,m,d)=>y+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+const parse=s=>{const[y,m,d]=s.split('-').map(Number);return{y,m,d,w:new Date(Date.UTC(y,m-1,d)).getUTCDay()}};
+const shift=(y,m,d,n)=>{const t=new Date(Date.UTC(y,m-1,d+n));return{y:t.getUTCFullYear(),m:t.getUTCMonth()+1,d:t.getUTCDate(),w:t.getUTCDay()}};
+const etNow=()=>{const p={};new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()).forEach(x=>{p[x.type]=+x.value});return{y:p.year,m:p.month,d:p.day,min:(p.hour%24)*60+p.minute}};
+const validDate=s=>/^\d{4}-\d{2}-\d{2}$/.test(s);
+const whenText=s=>{const p=parse(s);return`${DAYS[p.w]}, ${MON[p.m-1]} ${ord(p.d)}`};
+const thanksgiving=y=>{const w=new Date(Date.UTC(y,10,1)).getUTCDay();return 1+((4-w+7)%7)+21};
+// Dates from the private parties page: closed Dec 24 and 25; no private parties on these holidays
+const blocked=(s,type)=>{const p=parse(s);if(p.m===12&&(p.d===24||p.d===25))return"We're closed December 24 and 25. Please pick another date.";
+if(type!=='party')return'';const h=p.m===2&&p.d===14?"Valentine's Day":p.m===5&&p.d===5?'Cinco de Mayo':p.m===7&&p.d===4?'July 4':p.m===11&&p.d===thanksgiving(p.y)?'Thanksgiving':'';
+return h?`Private parties aren't booked on ${h}. Please pick another date, or call us at ${TEL}.`:''};
+const ph=v=>{let d=String(v).replace(/\D/g,'');if(d.length===11&&d[0]==='1')d=d.slice(1);if(d.length!==10)return'';const a=d.slice(0,3),x=d.slice(3,6);
+if(!/^[2-9][0-8]\d$/.test(a)||/^[2-9]11$/.test(a)||/^(37|96)/.test(a))return'';if(!/^[2-9]\d\d$/.test(x)||/^[2-9]11$/.test(x)||x==='555')return'';return d};
+const fmtPh=d=>d?`(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}`:'';
+const callDays=()=>{const n=etNow(),out=[];for(let k=0;k<CALL.lookahead&&out.length<CALL.days;k++){const t=shift(n.y,n.m,n.d,k);if(t.m===12&&(t.d===24||t.d===25))continue;
+const[o,c]=HOURS[t.w],slots=[];for(let x=o;x+CALL.minutes<=c;x+=30){if(k===0&&x<n.min+CALL.leadMinutes)continue;slots.push(x)}if(slots.length)out.push({...t,slots})}return out};
+
+const calc=()=>{let lo=0,hi=0;if(S.apps==='yes'){lo+=C.appetizers[0];hi+=C.appetizers[1]}
+const b=BAR[S.bar];if(b){const n=S.bar==='tickets'?(+S.tickets||0):1;lo+=b[1]*n;hi+=b[2]*n}
+const e=ENT[S.entree];if(e){lo+=e[1];hi+=e[2]}if(S.dessert==='yes'){lo+=C.dessert[0];hi+=C.dessert[1]}
+const g=+S.guests;return{lo,hi,g,food:S.apps==='yes'||(!!e&&S.entree!=='none')||S.dessert==='yes',ok:Number.isInteger(g)&&g>=G.min&&g<=G.max}};
+const sentence=()=>{const c=calc();return`Your ${S.type==='catering'?'catering order':'party'} as selected for ${c.g} people on ${whenText(S.date)} between ${fmt(+S.start)} and ${fmt(+S.end)} is estimated between ${money(c.lo*c.g)} and ${money(c.hi*c.g)}, ${S.type==='catering'?'before fees if applicable':'before room fees if applicable'}.`};
+
+const opt=(k,v,e,t,sub)=>`<button type="button" class="opt${S[k]===v?' on':''}" data-k="${k}" data-v="${v}" aria-pressed="${S[k]===v}"><i class="emo" aria-hidden="true">${e}</i><span class="ot"><b>${t}</b>${sub?`<span>${sub}</span>`:''}</span></button>`;
+const H=t=>`<h2 id="${P}qh" tabindex="-1">${t}</h2>`;
+const so=(k,v,e,t,sub)=>opt(k,v,e,t,sub).replace('class="opt','class="opt sm');
+const grp=(l,inner)=>`<div class="grp"><p class="gl">${l}</p><div class="opts c">${inner}</div></div>`;
+const noun=()=>S.type==='catering'?'catering':'party';
+const range=(a,b)=>`<span class="nw">${money(a)}</span> to <span class="nw">${money(b)}</span>`;
+const pg=(a,b)=>`<em>$${a} to $${b}</em> per guest`;
+
+const R={
+type:()=>H('What are you planning?')+`<p class="hint">This quote is for ${esc(C.name)} in ${esc(C.city)}, ${esc(C.region)} (${esc(C.street)}). It isn't for any other ${esc(C.name)} location.</p><div class="opts">`+
+opt('type','party','🎉','Private party',`At our ${esc(C.city)} restaurant. Four rooms and two patios for ${G.min} to ${G.max} guests.`)+opt('type','catering','🚚','Catering',`Delivered anywhere within 20 miles of ${esc(C.city)}, or picked up from us.`)+`</div>`,
+when:()=>{const n=etNow(),st=[],en=[];for(let x=540;x<=1410;x+=30)st.push(x);for(let x=570;x<=1440;x+=30)en.push(x);
+const sel=(id,arr,v)=>`<select id="${P}${id}"><option value="">Choose a time</option>${arr.map(x=>`<option value="${x}"${String(x)===String(v)?' selected':''}>${fmt(x)}${x===1440?' (midnight)':''}</option>`).join('')}</select>`;
+return H(`When is your ${noun()}?`)+`<div class="fields"><label>Date<input type="date" id="${P}date" min="${iso(n.y,n.m,n.d)}" value="${esc(S.date)}"></label>
+<p class="dow" id="${P}dow">${validDate(S.date)?whenText(S.date):'Pick the day of your event.'}</p>
+<div class="two"><label>Start time${sel('start',st,S.start)}</label><label>End time${sel('end',en,S.end)}</label></div>
+<label class="chk"><input type="checkbox" id="${P}flex"${S.flex?' checked':''}>My date is flexible</label></div>`},
+guests:()=>H('How many guests?')+`<p class="hint">${G.min} to ${G.max} guests. Planning for more than ${G.max}? Call us at <span class="nw">${TEL}</span>.</p>
+<div class="lbl"><label for="${P}guests">Number of guests</label><div class="stepper"><button type="button" data-d="-5" aria-label="5 fewer guests">&minus;5</button><button type="button" data-d="-1" aria-label="1 fewer guest">&minus;</button><input id="${P}guests" type="number" inputmode="numeric" min="${G.min}" max="${G.max}" value="${esc(S.guests)}"><button type="button" data-d="1" aria-label="1 more guest">+</button><button type="button" data-d="5" aria-label="5 more guests">+5</button></div></div>`,
+details:()=>S.type==='catering'?H('A few catering details')+
+grp('Delivery or pickup?',so('delivery','Yes','🚚','Delivery','We bring it to you')+so('delivery','No','🛍️','Pickup',`From our ${esc(C.city)} kitchen`))+
+grp('Do you need utensils?',so('utensils','Yes','🍴','Yes, please','')+so('utensils','No','👋','No utensils',''))+
+`<div class="grp fields"><label><span>What's the occasion? <span class="o">Optional</span></span><input id="${P}occasion" placeholder="Office lunch, birthday, graduation" value="${esc(S.occasion)}"></label></div>`
+:H('Tell us about your party')+
+grp("What's the occasion?",so('occasion','Birthday','🎂','Birthday','')+so('occasion','Quinceañera','👑','Quinceañera','')+so('occasion','Wedding or shower','💍','Wedding or shower','')+so('occasion','Work event','💼','Work event','')+so('occasion','Something else','✨','Something else',''))+
+grp('Do you need a private room?',so('room','Yes','🚪','Yes, private room','')+so('room','No','🪑','No, open seating','')),
+apps:()=>H('Do you want appetizers?')+`<div class="opts">`+opt('apps','yes','🥑','Yes, add appetizers',pg(C.appetizers[0],C.appetizers[1]))+opt('apps','no','👋','No appetizers','')+`</div>`,
+bar:()=>H('Do you want a bar?')+`<p class="hint">Pick one.</p><div class="opts">`+opt('bar','open','🍹','Open bar',pg(BAR.open[1],BAR.open[2]))+opt('bar','tickets','🎟️','Drink tickets',`<em>$${BAR.tickets[1]} to $${BAR.tickets[2]}</em> per ticket. You choose how many each guest gets.`)+
+opt('bar','cash','💵','Cash bar','Guests buy their own drinks. No cost to you.')+opt('bar','none','🚫','No bar','')+`</div>`+
+(S.bar==='tickets'?`<div class="lbl tk"><label for="${P}tickets">Drink tickets per guest</label><div class="stepper"><button type="button" data-t="-1" aria-label="One fewer ticket">&minus;</button><input id="${P}tickets" type="number" inputmode="numeric" min="${TK.min}" max="${TK.max}" value="${esc(S.tickets)}"><button type="button" data-t="1" aria-label="One more ticket">+</button></div></div>`:''),
+entree:()=>H('Do you want an entrée?')+`<p class="hint">Pick one.</p><div class="opts">`+opt('entree','fajita','🔥','Fajita buffet',pg(ENT.fajita[1],ENT.fajita[2]))+opt('entree','taco','🌮','Taco bar',pg(ENT.taco[1],ENT.taco[2]))+
+opt('entree','limited','📋','Limited menu selection',pg(ENT.limited[1],ENT.limited[2]))+opt('entree','none','👋','No entrée','')+`</div>`,
+dessert:()=>H('Add a dessert buffet?')+`<div class="opts">`+opt('dessert','yes','🍰','Yes, add a dessert buffet',pg(C.dessert[0],C.dessert[1]))+opt('dessert','no','👋','No dessert buffet','')+`</div>`,
+quote:()=>{const c=calc(),rows=[];if(S.apps==='yes')rows.push(['Appetizers',C.appetizers[0],C.appetizers[1]]);
+if(S.bar&&S.bar!=='none'){const b=BAR[S.bar],n=S.bar==='tickets'?+S.tickets:1;rows.push([S.bar==='tickets'?`Drink tickets (${n} per guest)`:b[0],b[1]*n,b[2]*n])}
+if(S.entree&&S.entree!=='none')rows.push(ENT[S.entree]);if(S.dessert==='yes')rows.push(['Dessert buffet',C.dessert[0],C.dessert[1]]);
+return H('Your estimate')+`<p class="range">${range(c.lo*c.g,c.hi*c.g)}</p><p class="sent">${esc(sentence())}</p>
+<table><thead><tr><th>What you picked</th><th>Per guest</th></tr></thead><tbody>${rows.map(r=>`<tr><th scope="row">${r[0]}</th><td>${r[2]?range(r[1],r[2]):'Guests pay'}</td></tr>`).join('')}</tbody>
+<tfoot><tr><th scope="row">Per guest</th><td>${range(c.lo,c.hi)}</td></tr><tr><th scope="row">Times ${c.g} guests</th><td>${range(c.lo*c.g,c.hi*c.g)}</td></tr></tfoot></table>
+<p class="hint">This is an estimate. Tomas, our private party and catering coordinator, goes over the details with you and sets your final price.</p>`},
+book:()=>{const ds=callDays();if(S.day>=ds.length)S.day=0;const dd=ds[S.day];
+return H('Pick a time to talk with Tomas')+`<p class="hint">Tomas will call you to go over the details and give you your final price. All times are Eastern, Germantown time.</p>
+<div class="qdays" role="group" aria-label="Day of your call">${ds.map((t,k)=>`<button type="button" class="chip${k===S.day?' on':''}" data-day="${k}" aria-pressed="${k===S.day}"><small>${DAYS[t.w].slice(0,3)}</small>${MON[t.m-1].slice(0,3)} ${t.d}</button>`).join('')}</div>
+<div class="slots" role="group" aria-label="Time of your call">${dd?dd.slots.map(x=>{const on=!!S.slot&&S.slot.y===dd.y&&S.slot.m===dd.m&&S.slot.d===dd.d&&S.slot.min===x;return`<button type="button" class="slot${on?' on':''}" data-slot="${x}" aria-pressed="${on}">${fmt(x)}</button>`}).join(''):''}</div>
+<div class="fields"><label>Your name<input id="${P}name" autocomplete="name" placeholder="First and last name" value="${esc(S.name)}"></label>
+<label>Mobile phone<input id="${P}phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(301) 555-0123" value="${esc(S.phone)}"></label>
+<label>Email for your calendar invite<input id="${P}email" type="email" autocomplete="email" placeholder="For your confirmation" value="${esc(S.email)}"></label>
+<label><span>Anything Tomas should know? <span class="o">Optional</span></span><textarea id="${P}notes" rows="2" placeholder="The occasion, a room you like, anything we should know">${esc(S.notes)}</textarea></label></div>
+<p class="fine">By booking, you agree to a call, a text and an email from us about this quote. Message and data rates may apply. Reply STOP to end texts. Your request also goes to Toast, the system we run catering and events on, under Toast's <a href="${C.toastTerms}" target="_blank" rel="noopener">Guest Terms</a> and <a href="${C.toastPrivacy}" target="_blank" rel="noopener">Privacy Statement</a>. Toast emails you a confirmation too.</p>`},
+done:()=>{const s=S.slot,c=calc();return`<div class="done"><div class="donemark" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0c120d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>`+H("You're booked with Tomas")+`<p class="range sm">${DAYS[s.w]}, ${MON[s.m-1]} ${s.d} at ${fmt(s.min)} Eastern</p>
+${result.dryRun?'<p class="note">Preview site: this booking was checked but not sent to anyone.</p>':''}<p>Tomas will call you at <b class="nw">${esc(S.phone)}</b>. ${result.invite===false?`We could not email your confirmation to <b>${esc(S.email.trim())}</b>, so please note the time. Tomas has your quote and your number.`:`Your confirmation and a calendar invite are on their way to <b>${esc(S.email.trim())}</b>.`}</p>
+<p>Your estimate is ${range(c.lo*c.g,c.hi*c.g)} for ${c.g} guests on ${whenText(S.date)}. Tomas confirms your final price on the call.</p>
+<p class="hint">Need us sooner? Call <a class="qcall" href="${C.telHref}">${TEL}</a>.</p>
+<button type="button" class="btn out sm" id="${P}again">Start a new quote</button></div>`}};
+
+const V={
+type:()=>S.type?'':'Pick private party or catering.',
+when:()=>{if(!validDate(S.date))return'Pick the date of your event.';const n=etNow();if(S.date<iso(n.y,n.m,n.d))return"That date has already passed. Pick an upcoming date.";
+const b=blocked(S.date,S.type);if(b)return b;if(S.start===''||S.end==='')return'Pick a start time and an end time.';if(+S.end<=+S.start)return'The end time needs to be after the start time.';return''},
+guests:()=>calc().ok?'':`Enter a number from ${G.min} to ${G.max}. For more than ${G.max} guests, call us at ${TEL}.`,
+details:()=>S.type==='catering'?(!S.delivery?'Pick delivery or pickup.':!S.utensils?'Tell us if you need utensils.':''):(!S.occasion?"Pick the occasion.":!S.room?'Tell us if you need a private room.':''),
+apps:()=>S.apps?'':'Pick yes or no.',
+bar:()=>{if(!S.bar)return'Pick one bar option.';const t=+S.tickets;return S.bar==='tickets'&&!(Number.isInteger(t)&&t>=TK.min&&t<=TK.max)?`Choose ${TK.min} to ${TK.max} drink tickets per guest.`:''},
+entree:()=>S.entree?'':'Pick one entrée option, or no entrée.',
+dessert:()=>!S.dessert?'Pick yes or no.':calc().food?'':'Pick at least one food option (appetizers, an entrée or the dessert buffet) so we can price it. Use Back to change an answer.',
+quote:()=>'',
+book:()=>{if(!S.slot)return'Pick a time for your call.';if(S.name.trim().split(/\s+/).length<2)return'Add your first and last name.';if(!ph(S.phone))return'Enter a 10-digit US mobile number with a real area code, like (301) 555-0123.';
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(S.email.trim()))return'Enter your email so we can send your calendar invite.';return''}};
+
+function ticket(){const c=calc(),show=c.food&&c.ok&&i>=2,k=STEPS[i];
+const row=(l,v)=>`<div><dt>${l}</dt><dd>${v||'<span class="mut">Not yet</span>'}</dd></div>`;
+const when=validDate(S.date)?whenText(S.date)+(S.start!==''&&S.end!==''?`, ${fmt(+S.start)} to ${fmt(+S.end)}`:''):'';
+const bar=S.bar?(S.bar==='tickets'?`${esc(S.tickets)} drink tickets each`:BAR[S.bar][0]):'';
+const t=$('#'+P+'ticket');t.hidden=k==='quote'||k==='done';
+t.innerHTML=(k==='book'?'':'<dl>'+row('Type',S.type?{party:'Private party',catering:'Catering'}[S.type]:'')+row('When',when)+row('Guests',i>=2?esc(S.guests):'')+(S.type==='catering'?row('Delivery',{Yes:'Delivery',No:'Pickup'}[S.delivery])+row('Utensils',S.utensils):row('Occasion',esc(S.occasion))+row('Private room',S.room))+
+row('Appetizers',{yes:'Yes',no:'No'}[S.apps])+row('Bar',bar)+row('Entrée',S.entree?ENT[S.entree][0]:'')+row('Dessert buffet',{yes:'Yes',no:'No'}[S.dessert])+'</dl>')+
+`<div class="tot"><span>Your estimate</span><b${show?'':' class="wait"'}>${show?range(c.lo*c.g,c.hi*c.g):'Builds as you answer'}</b>${show?`<small>${range(c.lo,c.hi)} per guest</small>`:''}</div>`}
+
+function render(){const k=STEPS[i];$('#'+P+'q').innerHTML=R[k]();const qn=QS.indexOf(k);
+$('#'+P+'stepn').textContent=qn>=0?`Question ${qn+1} of ${QS.length}`:k==='quote'?'Your price range':k==='book'?'Last step':'All set';
+$('#'+P+'bar').style.width=Math.round(Math.min(i,9)/9*100)+'%';
+$('#'+P+'back').hidden=i===0||k==='done';$('#'+P+'next').hidden=k==='done';
+$('#'+P+'next').textContent=k==='quote'?'Pick a time with Tomas':k==='book'?'Book my call':'Next';
+if(k==='quote')seen();
+ticket();if(first){first=false;return}
+const h=$('#'+P+'qh');if(h)h.focus({preventScroll:true});const f=root;if(f.getBoundingClientRect().top<70)f.scrollIntoView({behavior:rm?'auto':'smooth',block:'start'})}
+
+const go=n=>{clearTimeout(at);i=Math.max(0,Math.min(STEPS.length-1,n));$('#'+P+'err').textContent='';render()};
+function next(){if(busy)return;const e=V[STEPS[i]]?V[STEPS[i]]():'';if(e){$('#'+P+'err').textContent=e;return}if(STEPS[i]==='book'){S.phone=fmtPh(ph(S.phone));book();return}go(i+1)}
+
+$('#'+P+'next').addEventListener('click',next);$('#'+P+'back').addEventListener('click',()=>{if(!busy)go(i-1)});
+$('#'+P+'q').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;
+if(D.k){S[D.k]=D.v;$('#'+P+'err').textContent='';render();if(['type','apps','entree','dessert'].includes(D.k)||(D.k==='bar'&&D.v!=='tickets')||(STEPS[i]==='details'&&S.type==='party'&&!V.details())){clearTimeout(at);at=setTimeout(next,rm?0:240)}return}
+if(D.d){const g=Math.round(+S.guests||0)+ +D.d;S.guests=Math.max(G.min,Math.min(G.max,g));$('#'+P+'guests').value=S.guests;ticket();return}
+if(D.t){S.tickets=Math.max(TK.min,Math.min(TK.max,Math.round(+S.tickets||0)+ +D.t));$('#'+P+'tickets').value=S.tickets;ticket();return}
+if(D.day){S.day=+D.day;S.slot=null;render();return}
+if(D.slot){const dd=callDays()[S.day];if(dd){S.slot={y:dd.y,m:dd.m,d:dd.d,w:dd.w,min:+D.slot}}$('#'+P+'err').textContent='';render();return}
+if(b.id===P+'again'){Object.assign(S,init());result={};go(0)}});
+const onInput=e=>{const t=e.target,id=t.id.startsWith(P)?t.id.slice(P.length):'';
+if(id==='flex'){S.flex=t.checked}
+else if(id==='date'){S.date=t.value;const w=$('#'+P+'dow');if(w)w.textContent=validDate(S.date)?whenText(S.date):'Pick the day of your event.'}
+else if(['start','end','guests','tickets','occasion','name','phone','email','notes'].includes(id))S[id]=t.value;else return;
+$('#'+P+'err').textContent='';ticket()};
+$('#'+P+'q').addEventListener('input',onInput);$('#'+P+'q').addEventListener('change',onInput);
+$('#'+P+'q').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input')){e.preventDefault();next()}});
+$('#'+P+'q').addEventListener('focusout',e=>{if(e.target.id===P+'phone'){const d=ph(S.phone);if(d){S.phone=fmtPh(d);e.target.value=S.phone}}});
+
+
+// Where the visitor came from, kept for the session so it survives a look around the site.
+const utm=()=>{try{return JSON.parse(sessionStorage.getItem('qf-utm')||'{}')}catch(e){return{}}};
+try{const p=new URLSearchParams(location.search),u={};['source','medium','campaign','content','term'].forEach(k=>{const v=p.get('utm_'+k);if(v)u[k]=v.slice(0,120)});if(Object.keys(u).length)sessionStorage.setItem('qf-utm',JSON.stringify(u))}catch(e){}
+const formName=()=>S.type==='catering'?'catering':'private-party';
+// The estimate reached: the step the ads can learn from before anyone books.
+let seenOnce=false;
+function seen(){if(seenOnce)return;seenOnce=true;const c=calc();
+try{if(window.gtag)window.gtag('event','quote_estimate',{form_name:'quote_'+formName(),guests:c.g,value:Math.round((c.lo+c.hi)*c.g/2),currency:'USD',page_path:location.pathname})}catch(e){}
+try{if(window.fbq)window.fbq('trackCustom','QuoteEstimate',{content_name:formName(),num_guests:c.g})}catch(e){}}
+
+// Book the call: one POST to api/quote.js, which sends the lead to the team, Toast, the leads
+// sheet and the guest. The browser's own event carries the same ID the server sends to Meta.
+async function book(){
+busy=true;const nx=$('#'+P+'next'),bk=$('#'+P+'back');nx.disabled=true;bk.disabled=true;nx.textContent='Booking your call';$('#'+P+'err').textContent='';
+const eventId=(window.crypto&&window.crypto.randomUUID)?window.crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2);
+const cookie=k=>{const m=document.cookie.match(new RegExp('(?:^|; )'+k+'=([^;]*)'));return m?decodeURIComponent(m[1]):''};
+const s=S.slot,hp=$('#'+P+'company');
+const data={type:S.type,date:S.date,start:+S.start,end:+S.end,flexible:S.flex,occasion:S.occasion.trim(),room:S.room,delivery:S.delivery,utensils:S.utensils,guests:+S.guests,
+apps:S.apps,bar:S.bar,tickets:S.bar==='tickets'?+S.tickets:0,entree:S.entree,dessert:S.dessert,slot:{date:iso(s.y,s.m,s.d),min:s.min},
+name:S.name.trim(),phone:S.phone,email:S.email.trim(),notes:S.notes.trim(),page:location.pathname,utm:utm(),eventId,fbp:cookie('_fbp'),fbc:cookie('_fbc'),company:hp?hp.value:''};
+let out;
+try{const r=await fetch('/api/quote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const j=await r.json().catch(()=>({}));out={ok:r.ok&&j.ok===true,j}}
+catch(e){out={ok:false,j:{}}}
+busy=false;nx.disabled=false;bk.disabled=false;
+if(out.ok){result=out.j;
+try{if(window.gtag)window.gtag('event','generate_lead',{form_name:'quote_'+formName(),page_path:location.pathname})}catch(e){}
+try{if(window.fbq)window.fbq('track','Lead',{content_name:formName()},{eventID:eventId})}catch(e){}
+go(i+1);return}
+nx.textContent='Book my call';
+const errs=out.j&&out.j.errors;
+if(errs){if(errs.slot){S.slot=null;render()}$('#'+P+'err').textContent=errs.slot||errs[Object.keys(errs)[0]];return}
+$('#'+P+'err').innerHTML=`<span>That did not send. Your answers are still here, so nothing is lost. Please call <a class="qcall" href="${C.telHref}">${TEL}</a> and we will take it from there.</span>`}
+
+// A page can start the quote on one type: data-type on the card, or ?type=catering in the link.
+const pre=root.dataset.type||new URLSearchParams(location.search).get('type')||'';
+if(pre==='party'||pre==='catering'){S.type=pre;i=1}
+if(S.type==='party'&&root.dataset.occasion)S.occasion=root.dataset.occasion;
+render();
+});
+</script>
