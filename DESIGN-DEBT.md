@@ -5395,3 +5395,17 @@ Mario asked for the Handheld Burrito card on /menu to read "Mr. Burrito", which 
 - **Alt text:** now "Mr. Burrito, foil-wrapped and cut in half, with two dipping sauces", which describes the entry 184 photo.
 - **Spanish:** in `src/data/es/p-menu1.json`, the "Handheld Burrito" and old alt keys are replaced by `"Mr. Burrito": "Mr. Burrito"` and the new alt line, so `/es/menu` shows the same name.
 - **Other mentions:** a grep of `src/`, `public/` and `scripts/` found no other "Handheld Burrito" text.
+
+## 186. Two new guides: pozole rojo vs. verde, and the NFL playoffs, 16 December
+
+`/guides/pozole-rojo-vs-pozole-verde` and `/guides/nfl-playoffs-germantown-md` were published on 16 December 2026 on Mario's go, without client approval.
+
+- **Left out of the copy, not guessed.** These client questions are unanswered, and the answers get added when Roberto replies:
+  - **Pozole:** which chiles the kitchen uses, dine-in cup or bowl, take-home sizes and last pickup days, and whether verde or blanco is ever made.
+  - **NFL:** hours when a night game runs past 10 PM, the Saturday DJ against the game sound, any playoff specials or cover, and happy hour on MLK Day.
+- **Still to add:** kickoff times and TV channels, once the NFL announces them after January 9 and 10. The copy carries a `TODO(kickoff)` comment.
+- **Build:** both are `blueprint` guides in `src/data/guides.js`, with existing site photos only. The blueprint needs three photo sections, so the pozole guide also uses the quesabirria and exterior photos, and the NFL guide also uses a game day jersey photo.
+- **`Food` section:** `src/content.config.mjs` now allows `article_section: Food`, which the pozole copy uses.
+- **Tables:** guide table cells never wrapped, which hid the whole "Pozole verde" column and the NFL "We are open" column behind a sideways scroll, on desktop too. A table with a cell longer than 40 characters now wraps (`is-wrap` in `GuideBlocks.astro`). The holiday party guide's table is unchanged.
+- **Index and sitemap:** both are generated, so both guides appear without a hand-made entry.
+- **Checked:** `npm run build` passes. `scripts/check-nov16.mjs` passes on both pages at 360, 390, 768 and 1440, and both tables fit their box at each width.

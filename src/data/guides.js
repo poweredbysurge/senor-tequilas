@@ -4,7 +4,7 @@
 // ## headings exactly; src/lib/guides.js fails the build if one stops matching, so a retitled
 // section cannot silently lose its photo. See DESIGN-DEBT.md entry 145.
 import business from './business.json';
-import { HOURS_NOV16 } from '../lib/kit.js';
+import { HOURS_NOV16, MAPS_URL } from '../lib/kit.js';
 
 const MENU_ITEM_ID = business.siteUrl + '/birria-ramen#menuitem';   // defined on /birria-ramen, never redefined
 const RESTAURANT_ID = business.siteUrl + '/#restaurant';
@@ -112,6 +112,53 @@ export const GUIDES = {
     cta: [{ label: 'See the Full Menu', href: '/menu' }, { label: 'Reserve a Table', href: business.reserveUrl, external: true }],
     // the closing section repeats the weekly hours
     facts: { street: '20021 Century Blvd', phone: '301-569-4574', hours: HOURS_NOV16, reviews: { rating: 4.6, moreThan: 5700 } },
+  },
+  // ---- 16 December: two more blueprint guides, DESIGN-DEBT.md entry 186
+  'pozole-rojo-vs-pozole-verde': {
+    blueprint: true,
+    hero: {
+      src: '/images/site/dish-pozole-lg.webp', w: 1254, h: 1254,
+      alt: 'A black bowl of red pozole with pieces of pork, beside a small bowl of shredded cabbage and sliced radish, lime wedges and a stack of tostadas',
+    },
+    sections: {
+      'Which one should you order?': [
+        { src: '/images/dishes/quesabirrias-hero.jpg', w: 1588, h: 751, srcset: '/images/dishes/quesabirrias-hero-800.webp 800w, /images/dishes/quesabirrias-hero.jpg 1588w', alt: 'Quesabirria tacos topped with radish and cilantro, with cups of consommé and salsa and wedges of lime', caption: 'Quesabirria tacos with consommé for dipping.' },
+      ],
+      'Pozole for the holidays, to take home': [
+        { src: '/images/site/catering-hero.jpg', w: 1672, h: 941, alt: 'A taco catering table: rows of tacos on wooden boards, bowls of salsa, radish and lime, and trays of carne asada, al pastor and chicken behind', caption: 'Catering needs 48 hours\' notice.' },
+      ],
+      'Where we are': [
+        { src: '/images/site/exterior-dusk.webp', w: 1058, h: 595, srcset: '/images/site/exterior-dusk-800.webp 800w, /images/site/exterior-dusk.webp 1058w', alt: "The front of Señor Tequila's at dusk: the lit green sign over the entrance, mariachi statues by the door and string lights over the patio", caption: "Señor Tequila's on Century Boulevard." },
+      ],
+    },
+    schema: { about: { '@id': RESTAURANT_ID } },
+    cta: [{ label: 'Order to Take Home', href: '/catering' }, { label: 'Call (301) 569-4574', href: 'tel:3015694574' }],
+    facts: { street: '20021 Century Blvd', phone: '301-569-4574' },
+  },
+  'nfl-playoffs-germantown-md': {
+    blueprint: true,
+    hero: {
+      src: '/images/site/bar-tvs-sports.webp', w: 1600, h: 1069,
+      srcset: '/images/site/bar-tvs-sports-800.webp 800w, /images/site/bar-tvs-sports.webp 1600w',
+      alt: 'A full bar area with football and basketball on the two big TVs either side of the glowing heart-shaped back bar, under a flower ceiling and woven lanterns',
+    },
+    sections: {
+      'Where to sit': [
+        { src: '/images/site/dining-room-night.webp', w: 1500, h: 880, srcset: '/images/site/dining-room-night-800.webp 800w, /images/site/dining-room-night.webp 1500w', alt: 'The bar area on a busy night: guests at painted tables under a flower ceiling and woven lanterns, the lit heart-shaped back bar and TVs along the wall', caption: 'The bar area: 108 seats and more than 13 TVs.' },
+      ],
+      'What to order for the game': [
+        { src: '/images/dishes/tacos-cinco-mamalones.jpg', w: 1579, h: 1201, ratio: '1 / 1', srcset: '/images/dishes/tacos-cinco-mamalones-800.webp 800w, /images/dishes/tacos-cinco-mamalones.jpg 1579w', alt: 'Five street tacos with different fillings around three salsas, with cucumber, radish and lime', caption: 'Cinco Mamalones, Quesabirria Tacos and Birria Fries.' },
+        { src: '/images/dishes/quesabirrias-hero.jpg', w: 1588, h: 751, ratio: '1 / 1', srcset: '/images/dishes/quesabirrias-hero-800.webp 800w, /images/dishes/quesabirrias-hero.jpg 1588w', alt: 'Quesabirria tacos topped with radish and cilantro, with cups of consommé and salsa and wedges of lime' },
+        { src: '/images/dishes/birria-fries.jpg', w: 1600, h: 871, ratio: '1 / 1', srcset: '/images/dishes/birria-fries-800.webp 800w, /images/dishes/birria-fries.jpg 1600w', alt: 'Fries under shredded birria and white queso on a long plate, with a cup of consommé behind' },
+      ],
+      'If your team is in it': [
+        { src: '/images/site/game-day-jerseys-3.webp', w: 720, h: 900, ratio: '4 / 3', alt: 'Two fans in Ravens and Commanders jerseys at a full table under the big screen', caption: 'Game day in the bar area.' },
+      ],
+    },
+    schema: { about: { '@id': RESTAURANT_ID } },
+    cta: [{ label: 'See Game Day', href: '/game-day' }, { label: 'Get Directions', href: MAPS_URL, external: true }],
+    // the schedule table repeats the weekly hours
+    facts: { street: '20021 Century Blvd', phone: '301-569-4574', hours: HOURS_NOV16 },
   },
 };
 
