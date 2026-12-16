@@ -11,7 +11,7 @@ let sent = null, all = [];
 const call = async (over = {}, env = {}) => {
   sent = null; all = [];
   const saved = { ...process.env };
-  for (const k of ['RESEND_API_KEY', 'INQUIRY_FROM', 'INQUIRY_TO', 'INQUIRY_TO_CATERING', 'INQUIRY_CONFIRM', 'INQUIRY_BCC', 'TOAST_LEADS']) delete process.env[k];
+  for (const k of ['RESEND_API_KEY', 'INQUIRY_FROM', 'INQUIRY_TO', 'INQUIRY_TO_CATERING', 'INQUIRY_TO_ALSO', 'INQUIRY_CONFIRM', 'INQUIRY_BCC', 'TOAST_LEADS']) delete process.env[k];
   Object.assign(process.env, env);
   const req = { method: 'POST', headers: { host: 'www.senortequilas.com', origin: 'https://www.senortequilas.com', 'content-type': 'application/json' }, body: { ...CATERING, phone: '(301) 555-0142' }, ...over };
   const out = { headers: {} };
@@ -126,6 +126,9 @@ stub(); r = await call(body({}), { ...ENV, ...NO_TOAST }); assert.equal(toastCal
 stub(); r = await call(contact({}), ENV); assert.equal(r.status, 200); assert.equal(toastCalls.length, 0);
 // a bot caught by the honeypot never reaches Toast
 stub(); r = await call(body({ company: 'Acme' }), ENV); assert.equal(toastCalls.length, 0);
+// INQUIRY_TO_ALSO adds people to every event form's email, once each; the contact form is left alone
+stub(); r = await call(body({}), { ...ENV, INQUIRY_TO_ALSO: 'tomas@example.com, A@example.com' }); assert.deepEqual(all[0].body.to, ['A@example.com', 'b@example.com', 'tomas@example.com']);
+stub(); r = await call(contact({}), { ...ENV, INQUIRY_TO_ALSO: 'tomas@example.com' }); assert.deepEqual(all[0].body.to, ['a@example.com', 'b@example.com']);
 
 globalThis.fetch = realFetch;
 console.log('api/inquiry.js: all checks pass');

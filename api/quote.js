@@ -19,7 +19,7 @@
 //
 // Environment, set in Vercel. Everything api/inquiry.js and api/meta-lead.js document applies
 // (RESEND_API_KEY, INQUIRY_FROM, INQUIRY_TO and INQUIRY_TO_CATERING / _PRIVATE_PARTY,
-// INQUIRY_BCC, TOAST_LEADS, TWILIO_*, LEAD_SMS_TO and LEAD_SMS_TO_CATERING / _PRIVATE_PARTY,
+// INQUIRY_TO_ALSO, INQUIRY_BCC, TOAST_LEADS, TWILIO_*, LEAD_SMS_TO and LEAD_SMS_TO_CATERING / _PRIVATE_PARTY,
 // META_CAPI_*). The quote adds:
 //   QUOTE_SHEET_WEBHOOK   the Zapier catch hook URL. Without it no sheet row is written.
 //   QUOTE_SMS_TO          optional. Mobile numbers for the team text on quotes only, replacing
@@ -108,7 +108,7 @@ export default async function handler(req, res) {
   const key = env('RESEND_API_KEY').replace(/\s/g, '');
   const from = env('INQUIRY_FROM');
   const perForm = env('INQUIRY_TO_' + inq.form.toUpperCase().replace(/-/g, '_'));
-  const to = [...new Set([...list(perForm || env('INQUIRY_TO')), coordinator.email].filter(Boolean).map((a) => a.toLowerCase()))];
+  const to = [...new Set([...list(perForm || env('INQUIRY_TO')), ...list(env('INQUIRY_TO_ALSO')), coordinator.email].filter(Boolean).map((a) => a.toLowerCase()))];
   const bcc = list(env('INQUIRY_BCC'));
   const mailReady = !!(key && from && to.length);
   if (!mailReady) console.error('quote: email not configured', { key: !!key, from: !!from, to: to.length });

@@ -213,7 +213,8 @@ export default async function handler(req, res) {
   const email = { ok: false };
   const key = env('RESEND_API_KEY').replace(/\s/g, '');
   const from = env('INQUIRY_FROM');
-  const to = list(env('INQUIRY_TO_' + lead.form.toUpperCase().replace(/-/g, '_')) || env('INQUIRY_TO'));
+  // INQUIRY_TO_ALSO adds people to every event lead email; see api/inquiry.js.
+  const to = [...new Map([...list(env('INQUIRY_TO_' + lead.form.toUpperCase().replace(/-/g, '_')) || env('INQUIRY_TO')), ...list(env('INQUIRY_TO_ALSO'))].map((a) => [a.toLowerCase(), a])).values()];
   const bcc = list(env('INQUIRY_BCC'));
   if (!key || !from || !to.length) console.error('meta-lead: email not configured', { key: !!key, from: !!from, to: to.length });
   else {

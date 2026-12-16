@@ -1,16 +1,19 @@
 ---
 // The instant quote: eight questions, a price range, then a call booked with Tomas. Used on
-// /party-quote (the landing page the ads open), /private-parties and /catering. One per page:
-// its ids are fixed. The prices, limits and call hours come from src/data/quote.json, which
+// /party-quote (the landing page the ads open), /private-parties, its two child pages and
+// /catering. A page can hold more than one: each card takes an `id` and keeps its own answers.
+// The prices, limits and call hours come from src/data/quote.json, which
 // api/_lib/quote.js reads too, so the server checks the same numbers the guest saw. Booking
 // posts to api/quote.js. Every rule below is scoped to .qf so the card looks the same on the
 // dark site pages as on the landing page. See DESIGN-DEBT.md entry 187.
 //
 // Props: type = 'party' | 'catering' starts the quote on that type (the guest can still go
-// back and change it). Without it the first question asks.
+// back and change it). Without it the first question asks. occasion = one of quote.json's
+// occasions, picked in advance on a page that is about one (the guest can change it).
+// id = the card's own id and anchor, 'quote' unless a page has a second card.
 import business from '../data/business.json';
 import quote from '../data/quote.json';
-const { type = '' } = Astro.props;
+const { type = '', occasion = '', id = 'quote' } = Astro.props;
 const tel = business.telephone.replace(/^\+1-/, '');
 const config = {
   name: business.name, city: business.addressLocality, region: business.addressRegion, street: business.streetAddress,
@@ -20,17 +23,17 @@ const config = {
   call: { hours: quote.call.hours, minutes: quote.call.minutes, leadMinutes: quote.call.leadMinutes, days: quote.call.days, lookahead: quote.call.lookahead },
 };
 ---
-<div class="qf" id="quote" data-type={type}>
+<div class="qf" id={id} data-type={type} data-occasion={occasion}>
   <div class="fhead"><img src="/images/site/tomas-headshot.webp" width="288" height="288" alt="Tomas, private party and catering coordinator" /><div><div class="t">Build your quote</div><div class="s">About a minute. You see your price range before you share any contact details.</div></div></div>
-  <div class="prog" aria-hidden="true"><span id="qf-bar"></span></div>
-  <p class="stepn" id="qf-stepn"></p>
-  <div id="qf-q"></div>
-  <p class="err" id="qf-err" role="alert"></p>
-  <div class="nav"><button type="button" class="btn out sm" id="qf-back">Back</button><button type="button" class="btn grn sm" id="qf-next">Next</button></div>
-  <aside class="ticket" id="qf-ticket" aria-label="Your estimate so far"></aside>
-  <div class="hp" aria-hidden="true"><label>Company<input type="text" id="qf-company" name="company" tabindex="-1" autocomplete="off" /></label></div>
+  <div class="prog" aria-hidden="true"><span id={`${id}-bar`}></span></div>
+  <p class="stepn" id={`${id}-stepn`}></p>
+  <div id={`${id}-q`}></div>
+  <p class="err" id={`${id}-err`} role="alert"></p>
+  <div class="nav"><button type="button" class="btn out sm" id={`${id}-back`}>Back</button><button type="button" class="btn grn sm" id={`${id}-next`}>Next</button></div>
+  <aside class="ticket" id={`${id}-ticket`} aria-label="Your estimate so far"></aside>
+  <div class="hp" aria-hidden="true"><label>Company<input type="text" id={`${id}-company`} name="company" tabindex="-1" autocomplete="off" /></label></div>
   <noscript><p>The quote needs JavaScript. Call us at <a href={config.telHref}>{tel}</a> and we will price it with you.</p></noscript>
-  <script type="application/json" id="qf-config" set:html={JSON.stringify(config)}></script>
+  <script type="application/json" data-qf-config set:html={JSON.stringify(config)}></script>
 </div>
 
 <style is:global>
@@ -67,7 +70,7 @@ background:var(--cream);color:var(--fbody);border:1px solid rgba(185,156,102,.6)
 .qf .prog{height:4px;border-radius:4px;background:var(--fl);overflow:hidden}
 .qf .prog span{display:block;height:100%;width:0;background:var(--green);transition:width .35s var(--ease)}
 .qf .stepn{margin:16px 0 6px;font:600 13px/1.3 'Barlow Condensed',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--fgold)}
-.qf #qf-qh{color:var(--fink);font:400 clamp(22px,2.6vw,28px)/1.06 'Archivo Black',sans-serif;text-transform:uppercase;margin:0 0 10px;outline:none;text-wrap:balance}
+.qf [id$="-qh"]{color:var(--fink);font:400 clamp(22px,2.6vw,28px)/1.06 'Archivo Black',sans-serif;text-transform:uppercase;margin:0 0 10px;outline:none;text-wrap:balance}
 .qf .hint{font-size:15px;line-height:1.6;color:var(--fmut);margin:0 0 16px;text-wrap:pretty}
 .qf .opts{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
 .qf .opt{all:unset;box-sizing:border-box;position:relative;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:14px;padding:13px 46px 13px 13px;min-height:76px;border:1.5px solid rgba(18,18,16,.38);border-radius:14px;background:var(--fcard);color:var(--fbody);box-shadow:0 2px 0 rgba(18,18,16,.16),0 8px 22px rgba(56,176,73,.2);transition:border-color var(--dur) var(--ease),background-color var(--dur) var(--ease),box-shadow var(--dur) var(--ease),transform var(--dur) var(--ease)}
@@ -112,7 +115,7 @@ background:var(--cream);color:var(--fbody);border:1px solid rgba(185,156,102,.6)
 .qf .stepper button:is(:hover,:focus-visible),.qf .chip:is(:hover,:focus-visible),.qf .slot:is(:hover,:focus-visible){border-color:var(--fgold);background-color:rgb(240,230,212)}
 .qf .tk{margin-top:16px}
 .qf .nav{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
-.qf #qf-next{margin-left:auto}
+.qf [id$="-next"]{margin-left:auto}
 .qf .btn.grn{box-shadow:0 6px 18px rgba(56,176,73,.32)}
 .qf .btn.out{background:transparent;color:var(--fink);border-color:rgba(18,18,16,.55)}
 .qf .btn.out:is(:hover,:focus-visible){background-color:rgba(18,18,16,.06);border-color:var(--fink);color:var(--fink)}
@@ -161,9 +164,10 @@ background:var(--cream);color:var(--fbody);border:1px solid rgba(185,156,102,.6)
 </style>
 
 <script>
-const root=document.getElementById('quote');
-if(root&&root.classList.contains('qf')){
-const C=JSON.parse(document.getElementById('qf-config').textContent);
+// One closure per card on the page. P is the card's id prefix, so two cards never share an id.
+document.querySelectorAll('.qf').forEach((root)=>{
+const P=root.id+'-';
+const C=JSON.parse(root.querySelector('[data-qf-config]').textContent);
 const $=s=>root.querySelector(s);
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const STEPS=['type','when','guests','details','apps','bar','entree','dessert','quote','book','done'];
@@ -205,7 +209,7 @@ const g=+S.guests;return{lo,hi,g,food:S.apps==='yes'||(!!e&&S.entree!=='none')||
 const sentence=()=>{const c=calc();return`Your ${S.type==='catering'?'catering order':'party'} as selected for ${c.g} people on ${whenText(S.date)} between ${fmt(+S.start)} and ${fmt(+S.end)} is estimated between ${money(c.lo*c.g)} and ${money(c.hi*c.g)}, ${S.type==='catering'?'before fees if applicable':'before room fees if applicable'}.`};
 
 const opt=(k,v,e,t,sub)=>`<button type="button" class="opt${S[k]===v?' on':''}" data-k="${k}" data-v="${v}" aria-pressed="${S[k]===v}"><i class="emo" aria-hidden="true">${e}</i><span class="ot"><b>${t}</b>${sub?`<span>${sub}</span>`:''}</span></button>`;
-const H=t=>`<h2 id="qf-qh" tabindex="-1">${t}</h2>`;
+const H=t=>`<h2 id="${P}qh" tabindex="-1">${t}</h2>`;
 const so=(k,v,e,t,sub)=>opt(k,v,e,t,sub).replace('class="opt','class="opt sm');
 const grp=(l,inner)=>`<div class="grp"><p class="gl">${l}</p><div class="opts c">${inner}</div></div>`;
 const noun=()=>S.type==='catering'?'catering':'party';
@@ -216,24 +220,24 @@ const R={
 type:()=>H('What are you planning?')+`<p class="hint">This quote is for ${esc(C.name)} in ${esc(C.city)}, ${esc(C.region)} (${esc(C.street)}). It isn't for any other ${esc(C.name)} location.</p><div class="opts">`+
 opt('type','party','🎉','Private party',`At our ${esc(C.city)} restaurant. Four rooms and two patios for ${G.min} to ${G.max} guests.`)+opt('type','catering','🚚','Catering',`Delivered anywhere within 20 miles of ${esc(C.city)}, or picked up from us.`)+`</div>`,
 when:()=>{const n=etNow(),st=[],en=[];for(let x=540;x<=1410;x+=30)st.push(x);for(let x=570;x<=1440;x+=30)en.push(x);
-const sel=(id,arr,v)=>`<select id="qf-${id}"><option value="">Choose a time</option>${arr.map(x=>`<option value="${x}"${String(x)===String(v)?' selected':''}>${fmt(x)}${x===1440?' (midnight)':''}</option>`).join('')}</select>`;
-return H(`When is your ${noun()}?`)+`<div class="fields"><label>Date<input type="date" id="qf-date" min="${iso(n.y,n.m,n.d)}" value="${esc(S.date)}"></label>
-<p class="dow" id="qf-dow">${validDate(S.date)?whenText(S.date):'Pick the day of your event.'}</p>
+const sel=(id,arr,v)=>`<select id="${P}${id}"><option value="">Choose a time</option>${arr.map(x=>`<option value="${x}"${String(x)===String(v)?' selected':''}>${fmt(x)}${x===1440?' (midnight)':''}</option>`).join('')}</select>`;
+return H(`When is your ${noun()}?`)+`<div class="fields"><label>Date<input type="date" id="${P}date" min="${iso(n.y,n.m,n.d)}" value="${esc(S.date)}"></label>
+<p class="dow" id="${P}dow">${validDate(S.date)?whenText(S.date):'Pick the day of your event.'}</p>
 <div class="two"><label>Start time${sel('start',st,S.start)}</label><label>End time${sel('end',en,S.end)}</label></div>
-<label class="chk"><input type="checkbox" id="qf-flex"${S.flex?' checked':''}>My date is flexible</label></div>`},
+<label class="chk"><input type="checkbox" id="${P}flex"${S.flex?' checked':''}>My date is flexible</label></div>`},
 guests:()=>H('How many guests?')+`<p class="hint">${G.min} to ${G.max} guests. Planning for more than ${G.max}? Call us at <span class="nw">${TEL}</span>.</p>
-<div class="lbl"><label for="qf-guests">Number of guests</label><div class="stepper"><button type="button" data-d="-5" aria-label="5 fewer guests">&minus;5</button><button type="button" data-d="-1" aria-label="1 fewer guest">&minus;</button><input id="qf-guests" type="number" inputmode="numeric" min="${G.min}" max="${G.max}" value="${esc(S.guests)}"><button type="button" data-d="1" aria-label="1 more guest">+</button><button type="button" data-d="5" aria-label="5 more guests">+5</button></div></div>`,
+<div class="lbl"><label for="${P}guests">Number of guests</label><div class="stepper"><button type="button" data-d="-5" aria-label="5 fewer guests">&minus;5</button><button type="button" data-d="-1" aria-label="1 fewer guest">&minus;</button><input id="${P}guests" type="number" inputmode="numeric" min="${G.min}" max="${G.max}" value="${esc(S.guests)}"><button type="button" data-d="1" aria-label="1 more guest">+</button><button type="button" data-d="5" aria-label="5 more guests">+5</button></div></div>`,
 details:()=>S.type==='catering'?H('A few catering details')+
 grp('Delivery or pickup?',so('delivery','Yes','🚚','Delivery','We bring it to you')+so('delivery','No','🛍️','Pickup',`From our ${esc(C.city)} kitchen`))+
 grp('Do you need utensils?',so('utensils','Yes','🍴','Yes, please','')+so('utensils','No','👋','No utensils',''))+
-`<div class="grp fields"><label><span>What's the occasion? <span class="o">Optional</span></span><input id="qf-occasion" placeholder="Office lunch, birthday, graduation" value="${esc(S.occasion)}"></label></div>`
+`<div class="grp fields"><label><span>What's the occasion? <span class="o">Optional</span></span><input id="${P}occasion" placeholder="Office lunch, birthday, graduation" value="${esc(S.occasion)}"></label></div>`
 :H('Tell us about your party')+
 grp("What's the occasion?",so('occasion','Birthday','🎂','Birthday','')+so('occasion','Quinceañera','👑','Quinceañera','')+so('occasion','Wedding or shower','💍','Wedding or shower','')+so('occasion','Work event','💼','Work event','')+so('occasion','Something else','✨','Something else',''))+
 grp('Do you need a private room?',so('room','Yes','🚪','Yes, private room','')+so('room','No','🪑','No, open seating','')),
 apps:()=>H('Do you want appetizers?')+`<div class="opts">`+opt('apps','yes','🥑','Yes, add appetizers',pg(C.appetizers[0],C.appetizers[1]))+opt('apps','no','👋','No appetizers','')+`</div>`,
 bar:()=>H('Do you want a bar?')+`<p class="hint">Pick one.</p><div class="opts">`+opt('bar','open','🍹','Open bar',pg(BAR.open[1],BAR.open[2]))+opt('bar','tickets','🎟️','Drink tickets',`<em>$${BAR.tickets[1]} to $${BAR.tickets[2]}</em> per ticket. You choose how many each guest gets.`)+
 opt('bar','cash','💵','Cash bar','Guests buy their own drinks. No cost to you.')+opt('bar','none','🚫','No bar','')+`</div>`+
-(S.bar==='tickets'?`<div class="lbl tk"><label for="qf-tickets">Drink tickets per guest</label><div class="stepper"><button type="button" data-t="-1" aria-label="One fewer ticket">&minus;</button><input id="qf-tickets" type="number" inputmode="numeric" min="${TK.min}" max="${TK.max}" value="${esc(S.tickets)}"><button type="button" data-t="1" aria-label="One more ticket">+</button></div></div>`:''),
+(S.bar==='tickets'?`<div class="lbl tk"><label for="${P}tickets">Drink tickets per guest</label><div class="stepper"><button type="button" data-t="-1" aria-label="One fewer ticket">&minus;</button><input id="${P}tickets" type="number" inputmode="numeric" min="${TK.min}" max="${TK.max}" value="${esc(S.tickets)}"><button type="button" data-t="1" aria-label="One more ticket">+</button></div></div>`:''),
 entree:()=>H('Do you want an entrée?')+`<p class="hint">Pick one.</p><div class="opts">`+opt('entree','fajita','🔥','Fajita buffet',pg(ENT.fajita[1],ENT.fajita[2]))+opt('entree','taco','🌮','Taco bar',pg(ENT.taco[1],ENT.taco[2]))+
 opt('entree','limited','📋','Limited menu selection',pg(ENT.limited[1],ENT.limited[2]))+opt('entree','none','👋','No entrée','')+`</div>`,
 dessert:()=>H('Add a dessert buffet?')+`<div class="opts">`+opt('dessert','yes','🍰','Yes, add a dessert buffet',pg(C.dessert[0],C.dessert[1]))+opt('dessert','no','👋','No dessert buffet','')+`</div>`,
@@ -248,16 +252,16 @@ book:()=>{const ds=callDays();if(S.day>=ds.length)S.day=0;const dd=ds[S.day];
 return H('Pick a time to talk with Tomas')+`<p class="hint">Tomas will call you to go over the details and give you your final price. All times are Eastern, Germantown time.</p>
 <div class="qdays" role="group" aria-label="Day of your call">${ds.map((t,k)=>`<button type="button" class="chip${k===S.day?' on':''}" data-day="${k}" aria-pressed="${k===S.day}"><small>${DAYS[t.w].slice(0,3)}</small>${MON[t.m-1].slice(0,3)} ${t.d}</button>`).join('')}</div>
 <div class="slots" role="group" aria-label="Time of your call">${dd?dd.slots.map(x=>{const on=!!S.slot&&S.slot.y===dd.y&&S.slot.m===dd.m&&S.slot.d===dd.d&&S.slot.min===x;return`<button type="button" class="slot${on?' on':''}" data-slot="${x}" aria-pressed="${on}">${fmt(x)}</button>`}).join(''):''}</div>
-<div class="fields"><label>Your name<input id="qf-name" autocomplete="name" placeholder="First and last name" value="${esc(S.name)}"></label>
-<label>Mobile phone<input id="qf-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(301) 555-0123" value="${esc(S.phone)}"></label>
-<label>Email for your calendar invite<input id="qf-email" type="email" autocomplete="email" placeholder="For your confirmation" value="${esc(S.email)}"></label>
-<label><span>Anything Tomas should know? <span class="o">Optional</span></span><textarea id="qf-notes" rows="2" placeholder="The occasion, a room you like, anything we should know">${esc(S.notes)}</textarea></label></div>
+<div class="fields"><label>Your name<input id="${P}name" autocomplete="name" placeholder="First and last name" value="${esc(S.name)}"></label>
+<label>Mobile phone<input id="${P}phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(301) 555-0123" value="${esc(S.phone)}"></label>
+<label>Email for your calendar invite<input id="${P}email" type="email" autocomplete="email" placeholder="For your confirmation" value="${esc(S.email)}"></label>
+<label><span>Anything Tomas should know? <span class="o">Optional</span></span><textarea id="${P}notes" rows="2" placeholder="The occasion, a room you like, anything we should know">${esc(S.notes)}</textarea></label></div>
 <p class="fine">By booking, you agree to a call, a text and an email from us about this quote. Message and data rates may apply. Reply STOP to end texts. Your request also goes to Toast, the system we run catering and events on, under Toast's <a href="${C.toastTerms}" target="_blank" rel="noopener">Guest Terms</a> and <a href="${C.toastPrivacy}" target="_blank" rel="noopener">Privacy Statement</a>. Toast emails you a confirmation too.</p>`},
 done:()=>{const s=S.slot,c=calc();return`<div class="done"><div class="donemark" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0c120d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>`+H("You're booked with Tomas")+`<p class="range sm">${DAYS[s.w]}, ${MON[s.m-1]} ${s.d} at ${fmt(s.min)} Eastern</p>
 ${result.dryRun?'<p class="note">Preview site: this booking was checked but not sent to anyone.</p>':''}<p>Tomas will call you at <b class="nw">${esc(S.phone)}</b>. ${result.invite===false?`We could not email your confirmation to <b>${esc(S.email.trim())}</b>, so please note the time. Tomas has your quote and your number.`:`Your confirmation and a calendar invite are on their way to <b>${esc(S.email.trim())}</b>.`}</p>
 <p>Your estimate is ${range(c.lo*c.g,c.hi*c.g)} for ${c.g} guests on ${whenText(S.date)}. Tomas confirms your final price on the call.</p>
 <p class="hint">Need us sooner? Call <a class="qcall" href="${C.telHref}">${TEL}</a>.</p>
-<button type="button" class="btn out sm" id="qf-again">Start a new quote</button></div>`}};
+<button type="button" class="btn out sm" id="${P}again">Start a new quote</button></div>`}};
 
 const V={
 type:()=>S.type?'':'Pick private party or catering.',
@@ -277,39 +281,39 @@ function ticket(){const c=calc(),show=c.food&&c.ok&&i>=2,k=STEPS[i];
 const row=(l,v)=>`<div><dt>${l}</dt><dd>${v||'<span class="mut">Not yet</span>'}</dd></div>`;
 const when=validDate(S.date)?whenText(S.date)+(S.start!==''&&S.end!==''?`, ${fmt(+S.start)} to ${fmt(+S.end)}`:''):'';
 const bar=S.bar?(S.bar==='tickets'?`${esc(S.tickets)} drink tickets each`:BAR[S.bar][0]):'';
-const t=$('#qf-ticket');t.hidden=k==='quote'||k==='done';
+const t=$('#'+P+'ticket');t.hidden=k==='quote'||k==='done';
 t.innerHTML=(k==='book'?'':'<dl>'+row('Type',S.type?{party:'Private party',catering:'Catering'}[S.type]:'')+row('When',when)+row('Guests',i>=2?esc(S.guests):'')+(S.type==='catering'?row('Delivery',{Yes:'Delivery',No:'Pickup'}[S.delivery])+row('Utensils',S.utensils):row('Occasion',esc(S.occasion))+row('Private room',S.room))+
 row('Appetizers',{yes:'Yes',no:'No'}[S.apps])+row('Bar',bar)+row('Entrée',S.entree?ENT[S.entree][0]:'')+row('Dessert buffet',{yes:'Yes',no:'No'}[S.dessert])+'</dl>')+
 `<div class="tot"><span>Your estimate</span><b${show?'':' class="wait"'}>${show?range(c.lo*c.g,c.hi*c.g):'Builds as you answer'}</b>${show?`<small>${range(c.lo,c.hi)} per guest</small>`:''}</div>`}
 
-function render(){const k=STEPS[i];$('#qf-q').innerHTML=R[k]();const qn=QS.indexOf(k);
-$('#qf-stepn').textContent=qn>=0?`Question ${qn+1} of ${QS.length}`:k==='quote'?'Your price range':k==='book'?'Last step':'All set';
-$('#qf-bar').style.width=Math.round(Math.min(i,9)/9*100)+'%';
-$('#qf-back').hidden=i===0||k==='done';$('#qf-next').hidden=k==='done';
-$('#qf-next').textContent=k==='quote'?'Pick a time with Tomas':k==='book'?'Book my call':'Next';
+function render(){const k=STEPS[i];$('#'+P+'q').innerHTML=R[k]();const qn=QS.indexOf(k);
+$('#'+P+'stepn').textContent=qn>=0?`Question ${qn+1} of ${QS.length}`:k==='quote'?'Your price range':k==='book'?'Last step':'All set';
+$('#'+P+'bar').style.width=Math.round(Math.min(i,9)/9*100)+'%';
+$('#'+P+'back').hidden=i===0||k==='done';$('#'+P+'next').hidden=k==='done';
+$('#'+P+'next').textContent=k==='quote'?'Pick a time with Tomas':k==='book'?'Book my call':'Next';
 if(k==='quote')seen();
 ticket();if(first){first=false;return}
-const h=$('#qf-qh');if(h)h.focus({preventScroll:true});const f=root;if(f.getBoundingClientRect().top<70)f.scrollIntoView({behavior:rm?'auto':'smooth',block:'start'})}
+const h=$('#'+P+'qh');if(h)h.focus({preventScroll:true});const f=root;if(f.getBoundingClientRect().top<70)f.scrollIntoView({behavior:rm?'auto':'smooth',block:'start'})}
 
-const go=n=>{clearTimeout(at);i=Math.max(0,Math.min(STEPS.length-1,n));$('#qf-err').textContent='';render()};
-function next(){if(busy)return;const e=V[STEPS[i]]?V[STEPS[i]]():'';if(e){$('#qf-err').textContent=e;return}if(STEPS[i]==='book'){S.phone=fmtPh(ph(S.phone));book();return}go(i+1)}
+const go=n=>{clearTimeout(at);i=Math.max(0,Math.min(STEPS.length-1,n));$('#'+P+'err').textContent='';render()};
+function next(){if(busy)return;const e=V[STEPS[i]]?V[STEPS[i]]():'';if(e){$('#'+P+'err').textContent=e;return}if(STEPS[i]==='book'){S.phone=fmtPh(ph(S.phone));book();return}go(i+1)}
 
-$('#qf-next').addEventListener('click',next);$('#qf-back').addEventListener('click',()=>{if(!busy)go(i-1)});
-$('#qf-q').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;
-if(D.k){S[D.k]=D.v;$('#qf-err').textContent='';render();if(['type','apps','entree','dessert'].includes(D.k)||(D.k==='bar'&&D.v!=='tickets')||(STEPS[i]==='details'&&S.type==='party'&&!V.details())){clearTimeout(at);at=setTimeout(next,rm?0:240)}return}
-if(D.d){const g=Math.round(+S.guests||0)+ +D.d;S.guests=Math.max(G.min,Math.min(G.max,g));$('#qf-guests').value=S.guests;ticket();return}
-if(D.t){S.tickets=Math.max(TK.min,Math.min(TK.max,Math.round(+S.tickets||0)+ +D.t));$('#qf-tickets').value=S.tickets;ticket();return}
+$('#'+P+'next').addEventListener('click',next);$('#'+P+'back').addEventListener('click',()=>{if(!busy)go(i-1)});
+$('#'+P+'q').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;
+if(D.k){S[D.k]=D.v;$('#'+P+'err').textContent='';render();if(['type','apps','entree','dessert'].includes(D.k)||(D.k==='bar'&&D.v!=='tickets')||(STEPS[i]==='details'&&S.type==='party'&&!V.details())){clearTimeout(at);at=setTimeout(next,rm?0:240)}return}
+if(D.d){const g=Math.round(+S.guests||0)+ +D.d;S.guests=Math.max(G.min,Math.min(G.max,g));$('#'+P+'guests').value=S.guests;ticket();return}
+if(D.t){S.tickets=Math.max(TK.min,Math.min(TK.max,Math.round(+S.tickets||0)+ +D.t));$('#'+P+'tickets').value=S.tickets;ticket();return}
 if(D.day){S.day=+D.day;S.slot=null;render();return}
-if(D.slot){const dd=callDays()[S.day];if(dd){S.slot={y:dd.y,m:dd.m,d:dd.d,w:dd.w,min:+D.slot}}$('#qf-err').textContent='';render();return}
-if(b.id==='qf-again'){Object.assign(S,init());result={};go(0)}});
-const onInput=e=>{const t=e.target,id=t.id.replace(/^qf-/,'');
+if(D.slot){const dd=callDays()[S.day];if(dd){S.slot={y:dd.y,m:dd.m,d:dd.d,w:dd.w,min:+D.slot}}$('#'+P+'err').textContent='';render();return}
+if(b.id===P+'again'){Object.assign(S,init());result={};go(0)}});
+const onInput=e=>{const t=e.target,id=t.id.startsWith(P)?t.id.slice(P.length):'';
 if(id==='flex'){S.flex=t.checked}
-else if(id==='date'){S.date=t.value;const w=$('#qf-dow');if(w)w.textContent=validDate(S.date)?whenText(S.date):'Pick the day of your event.'}
+else if(id==='date'){S.date=t.value;const w=$('#'+P+'dow');if(w)w.textContent=validDate(S.date)?whenText(S.date):'Pick the day of your event.'}
 else if(['start','end','guests','tickets','occasion','name','phone','email','notes'].includes(id))S[id]=t.value;else return;
-$('#qf-err').textContent='';ticket()};
-$('#qf-q').addEventListener('input',onInput);$('#qf-q').addEventListener('change',onInput);
-$('#qf-q').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input')){e.preventDefault();next()}});
-$('#qf-q').addEventListener('focusout',e=>{if(e.target.id==='qf-phone'){const d=ph(S.phone);if(d){S.phone=fmtPh(d);e.target.value=S.phone}}});
+$('#'+P+'err').textContent='';ticket()};
+$('#'+P+'q').addEventListener('input',onInput);$('#'+P+'q').addEventListener('change',onInput);
+$('#'+P+'q').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input')){e.preventDefault();next()}});
+$('#'+P+'q').addEventListener('focusout',e=>{if(e.target.id===P+'phone'){const d=ph(S.phone);if(d){S.phone=fmtPh(d);e.target.value=S.phone}}});
 
 
 // Where the visitor came from, kept for the session so it survives a look around the site.
@@ -325,10 +329,10 @@ try{if(window.fbq)window.fbq('trackCustom','QuoteEstimate',{content_name:formNam
 // Book the call: one POST to api/quote.js, which sends the lead to the team, Toast, the leads
 // sheet and the guest. The browser's own event carries the same ID the server sends to Meta.
 async function book(){
-busy=true;const nx=$('#qf-next'),bk=$('#qf-back');nx.disabled=true;bk.disabled=true;nx.textContent='Booking your call';$('#qf-err').textContent='';
+busy=true;const nx=$('#'+P+'next'),bk=$('#'+P+'back');nx.disabled=true;bk.disabled=true;nx.textContent='Booking your call';$('#'+P+'err').textContent='';
 const eventId=(window.crypto&&window.crypto.randomUUID)?window.crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2);
 const cookie=k=>{const m=document.cookie.match(new RegExp('(?:^|; )'+k+'=([^;]*)'));return m?decodeURIComponent(m[1]):''};
-const s=S.slot,hp=$('#qf-company');
+const s=S.slot,hp=$('#'+P+'company');
 const data={type:S.type,date:S.date,start:+S.start,end:+S.end,flexible:S.flex,occasion:S.occasion.trim(),room:S.room,delivery:S.delivery,utensils:S.utensils,guests:+S.guests,
 apps:S.apps,bar:S.bar,tickets:S.bar==='tickets'?+S.tickets:0,entree:S.entree,dessert:S.dessert,slot:{date:iso(s.y,s.m,s.d),min:s.min},
 name:S.name.trim(),phone:S.phone,email:S.email.trim(),notes:S.notes.trim(),page:location.pathname,utm:utm(),eventId,fbp:cookie('_fbp'),fbc:cookie('_fbc'),company:hp?hp.value:''};
@@ -342,12 +346,13 @@ try{if(window.fbq)window.fbq('track','Lead',{content_name:formName()},{eventID:e
 go(i+1);return}
 nx.textContent='Book my call';
 const errs=out.j&&out.j.errors;
-if(errs){if(errs.slot){S.slot=null;render()}$('#qf-err').textContent=errs.slot||errs[Object.keys(errs)[0]];return}
-$('#qf-err').innerHTML=`<span>That did not send. Your answers are still here, so nothing is lost. Please call <a class="qcall" href="${C.telHref}">${TEL}</a> and we will take it from there.</span>`}
+if(errs){if(errs.slot){S.slot=null;render()}$('#'+P+'err').textContent=errs.slot||errs[Object.keys(errs)[0]];return}
+$('#'+P+'err').innerHTML=`<span>That did not send. Your answers are still here, so nothing is lost. Please call <a class="qcall" href="${C.telHref}">${TEL}</a> and we will take it from there.</span>`}
 
 // A page can start the quote on one type: data-type on the card, or ?type=catering in the link.
 const pre=root.dataset.type||new URLSearchParams(location.search).get('type')||'';
 if(pre==='party'||pre==='catering'){S.type=pre;i=1}
+if(S.type==='party'&&root.dataset.occasion)S.occasion=root.dataset.occasion;
 render();
-}
+});
 </script>

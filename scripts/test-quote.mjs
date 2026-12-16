@@ -32,7 +32,7 @@ const PARTY = { type: 'party', date: eventDate, start: 1080, end: 1320, flexible
 const CATERING = { ...PARTY, type: 'catering', occasion: 'Office lunch', room: '', delivery: 'Yes', utensils: 'No', bar: 'none', tickets: 0, entree: 'taco', dessert: 'yes', apps: 'no', page: '/catering' };
 
 const ENV = { RESEND_API_KEY: 're_test', INQUIRY_FROM: "Señor Tequila's Website <inquiries@example.com>", INQUIRY_TO: 'a@example.com, b@example.com', TWILIO_ACCOUNT_SID: 'AC1', TWILIO_AUTH_TOKEN: 'tok', TWILIO_FROM: '2405550100', LEAD_SMS_TO: '3015550111, 3015550122', META_CAPI_TOKEN: 'meta', QUOTE_SHEET_WEBHOOK: 'https://hooks.zapier.com/hooks/catch/1/abc' };
-const KEYS = [...Object.keys(ENV), 'INQUIRY_TO_CATERING', 'INQUIRY_TO_PRIVATE_PARTY', 'INQUIRY_BCC', 'TOAST_LEADS', 'TWILIO_MESSAGING_SERVICE_SID', 'LEAD_SMS_TO_CATERING', 'LEAD_SMS_TO_PRIVATE_PARTY', 'QUOTE_SMS_TO', 'QUOTE_COORDINATOR_EMAIL', 'QUOTE_GUEST_SMS', 'QUOTE_ICS', 'QUOTE_DRY_RUN', 'QUOTE_PREVIEW_SENDS', 'VERCEL_ENV', 'META_CAPI_TEST_CODE'];
+const KEYS = [...Object.keys(ENV), 'INQUIRY_TO_ALSO', 'INQUIRY_TO_CATERING', 'INQUIRY_TO_PRIVATE_PARTY', 'INQUIRY_BCC', 'TOAST_LEADS', 'TWILIO_MESSAGING_SERVICE_SID', 'LEAD_SMS_TO_CATERING', 'LEAD_SMS_TO_PRIVATE_PARTY', 'QUOTE_SMS_TO', 'QUOTE_COORDINATOR_EMAIL', 'QUOTE_GUEST_SMS', 'QUOTE_ICS', 'QUOTE_DRY_RUN', 'QUOTE_PREVIEW_SENDS', 'VERCEL_ENV', 'META_CAPI_TEST_CODE'];
 
 let calls = [], down = {};
 const kind = (url) => String(url).includes('toasttab.com') ? 'toast' : String(url).includes('twilio.com') ? 'twilio' : String(url).includes('resend.com') ? 'resend' : String(url).includes('zapier.com') ? 'sheet' : String(url).includes('facebook.com') ? 'meta' : 'other';
@@ -117,6 +117,10 @@ assert.deepEqual(of('twilio').map((c) => c.body.To).sort(), ['+12025550133', '+1
 const gt = of('twilio').find((c) => c.body.To === '+13015694574').body.Body;
 assert.match(gt, /^CRTs Germantown: hi Maria/); assert.match(gt, /Reply STOP to opt out\.$/); assert.ok(!/tequila/i.test(gt)); assert.ok(gt.length <= 160, 'one text segment: ' + gt.length);
 assert.equal(of('meta')[0].body.data[0].custom_data.content_category, 'catering');
+
+// INQUIRY_TO_ALSO adds people to the team email once each, whatever the overlap
+r = await call(PARTY, { ...ENV, INQUIRY_TO_ALSO: 'Tomas@senortequilas.com, old@example.com, A@example.com' });
+assert.deepEqual(of('resend')[0].body.to, ['a@example.com', 'b@example.com', 'tomas@senortequilas.com', 'old@example.com']);
 
 // Toast down: the email says so, the booking still stands, the sheet gets our own id
 down = { toast: true }; r = await call(PARTY); assert.equal(r.status, 200);
