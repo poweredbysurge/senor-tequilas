@@ -3,6 +3,8 @@
    and photos. Inline HTML comes from the parser, which escapes the copy first. `lead` styles the
    first paragraph as the article's standfirst. */
 const { blocks, lead = false } = Astro.props;
+// a table with a sentence in a cell wraps its cells, so no column is hidden off to the side (entry 186)
+const wraps = (t) => t.rows.flat().some((c) => c.replace(/<[^>]+>/g, '').length > 40);
 const ratio = (im) => im.ratio || `${im.w} / ${im.h}`;
 ---
 {blocks.map((b, i) => (
@@ -10,7 +12,7 @@ const ratio = (im) => im.ratio || `${im.w} / ${im.h}`;
   : b.type === 'list' ? <ul class="gd-list">{b.items.map((it) => <li set:html={it} />)}</ul>
   : b.type === 'olist' ? <ol class="gd-list gd-ol">{b.items.map((it) => <li set:html={it} />)}</ol>
   : b.type === 'table' ? (
-    <div class="gd-table" role="region" aria-label="Table" tabindex="0">
+    <div class={`gd-table${wraps(b) ? ' is-wrap' : ''}`} role="region" aria-label="Table" tabindex="0">
       <table>
         <thead><tr>{b.head.map((c) => <th scope="col" set:html={c} />)}</tr></thead>
         <tbody>{b.rows.map((r) => <tr>{r.map((c, j) => j === 0 ? <th scope="row" set:html={c} /> : <td set:html={c} />)}</tr>)}</tbody>
@@ -53,6 +55,8 @@ const ratio = (im) => im.ratio || `${im.w} / ${im.h}`;
   /* full width, cells kept on one line: it scrolls only when its content is genuinely wider */
   .gd-table table { width: 100%; border-collapse: collapse; font-size: 16px; }
   .gd-table th, .gd-table td { padding: 14px clamp(12px, 2.4vw, 18px); text-align: left; border-bottom: 1px solid rgb(42, 40, 32); white-space: nowrap; }
+  .gd-table.is-wrap th, .gd-table.is-wrap td { white-space: normal; vertical-align: top; line-height: 1.5; }
+  @media (max-width: 767px) { .gd-table.is-wrap table { font-size: 14px; } .gd-table.is-wrap th, .gd-table.is-wrap td { padding: 12px 8px; } .gd-table.is-wrap thead th { letter-spacing: 0.06em; } }
   .gd-table tbody tr:last-child th, .gd-table tbody tr:last-child td { border-bottom: 0; }
   .gd-table thead th { font-family: 'Barlow Condensed', 'Barlow Condensed Fallback', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: rgb(214, 188, 133); }
   .gd-table tbody th { font-weight: 700; color: rgb(246, 239, 228); }
