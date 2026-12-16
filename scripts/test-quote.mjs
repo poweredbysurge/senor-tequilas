@@ -8,6 +8,9 @@ import handler from '../api/quote.js';
 import cfg from '../src/data/quote.json' with { type: 'json' };
 import { validateQuote, describe, estimate, slotProblem, nowIn } from '../api/_lib/quote.js';
 import { zonedToUtc } from '../api/_lib/toast.js';
+import slots, { offered } from '../api/quote-slots.js';
+import { forgetToken } from '../api/_lib/gcal.js';
+import { generateKeyPairSync } from 'node:crypto';
 
 // A call slot the page would offer right now: the first open half hour at least two hours out.
 function openSlot(now = new Date()) {
@@ -32,15 +35,18 @@ const PARTY = { type: 'party', date: eventDate, start: 1080, end: 1320, flexible
 const CATERING = { ...PARTY, type: 'catering', occasion: 'Office lunch', room: '', delivery: 'Yes', utensils: 'No', bar: 'none', tickets: 0, entree: 'taco', dessert: 'yes', apps: 'no', page: '/catering' };
 
 const ENV = { RESEND_API_KEY: 're_test', INQUIRY_FROM: "Señor Tequila's Website <inquiries@example.com>", INQUIRY_TO: 'a@example.com, b@example.com', TWILIO_ACCOUNT_SID: 'AC1', TWILIO_AUTH_TOKEN: 'tok', TWILIO_FROM: '2405550100', LEAD_SMS_TO: '3015550111, 3015550122', META_CAPI_TOKEN: 'meta', QUOTE_SHEET_WEBHOOK: 'https://hooks.zapier.com/hooks/catch/1/abc' };
-const KEYS = [...Object.keys(ENV), 'INQUIRY_TO_ALSO', 'INQUIRY_TO_CATERING', 'INQUIRY_TO_PRIVATE_PARTY', 'INQUIRY_BCC', 'TOAST_LEADS', 'TWILIO_MESSAGING_SERVICE_SID', 'LEAD_SMS_TO_CATERING', 'LEAD_SMS_TO_PRIVATE_PARTY', 'QUOTE_SMS_TO', 'QUOTE_COORDINATOR_EMAIL', 'QUOTE_GUEST_SMS', 'QUOTE_ICS', 'QUOTE_DRY_RUN', 'QUOTE_PREVIEW_SENDS', 'VERCEL_ENV', 'META_CAPI_TEST_CODE'];
+const KEYS = [...Object.keys(ENV), 'INQUIRY_TO_ALSO', 'INQUIRY_TO_CATERING', 'INQUIRY_TO_PRIVATE_PARTY', 'INQUIRY_BCC', 'TOAST_LEADS', 'TWILIO_MESSAGING_SERVICE_SID', 'LEAD_SMS_TO_CATERING', 'LEAD_SMS_TO_PRIVATE_PARTY', 'QUOTE_SMS_TO', 'QUOTE_COORDINATOR_EMAIL', 'QUOTE_GUEST_SMS', 'QUOTE_ICS', 'QUOTE_DRY_RUN', 'QUOTE_PREVIEW_SENDS', 'VERCEL_ENV', 'META_CAPI_TEST_CODE', 'GOOGLE_SA_JSON', 'QUOTE_CALENDAR_ID', 'QUOTE_CALENDAR_AS'];
 
-let calls = [], down = {};
-const kind = (url) => String(url).includes('toasttab.com') ? 'toast' : String(url).includes('twilio.com') ? 'twilio' : String(url).includes('resend.com') ? 'resend' : String(url).includes('zapier.com') ? 'sheet' : String(url).includes('facebook.com') ? 'meta' : 'other';
+let calls = [], down = {}, busy = [];
+const kind = (url) => String(url).includes('oauth2.googleapis.com') ? 'gtoken' : String(url).includes('/freeBusy') ? 'gbusy' : String(url).includes('googleapis.com/calendar') ? 'gevent' : String(url).includes('toasttab.com') ? 'toast' : String(url).includes('twilio.com') ? 'twilio' : String(url).includes('resend.com') ? 'resend' : String(url).includes('zapier.com') ? 'sheet' : String(url).includes('facebook.com') ? 'meta' : 'other';
 globalThis.fetch = async (url, init) => {
   const k = kind(url);
-  const body = k === 'twilio' ? Object.fromEntries(new URLSearchParams(init.body)) : JSON.parse(init.body);
+  const body = k === 'twilio' || k === 'gtoken' ? Object.fromEntries(new URLSearchParams(init.body)) : JSON.parse(init.body);
   calls.push({ k, url: String(url), body });
   if (down[k]) return { ok: false, status: 500, text: async () => 'down' };
+  if (k === 'gtoken') return { ok: true, status: 200, text: async () => JSON.stringify({ access_token: 'ya29.test', expires_in: 3600 }) };
+  if (k === 'gbusy') return { ok: true, status: 200, text: async () => JSON.stringify({ calendars: { [body.items[0].id]: { busy } } }) };
+  if (k === 'gevent') return { ok: true, status: 200, text: async () => JSON.stringify({ id: 'evt123', htmlLink: 'https://calendar.google.com/event?eid=x' }) };
   return { ok: true, status: 200, text: async () => (k === 'toast' ? JSON.stringify({ lead: { leadGuid: 'toast-guid-1' } }) : '{}') };
 };
 const call = async (body, env = ENV, over = {}) => {
@@ -137,6 +143,56 @@ r = await call(PARTY, { ...ENV, QUOTE_ICS: 'off', QUOTE_SHEET_WEBHOOK: '' }); as
 r = await call(PARTY, { ...ENV, QUOTE_DRY_RUN: 'on' }); assert.deepEqual(r.json, { ok: true, dryRun: true, estimate: { low: 1760, high: 4200 } }); assert.equal(calls.length, 0);
 r = await call(PARTY, { ...ENV, VERCEL_ENV: 'preview' }); assert.equal(r.json.dryRun, true); assert.equal(calls.length, 0);
 r = await call(PARTY, { ...ENV, VERCEL_ENV: 'preview', QUOTE_PREVIEW_SENDS: 'on' }); assert.ok(calls.length > 0);
+
+// ---- Tomas's Google Calendar (GOOGLE_SA_JSON)
+const { privateKey } = generateKeyPairSync('rsa', { modulusLength: 2048, privateKeyEncoding: { type: 'pkcs8', format: 'pem' }, publicKeyEncoding: { type: 'spki', format: 'pem' } });
+const GCAL = { ...ENV, GOOGLE_SA_JSON: JSON.stringify({ client_email: 'quote@proj.iam.gserviceaccount.com', private_key: privateKey }, null, 2) };
+const slotStart = Date.parse(zonedToUtc(PARTY.slot.date, PARTY.slot.min, cfg.call.timeZone));
+const iso = (ms) => new Date(ms).toISOString();
+const getSlots = async (env) => {
+  calls = []; const saved = { ...process.env }; for (const k of KEYS) delete process.env[k]; Object.assign(process.env, env);
+  const out = {}; const res = { setHeader() {}, status: (c) => { out.status = c; return res; }, json: (j) => { out.json = j; return res; } };
+  const err = console.error; console.error = () => {};
+  try { await slots({ method: 'GET', headers: {} }, res); } finally { console.error = err; process.env = saved; }
+  return out;
+};
+// the card's list of open times
+forgetToken(); busy = [];
+r = await getSlots(ENV); assert.deepEqual(r.json, { ok: true, source: 'hours', taken: [] }); assert.equal(calls.length, 0, 'no key, no call to Google');
+r = await getSlots(GCAL); assert.deepEqual(r.json, { ok: true, source: 'calendar', taken: [] });
+assert.equal(of('gtoken')[0].body.grant_type, 'urn:ietf:params:oauth:grant-type:jwt-bearer');
+const claim = JSON.parse(Buffer.from(of('gtoken')[0].body.assertion.split('.')[1], 'base64url'));
+assert.equal(claim.iss, 'quote@proj.iam.gserviceaccount.com'); assert.equal(claim.sub, undefined); assert.equal(of('gbusy')[0].body.items[0].id, 'tomas@senortequilas.com');
+// a meeting over the chosen half hour takes that slot and no other; one that only touches its edge takes nothing
+busy = [{ start: iso(slotStart + 10 * 60000), end: iso(slotStart + 20 * 60000) }, { start: iso(slotStart - 3600000), end: iso(slotStart) }];
+r = await getSlots(GCAL); const key = `${PARTY.slot.date}|${PARTY.slot.min}`;
+assert.ok(r.json.taken.includes(key)); assert.equal(of('gtoken').length, 0, 'the token is reused');
+assert.equal(r.json.taken.length, 1 + offered().filter((s) => s.start >= slotStart - 3600000 && s.end <= slotStart).length);
+down = { gbusy: true }; r = await getSlots(GCAL); assert.deepEqual(r.json, { ok: true, source: 'hours', taken: [] }, 'Google down: offer his hours'); down = {};
+// booking a time that is taken is refused before anything is sent
+r = await call(PARTY, GCAL); assert.equal(r.status, 422); assert.match(r.json.errors.slot, /just taken/); assert.equal(of('twilio').length + of('toast').length + of('resend').length + of('gevent').length, 0);
+// a free time: the call goes on his calendar, the team's email carries no file, the guest still gets the emailed invite
+busy = [];
+r = await call(PARTY, GCAL); assert.equal(r.status, 200); assert.deepEqual(r.json, { ok: true, invite: true });
+let evt = of('gevent')[0];
+assert.match(evt.url, /calendars\/tomas%40senortequilas\.com\/events\?sendUpdates=none$/);
+assert.match(evt.body.summary, /^Quote call: Maria Lopez, private party, 40 guests$/); assert.equal(evt.body.start.dateTime, iso(slotStart)); assert.equal(evt.body.end.dateTime, iso(slotStart + 30 * 60000));
+assert.equal(evt.body.attendees, undefined, 'a shared calendar may invite nobody'); assert.match(evt.body.description, /INSTANT QUOTE: \$1,760 to \$4,200/);
+assert.equal(of('resend')[0].body.attachments, undefined); assert.match(of('resend')[0].body.html, /on Tomas&#39;s calendar/);
+assert.match(Buffer.from(of('resend')[1].body.attachments[0].content, 'base64').toString(), /METHOD:REQUEST/); assert.equal(of('sheet')[0].body.onCalendar, 'Yes');
+// acting as Tomas (domain-wide delegation): Google invites the guest, so no file goes by email at all
+forgetToken();
+r = await call(PARTY, { ...GCAL, QUOTE_CALENDAR_AS: 'tomas@senortequilas.com' }); assert.deepEqual(r.json, { ok: true, invite: true });
+assert.equal(JSON.parse(Buffer.from(of('gtoken')[0].body.assertion.split('.')[1], 'base64url')).sub, 'tomas@senortequilas.com');
+evt = of('gevent')[0]; assert.match(evt.url, /sendUpdates=all$/); assert.deepEqual(evt.body.attendees, [{ email: 'maria@example.com', displayName: 'Maria Lopez' }]);
+assert.ok(of('resend').every((c) => !c.body.attachments));
+// Google down at every step: the booking still goes through the old way, files and all
+forgetToken(); down = { gtoken: true };
+r = await call(PARTY, GCAL); assert.equal(r.status, 200); assert.ok(of('resend')[0].body.attachments, 'team file is back'); assert.match(of('resend')[0].body.html, /attached to add to your calendar/); assert.equal(of('sheet')[0].body.onCalendar, 'No');
+// and the calendar alone counts as reaching the team
+forgetToken(); down = { resend: true, toast: true, twilio: true };
+r = await call(PARTY, GCAL); assert.equal(r.status, 200);
+down = {}; forgetToken();
 
 // Samples to look at
 r = await call(PARTY);

@@ -180,6 +180,8 @@ const MON=['January','February','March','April','May','June','July','August','Se
 const TEL=C.tel;
 const init=()=>({type:'',date:'',start:'',end:'',flex:false,occasion:'',room:'',delivery:'',utensils:'',guests:25,apps:'',bar:'',tickets:2,entree:'',dessert:'',day:0,slot:null,name:'',phone:'',email:'',notes:''});
 const S=init();let i=0,at,first=true,busy=false,result={};
+// Call times already taken on Tomas's calendar, as "YYYY-MM-DD|minutes" (api/quote-slots.js).
+let taken=new Set(),slotsAt=0;
 
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>'$'+Math.round(n).toLocaleString('en-US');
@@ -200,7 +202,7 @@ const ph=v=>{let d=String(v).replace(/\D/g,'');if(d.length===11&&d[0]==='1')d=d.
 if(!/^[2-9][0-8]\d$/.test(a)||/^[2-9]11$/.test(a)||/^(37|96)/.test(a))return'';if(!/^[2-9]\d\d$/.test(x)||/^[2-9]11$/.test(x)||x==='555')return'';return d};
 const fmtPh=d=>d?`(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}`:'';
 const callDays=()=>{const n=etNow(),out=[];for(let k=0;k<CALL.lookahead&&out.length<CALL.days;k++){const t=shift(n.y,n.m,n.d,k);if(t.m===12&&(t.d===24||t.d===25))continue;
-const[o,c]=HOURS[t.w],slots=[];for(let x=o;x+CALL.minutes<=c;x+=30){if(k===0&&x<n.min+CALL.leadMinutes)continue;slots.push(x)}if(slots.length)out.push({...t,slots})}return out};
+const[o,c]=HOURS[t.w],slots=[];for(let x=o;x+CALL.minutes<=c;x+=30){if(k===0&&x<n.min+CALL.leadMinutes)continue;if(taken.has(iso(t.y,t.m,t.d)+'|'+x))continue;slots.push(x)}if(slots.length)out.push({...t,slots})}return out};
 
 const calc=()=>{let lo=0,hi=0;if(S.apps==='yes'){lo+=C.appetizers[0];hi+=C.appetizers[1]}
 const b=BAR[S.bar];if(b){const n=S.bar==='tickets'?(+S.tickets||0):1;lo+=b[1]*n;hi+=b[2]*n}
@@ -215,6 +217,11 @@ const grp=(l,inner)=>`<div class="grp"><p class="gl">${l}</p><div class="opts c"
 const noun=()=>S.type==='catering'?'catering':'party';
 const range=(a,b)=>`<span class="nw">${money(a)}</span> to <span class="nw">${money(b)}</span>`;
 const pg=(a,b)=>`<em>$${a} to $${b}</em> per guest`;
+
+const times=()=>{const ds=callDays();if(S.day>=ds.length)S.day=0;const dd=ds[S.day];
+if(!ds.length)return`<p class="hint">Tomas's calendar is full for the next two weeks. Call us at <a class="qcall" href="${C.telHref}">${TEL}</a> and we will find a time.</p>`;
+return`<div class="qdays" role="group" aria-label="Day of your call">${ds.map((t,k)=>`<button type="button" class="chip${k===S.day?' on':''}" data-day="${k}" aria-pressed="${k===S.day}"><small>${DAYS[t.w].slice(0,3)}</small>${MON[t.m-1].slice(0,3)} ${t.d}</button>`).join('')}</div>
+<div class="slots" role="group" aria-label="Time of your call">${dd?dd.slots.map(x=>{const on=!!S.slot&&S.slot.y===dd.y&&S.slot.m===dd.m&&S.slot.d===dd.d&&S.slot.min===x;return`<button type="button" class="slot${on?' on':''}" data-slot="${x}" aria-pressed="${on}">${fmt(x)}</button>`}).join(''):''}</div>`};
 
 const R={
 type:()=>H('What are you planning?')+`<p class="hint">This quote is for ${esc(C.name)} in ${esc(C.city)}, ${esc(C.region)} (${esc(C.street)}). It isn't for any other ${esc(C.name)} location.</p><div class="opts">`+
@@ -248,10 +255,8 @@ return H('Your estimate')+`<p class="range">${range(c.lo*c.g,c.hi*c.g)}</p><p cl
 <table><thead><tr><th>What you picked</th><th>Per guest</th></tr></thead><tbody>${rows.map(r=>`<tr><th scope="row">${r[0]}</th><td>${r[2]?range(r[1],r[2]):'Guests pay'}</td></tr>`).join('')}</tbody>
 <tfoot><tr><th scope="row">Per guest</th><td>${range(c.lo,c.hi)}</td></tr><tr><th scope="row">Times ${c.g} guests</th><td>${range(c.lo*c.g,c.hi*c.g)}</td></tr></tfoot></table>
 <p class="hint">This is an estimate. Tomas, our private party and catering coordinator, goes over the details with you and sets your final price.</p>`},
-book:()=>{const ds=callDays();if(S.day>=ds.length)S.day=0;const dd=ds[S.day];
-return H('Pick a time to talk with Tomas')+`<p class="hint">Tomas will call you to go over the details and give you your final price. All times are Eastern, Germantown time.</p>
-<div class="qdays" role="group" aria-label="Day of your call">${ds.map((t,k)=>`<button type="button" class="chip${k===S.day?' on':''}" data-day="${k}" aria-pressed="${k===S.day}"><small>${DAYS[t.w].slice(0,3)}</small>${MON[t.m-1].slice(0,3)} ${t.d}</button>`).join('')}</div>
-<div class="slots" role="group" aria-label="Time of your call">${dd?dd.slots.map(x=>{const on=!!S.slot&&S.slot.y===dd.y&&S.slot.m===dd.m&&S.slot.d===dd.d&&S.slot.min===x;return`<button type="button" class="slot${on?' on':''}" data-slot="${x}" aria-pressed="${on}">${fmt(x)}</button>`}).join(''):''}</div>
+book:()=>{return H('Pick a time to talk with Tomas')+`<p class="hint">Tomas will call you to go over the details and give you your final price. All times are Eastern, Germantown time.</p>
+<div id="${P}times">${times()}</div>
 <div class="fields"><label>Your name<input id="${P}name" autocomplete="name" placeholder="First and last name" value="${esc(S.name)}"></label>
 <label>Mobile phone<input id="${P}phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(301) 555-0123" value="${esc(S.phone)}"></label>
 <label>Email for your calendar invite<input id="${P}email" type="email" autocomplete="email" placeholder="For your confirmation" value="${esc(S.email)}"></label>
@@ -291,7 +296,7 @@ $('#'+P+'stepn').textContent=qn>=0?`Question ${qn+1} of ${QS.length}`:k==='quote
 $('#'+P+'bar').style.width=Math.round(Math.min(i,9)/9*100)+'%';
 $('#'+P+'back').hidden=i===0||k==='done';$('#'+P+'next').hidden=k==='done';
 $('#'+P+'next').textContent=k==='quote'?'Pick a time with Tomas':k==='book'?'Book my call':'Next';
-if(k==='quote')seen();
+if(k==='quote')seen();if(k==='book')loadSlots();
 ticket();if(first){first=false;return}
 const h=$('#'+P+'qh');if(h)h.focus({preventScroll:true});const f=root;if(f.getBoundingClientRect().top<70)f.scrollIntoView({behavior:rm?'auto':'smooth',block:'start'})}
 
@@ -322,9 +327,17 @@ try{const p=new URLSearchParams(location.search),u={};['source','medium','campai
 const formName=()=>S.type==='catering'?'catering':'private-party';
 // The estimate reached: the step the ads can learn from before anyone books.
 let seenOnce=false;
-function seen(){if(seenOnce)return;seenOnce=true;const c=calc();
+function seen(){loadSlots();if(seenOnce)return;seenOnce=true;const c=calc();
 try{if(window.gtag)window.gtag('event','quote_estimate',{form_name:'quote_'+formName(),guests:c.g,value:Math.round((c.lo+c.hi)*c.g/2),currency:'USD',page_path:location.pathname})}catch(e){}
 try{if(window.fbq)window.fbq('trackCustom','QuoteEstimate',{content_name:formName(),num_guests:c.g})}catch(e){}}
+
+// Ask which call times are taken. Until the answer comes, and whenever it does not, every half
+// hour in Tomas's hours is offered and api/quote.js checks the pick again when booking.
+function loadSlots(force){if(!force&&Date.now()-slotsAt<60000)return;slotsAt=Date.now();
+fetch('/api/quote-slots').then(r=>r.json()).then(j=>{if(!j||j.ok!==true||!Array.isArray(j.taken))return;taken=new Set(j.taken);
+const s=S.slot;if(s&&taken.has(iso(s.y,s.m,s.d)+'|'+s.min))S.slot=null;
+if(S.slot){const k=callDays().findIndex(t=>t.y===S.slot.y&&t.m===S.slot.m&&t.d===S.slot.d);if(k>=0)S.day=k}
+const box=$('#'+P+'times');if(box)box.innerHTML=times()}).catch(()=>{})}
 
 // Book the call: one POST to api/quote.js, which sends the lead to the team, Toast, the leads
 // sheet and the guest. The browser's own event carries the same ID the server sends to Meta.
@@ -346,7 +359,7 @@ try{if(window.fbq)window.fbq('track','Lead',{content_name:formName()},{eventID:e
 go(i+1);return}
 nx.textContent='Book my call';
 const errs=out.j&&out.j.errors;
-if(errs){if(errs.slot){S.slot=null;render()}$('#'+P+'err').textContent=errs.slot||errs[Object.keys(errs)[0]];return}
+if(errs){if(errs.slot){S.slot=null;render();loadSlots(true)}$('#'+P+'err').textContent=errs.slot||errs[Object.keys(errs)[0]];return}
 $('#'+P+'err').innerHTML=`<span>That did not send. Your answers are still here, so nothing is lost. Please call <a class="qcall" href="${C.telHref}">${TEL}</a> and we will take it from there.</span>`}
 
 // A page can start the quote on one type: data-type on the card, or ?type=catering in the link.

@@ -57,7 +57,7 @@ const formatSent = (when) => new Intl.DateTimeFormat('en-US', { weekday: 'short'
 // changes the wording that says where the lead came from and nothing else. Website emails pass
 // no source and are unchanged.
 // `quote` is set only by api/quote.js: { callText: 'Thu, Dec 17 at 10:30am ET', range: '$1,760 to
-// $4,200', who: 'Tomas' }. The guest priced the event on the site and booked a call, so the email
+// $4,200', who: 'Tomas', calendar: 'added' | 'attached' | '' }. The guest priced the event on the site and booked a call, so the email
 // says "quote" and the green box gives the call time in place of the reply promise.
 export function buildInquiryEmail(inq, { business, when = new Date(), toast, source, quote } = {}) {
   const f = FORMS[inq.form];
@@ -85,7 +85,7 @@ export function buildInquiryEmail(inq, { business, when = new Date(), toast, sou
               <td style="padding: 14px 0; border-top: 1px solid ${T.line}; vertical-align: top; font-family: ${BODY}; font-size: 16px; line-height: 1.5; color: ${T.cream}; font-weight: 600;">${value}</td>
             </tr>`;
   const none = `<span style="color: ${T.muted}; font-weight: 400;">Not given</span>`;
-  const quoteLine = quote ? `${quote.who} calls ${first} ${quote.callText}. The guest picked that time on the site, and the event is attached to add to your calendar. The site showed an estimate of ${quote.range}; the final price is set on the call.` : '';
+  const quoteLine = quote ? `${quote.who} calls ${first} ${quote.callText}. The guest picked that time on the site${quote.calendar === 'added' ? `, and it is on ${quote.who}'s calendar` : quote.calendar === 'attached' ? ', and the event is attached to add to your calendar' : ''}. The site showed an estimate of ${quote.range}; the final price is set on the call.` : '';
   // Whether the lead is already in Toast. Green when it is, red with the fix when it is not.
   const toastLine = !toast ? '' : toast.ok
     ? 'Added to Toast Catering & Events. Toast emailed the guest its confirmation.'

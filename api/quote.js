@@ -2,6 +2,7 @@
 // a call with Tomas (src/components/QuoteFlow.astro). This sends the booking everywhere a lead
 // has to land, reusing the paths the inquiry forms and the ad leads already use:
 //
+//   0. the call on the calendar      Google Calendar, when it is connected (_lib/gcal.js)
 //   1. a text to the team            Twilio, the sender api/meta-lead.js uses
 //   2. a lead in Toast               Catering & Events, as api/inquiry.js does
 //   3. the managers' email           Resend, the inquiry template, marked "Instant quote",
@@ -28,8 +29,13 @@
 //                         is always on the managers' email and is the organizer of the invite.
 //   QUOTE_GUEST_SMS       set to "on" to text the guest a confirmation. Off by default: the
 //                         number's registration with the carriers has to cover guest texts first.
-//   QUOTE_ICS             set to "off" to stop the emailed calendar files, for when the zap
-//                         creates the event on the coordinator's Google Calendar instead.
+//   QUOTE_ICS             set to "off" to stop the emailed calendar files altogether.
+//   GOOGLE_SA_JSON, QUOTE_CALENDAR_ID, QUOTE_CALENDAR_AS
+//                         the coordinator's Google Calendar, documented in _lib/gcal.js. With
+//                         the key set, a call time that is taken on his calendar is refused,
+//                         and a booked call is put on his calendar, so the team's email carries
+//                         no calendar file. With QUOTE_CALENDAR_AS too, Google invites the guest
+//                         and the guest's email carries none either. See entry 188.
 //   QUOTE_DRY_RUN         set to "on" to check and build everything and send nothing. Preview
 //                         deployments are a dry run by themselves unless QUOTE_PREVIEW_SENDS is "on".
 import { checkBotId } from 'botid/server';
@@ -41,6 +47,7 @@ import { sendToastLead } from './_lib/toast.js';
 import { sendMetaEvent } from './_lib/meta-capi.js';
 import { sendSms } from './_lib/sms.js';
 import { buildIcs } from './_lib/ics.js';
+import { readCredentials, busyBetween, overlaps, addEvent } from './_lib/gcal.js';
 import { validateQuote, describe, toInquiry, sheetRow, teamText, guestText } from './_lib/quote.js';
 
 const env = (name) => String(process.env[name] || '').replace(/[\u0000-\u001F\u007F\u00A0\u200B-\u200F\u2028\u2029\u2060\uFEFF]/g, ' ').trim();
@@ -99,10 +106,22 @@ export default async function handler(req, res) {
   const leadId = 'Q-' + now.getTime().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
   const coordinator = { name: cfg.call.with, email: env('QUOTE_COORDINATOR_EMAIL') || cfg.call.email };
 
+  const cred = readCredentials(env('GOOGLE_SA_JSON'), { calendarId: env('QUOTE_CALENDAR_ID') || coordinator.email, actAs: env('QUOTE_CALENDAR_AS') });
+
   const dryRun = env('QUOTE_DRY_RUN').toLowerCase() === 'on' || (env('VERCEL_ENV') === 'preview' && env('QUOTE_PREVIEW_SENDS').toLowerCase() !== 'on');
   if (dryRun) {
     console.log('quote: dry run, nothing sent', leadId, inq.form, d.range, d.callText);
     return res.status(200).json({ ok: true, dryRun: true, estimate: { low: d.est.totalLo, high: d.est.totalHi } });
+  }
+
+  // The calendar has the last word on the call time: someone else may have taken it since the
+  // card was drawn. If Google cannot be asked, the booking goes ahead; a person sorts it out.
+  if (cred) {
+    const free = await busyBetween(cred, d.callStart, d.callEnd, { timeoutMs: 3000 });
+    if (free.ok && overlaps(free.busy, Date.parse(d.callStart), Date.parse(d.callEnd))) {
+      return res.status(422).json({ ok: false, code: 'invalid', errors: { slot: 'That time was just taken. Please pick another.' } });
+    }
+    if (!free.ok) console.error('quote: calendar not checked', free.status || '', free.error);
   }
 
   const key = env('RESEND_API_KEY').replace(/\s/g, '');
@@ -118,10 +137,19 @@ export default async function handler(req, res) {
 
   // The text and Toast go out together, first. The text is what gets a person moving, and the
   // email has to wait for Toast so it can say whether the lead is already in there.
-  const [texts, toast] = await Promise.all([
+  // The call goes on the coordinator's calendar in the same breath, when it is connected.
+  const [texts, toast, cal] = await Promise.all([
     sendSms(teamNumbers, teamText(q, cfg, d), twilio).catch((e) => { console.error('quote: texts threw', e && e.message); return { configured: true, sent: 0, failed: 1 }; }),
     env('TOAST_LEADS').toLowerCase() === 'off' ? Promise.resolve(undefined) : sendToastLead(inq, business.toast),
+    cred ? addEvent(cred, {
+      start: d.callStart, end: d.callEnd, timeZone: cfg.call.timeZone,
+      summary: `Quote call: ${q.name}, ${d.label.toLowerCase()}, ${q.guests} guests`,
+      description: `Call ${q.name} at ${formatPhone(q.phone)} (${q.email}).\n\n${inq.details}\n\nBooked on the website, ${q.page}.`,
+      location: `Call ${formatPhone(q.phone)}`,
+      guests: [{ name: q.name, email: q.email }],
+    }) : Promise.resolve({ ok: false, skipped: true }),
   ]);
+  if (cred) { if (cal.ok) console.log('quote: on the calendar', cal.id, cal.invited ? 'guest invited by Google' : ''); else console.error('quote: calendar event refused', cal.status || '', cal.error); }
   if (!texts.configured) console.error('quote: team text not configured');
   if (toast) { if (toast.ok) console.log('quote: toast lead', toast.leadGuid); else console.error('quote: toast refused', toast.status || '', toast.error); }
 
@@ -134,33 +162,33 @@ export default async function handler(req, res) {
     location: `Phone call. ${coordinator.name} calls ${formatPhone(q.phone)}`,
   };
   const attach = (name, ics, method) => [{ filename: name, content: Buffer.from(ics, 'utf8').toString('base64'), content_type: `text/calendar; charset=utf-8; method=${method}` }];
-  const guestIcs = icsOn ? buildIcs({ ...event, method: 'REQUEST', summary: `Your ${q.type === 'catering' ? 'catering' : 'party'} quote call with ${coordinator.name}, ${business.name}`,
+  const guestIcs = icsOn && !(cal.ok && cal.invited) ? buildIcs({ ...event, method: 'REQUEST', summary: `Your ${q.type === 'catering' ? 'catering' : 'party'} quote call with ${coordinator.name}, ${business.name}`,
     description: `${coordinator.name} from ${business.name} calls you at ${formatPhone(q.phone)} to go over your quote and confirm your final price.\n\nYour estimate: ${d.range} for ${q.guests} guests, ${d.fees}.\n\nNeed a different time? Call ${formatPhone(business.telephone)}.`,
     organizer: coordinator, attendees: [{ name: q.name, email: q.email }] }) : '';
-  const teamIcs = icsOn ? buildIcs({ ...event, method: 'PUBLISH', summary: `Quote call: ${q.name}, ${d.label.toLowerCase()}, ${q.guests} guests`,
+  const teamIcs = icsOn && !cal.ok ? buildIcs({ ...event, method: 'PUBLISH', summary: `Quote call: ${q.name}, ${d.label.toLowerCase()}, ${q.guests} guests`,
     description: `Call ${q.name} at ${formatPhone(q.phone)} (${q.email}).\n\n${inq.details}`, location: `Call ${formatPhone(q.phone)}` }) : '';
 
   let mail = { ok: false, skipped: true };
   if (mailReady) {
-    const m = buildInquiryEmail(inq, { business, toast, when: now, quote: { callText: d.callText, range: d.range, who: coordinator.name } });
+    const m = buildInquiryEmail(inq, { business, toast, when: now, quote: { callText: d.callText, range: d.range, who: coordinator.name, calendar: cal.ok ? 'added' : teamIcs ? 'attached' : '' } });
     mail = await resend(key, { from, to, ...(bcc.length ? { bcc } : {}), subject: m.subject, html: m.html, text: m.text, reply_to: q.email,
       ...(teamIcs ? { attachments: attach('quote-call.ics', teamIcs, 'PUBLISH') } : {}), tags: [{ name: 'form', value: 'quote_' + inq.form.replace(/-/g, '_') }] });
     if (!mail.ok) console.error('quote: resend refused', mail.status || '', mail.error);
   }
 
-  const reached = texts.sent > 0 || (toast && toast.ok) || mail.ok;
+  const reached = texts.sent > 0 || (toast && toast.ok) || mail.ok || cal.ok;
   if (!reached) {
     console.error('quote: nobody reached', leadId);
     return res.status(mailReady || texts.configured ? 502 : 503).json({ ok: false, code: mailReady || texts.configured ? 'send_failed' : 'not_configured' });
   }
-  console.log('quote: booked', leadId, inq.form, q.page, `texts ${texts.sent}`, toast ? (toast.ok ? 'toast ok' : 'toast failed') : 'toast off', mail.ok ? 'email ok' : 'email failed');
+  console.log('quote: booked', leadId, inq.form, q.page, `texts ${texts.sent}`, toast ? (toast.ok ? 'toast ok' : 'toast failed') : 'toast off', mail.ok ? 'email ok' : 'email failed', cred ? (cal.ok ? 'calendar ok' : 'calendar failed') : 'calendar off');
 
   // The team has it. Everything below is a courtesy or a record, sent together; a failure is
   // logged and the guest is still told the call is booked.
   const hook = env('QUOTE_SHEET_WEBHOOK');
   const [sheet, confirm, guestSms, meta] = await Promise.all([
     /^https:\/\//.test(hook)
-      ? post(hook, { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(sheetRow(q, cfg, { d, leadId: (toast && toast.leadGuid) || leadId, toastOk: !!(toast && toast.ok), now })) }, 5000)
+      ? post(hook, { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(sheetRow(q, cfg, { d, leadId: (toast && toast.leadGuid) || leadId, toastOk: !!(toast && toast.ok), onCalendar: !!cal.ok, now })) }, 5000)
       : Promise.resolve({ ok: false, skipped: true }),
     mailReady ? (() => { const c = buildQuoteConfirmation(q, d, { business, cfg });
       return resend(key, { from, to: [q.email], subject: c.subject, html: c.html, text: c.text, reply_to: to,
@@ -177,5 +205,5 @@ export default async function handler(req, res) {
   if (!confirm.ok && !confirm.skipped) console.error('quote: confirmation refused', confirm.status || '', confirm.error);
   if (guestSms.configured === false) console.error('quote: guest text not configured');
   if (!meta.ok && !meta.skipped) console.error('quote: meta capi refused', meta.status || '', meta.error);
-  return res.status(200).json({ ok: true, invite: !!(guestIcs && confirm.ok) });
+  return res.status(200).json({ ok: true, invite: !!((guestIcs && confirm.ok) || (cal.ok && cal.invited)) });
 }
