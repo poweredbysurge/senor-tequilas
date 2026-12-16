@@ -7,6 +7,9 @@
       "schedule": "0 9 * * *"
     }
   ],
+  "headers": [
+    { "source": "/party-quote", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }] }
+  ],
   "redirects": [
     {
       "source": "/:path*",

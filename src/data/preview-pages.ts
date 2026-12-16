@@ -25,5 +25,12 @@
 // Published 26 October: /holiday-parties, /new-years-eve, /birria-ramen (DESIGN-DEBT entry 136).
 export const PREVIEW_PAGES: string[] = [];
 
+// Landing pages: published and in use, but kept out of search and out of the sitemap for good,
+// because an ad or a button is how people reach them and the content that should rank lives
+// on another page. They are not previews: no preview bar, and nothing to "publish" later. Each
+// carries its own robots meta tag, and vercel.json carries the same X-Robots-Tag header for it;
+// the build checks that, the same way it does for previews. See DESIGN-DEBT.md entry 187.
+export const LANDING_PAGES: string[] = ['/party-quote'];
+
 export const isPreview = (route: string | undefined): boolean =>
   !!route && PREVIEW_PAGES.includes(route.replace(/\/$/, '') || '/');

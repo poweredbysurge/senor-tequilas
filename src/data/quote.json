@@ -1,0 +1,32 @@
+{
+  "_note": "The instant quote: prices, limits and Tomas's call hours. One source for the page (src/components/QuoteFlow.astro) and the server (api/_lib/quote.js), so the price a guest sees is the price the team is sent. Prices are per guest, low and high, approved by Jeremy on 4 December. See DESIGN-DEBT.md entry 187.",
+  "guests": { "min": 12, "max": 400 },
+  "appetizers": [5, 23],
+  "dessert": [6, 20],
+  "tickets": { "min": 1, "max": 10 },
+  "bar": {
+    "open": ["Open bar", 8, 52],
+    "tickets": ["Drink tickets", 8, 26],
+    "cash": ["Cash bar", 0, 0],
+    "none": ["No bar", 0, 0]
+  },
+  "entree": {
+    "fajita": ["Fajita buffet", 23, 30],
+    "taco": ["Taco bar", 16, 22],
+    "limited": ["Limited menu selection", 17, 33],
+    "none": ["No entrée", 0, 0]
+  },
+  "occasions": ["Birthday", "Quinceañera", "Wedding or shower", "Work event", "Something else"],
+  "event": { "firstStart": 540, "lastEnd": 1440, "step": 30 },
+  "call": {
+    "with": "Tomas",
+    "email": "tomas@senortequilas.com",
+    "timeZone": "America/New_York",
+    "minutes": 30,
+    "leadMinutes": 60,
+    "days": 14,
+    "lookahead": 20,
+    "_hours": "Tomas's call windows, minutes after midnight Eastern, by weekday (0 is Sunday).",
+    "hours": { "0": [600, 1200], "1": [840, 1020], "2": [840, 1200], "3": [600, 840], "4": [600, 900], "5": [600, 960], "6": [600, 960] }
+  }
+}

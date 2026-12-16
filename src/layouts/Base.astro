@@ -4,6 +4,7 @@ import '../styles/overlay.css';
 import '../styles/tweaks.css';
 import MobileMenu from '../components/MobileMenu.astro';
 import LangToggle from '../components/LangToggle.astro';
+import Tracking from '../components/Tracking.astro';
 import business from '../data/business.json';
 import { GUIDE_LCP } from '../data/guides.js';
 import { PHOTOS as KIT_PHOTOS, HERO_SIZES as KIT_HERO_SIZES, kitLcp } from '../lib/kit.js';
@@ -173,105 +174,7 @@ const jsonLd = {
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/barlow-400.woff2" />
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/barlow-condensed-600.woff2" />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
-    <!-- GA4. Out of the critical path: this inline block is a few hundred bytes and does no
-         network work; gtag.js itself is injected async only after the window load event, so it
-         can never block rendering or compete with the LCP image. Hits are sent only from the
-         production hostnames in business.json, so previews and localhost stay out of the
-         property, and the tag starts working by itself once the domain cuts over. The one
-         override is ?ga_debug=1, which fires anywhere and flags the hits for DebugView.
-         See DESIGN-DEBT.md entry 55. -->
-    <script is:inline define:vars={{ ga: business.ga4, ads: business.googleAds }}>
-      (function () {
-        var debug = new RegExp('[?&]' + ga.debugParam + '=1(&|$)').test(location.search);
-        if (!debug && ga.hosts.indexOf(location.hostname) === -1) return;
-        window.dataLayer = window.dataLayer || [];
-        window.gtag = function () { window.dataLayer.push(arguments); };
-        window.gtag('js', new Date());
-        window.gtag('config', ga.measurementId, debug ? { debug_mode: true } : {});
-        // Google Ads tag on the same gtag.js load. Lets Ads read the click ID and import the
-        // GA4 key events below as conversions. See DESIGN-DEBT.md entry 147.
-        if (ads && ads.conversionId) window.gtag('config', ads.conversionId);
-        // Conversion clicks. One delegated listener, so every call, order, reservation,
-        // gift card and delivery link on every page is counted without touching the pages.
-        // The names are marked as key events in GA4. See DESIGN-DEBT.md entry 94.
-        var conversions = [
-          [/^tel:/, 'click_to_call'],
-          [/^https:\/\/order\.toasttab\.com\/online\//, 'order_online'],
-          [/^https:\/\/tables\.toasttab\.com\//, 'reserve_table'],
-          [/toasttab\.com\/.*gift/i, 'gift_card_click'],
-          [/(ubereats|doordash|grubhub)\.com/i, 'delivery_click']
-        ];
-        document.addEventListener('click', function (e) {
-          var a = e.target && e.target.closest && e.target.closest('a[href]');
-          if (!a) return;
-          var href = a.getAttribute('href');
-          for (var i = 0; i < conversions.length; i++) {
-            if (conversions[i][0].test(href)) {
-              window.gtag('event', conversions[i][1], { link_url: href, page_path: location.pathname });
-              return;
-            }
-          }
-        }, true);
-        function load() {
-          var s = document.createElement('script');
-          s.async = true;
-          s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ga.measurementId);
-          document.head.appendChild(s);
-        }
-        if (document.readyState === 'complete') load();
-        else window.addEventListener('load', load, { once: true });
-      })();
-    </script>
-    <!-- Meta pixel, for the Meta ad campaigns and their retargeting audiences. Same rules as the
-         GA4 block above: production hostnames only (or ?ga_debug=1), and fbevents.js is injected
-         after the window load event so it never competes with the LCP image. The fbq stub is set
-         up at once, so events fired before the library arrives are queued, not lost. Form leads
-         carry an event ID that api/inquiry.js sends again through the Conversions API, so Meta
-         counts each lead once. See DESIGN-DEBT.md entry 151. -->
-    <script is:inline define:vars={{ ga: business.ga4, meta: business.metaPixel }}>
-      (function () {
-        if (!meta || !meta.id) return;
-        var debug = new RegExp('[?&]' + ga.debugParam + '=1(&|$)').test(location.search);
-        if (!debug && ga.hosts.indexOf(location.hostname) === -1) return;
-        var n = window.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
-        if (!window._fbq) window._fbq = n;
-        n.push = n; n.loaded = true; n.version = '2.0'; n.queue = [];
-        window.fbq('init', meta.id);
-        window.fbq('track', 'PageView');
-        // The pages the ads send people to. ViewContent on these builds the retargeting
-        // audiences by interest: people who looked at parties or catering, and the bar crowd.
-        var path = location.pathname.replace(/\/$/, '') || '/';
-        var pages = {
-          '/private-parties': ['Private parties', 'events'],
-          '/private-parties/quinceaneras-celebrations': ['Quinceaneras', 'events'],
-          '/private-parties/weddings-receptions': ['Weddings', 'events'],
-          '/holiday-parties': ['Holiday parties', 'events'],
-          '/catering': ['Catering', 'events'],
-          '/happy-hour': ['Happy hour', 'bar'],
-          '/game-day': ['Game day', 'bar']
-        };
-        if (pages[path]) window.fbq('track', 'ViewContent', { content_name: pages[path][0], content_category: pages[path][1] });
-        // A tap on the phone number is a lead on its own.
-        document.addEventListener('click', function (e) {
-          var a = e.target && e.target.closest && e.target.closest('a[href^="tel:"]');
-          if (a) window.fbq('track', 'Contact');
-        }, true);
-        function load() {
-          var s = document.createElement('script');
-          s.async = true;
-          s.src = 'https://connect.facebook.net/en_US/fbevents.js';
-          document.head.appendChild(s);
-        }
-        if (document.readyState === 'complete') load();
-        else window.addEventListener('load', load, { once: true });
-      })();
-    </script>
-    <script>
-      // Vercel BotID, client half. Attaches an invisible challenge result to the
-      // inquiry POST. Must match the path checkBotId() guards in api/inquiry.js.
-      import { initBotId } from 'botid/client/core';
-      initBotId({ protect: [{ path: '/api/inquiry', method: 'POST' }] });
-    </script>
+    <Tracking />
   </head>
   <body data-route={route}>
     {preview && (

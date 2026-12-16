@@ -11,15 +11,15 @@ export const FORMS = {
   contact: { label: 'Contact', details: 'Message', promise: 'We reply within one business day.', event: false },
 };
 
-const T = {
+export const T = {
   bg: '#121210', panel: '#1C1B18', inset: '#161511', line: '#2A2820', cream: '#F6EFE4', text: '#EAE2D6',
   muted: '#A39C8F', gold: '#D6BC85', goldDeep: '#B99C66', green: '#38B049', ink: '#0C120D', red: '#BF1E2E',
 };
-const DISPLAY = "'Archivo Black', 'Arial Black', Arial, sans-serif";
-const BODY = "Barlow, 'Helvetica Neue', Helvetica, Arial, sans-serif";
-const LABEL = "'Barlow Condensed', 'Arial Narrow', Arial, sans-serif";
+export const DISPLAY = "'Archivo Black', 'Arial Black', Arial, sans-serif";
+export const BODY = "Barlow, 'Helvetica Neue', Helvetica, Arial, sans-serif";
+export const LABEL = "'Barlow Condensed', 'Arial Narrow', Arial, sans-serif";
 
-const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 export function formatPhone(raw) {
   const d = String(raw || '').replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
@@ -56,7 +56,10 @@ const formatSent = (when) => new Intl.DateTimeFormat('en-US', { weekday: 'short'
 // `source` is set only by api/meta-lead.js: { label: 'Facebook ad', from: 'campaign / ad' }. It
 // changes the wording that says where the lead came from and nothing else. Website emails pass
 // no source and are unchanged.
-export function buildInquiryEmail(inq, { business, when = new Date(), toast, source } = {}) {
+// `quote` is set only by api/quote.js: { callText: 'Thu, Dec 17 at 10:30am ET', range: '$1,760 to
+// $4,200', who: 'Tomas' }. The guest priced the event on the site and booked a call, so the email
+// says "quote" and the green box gives the call time in place of the reply promise.
+export function buildInquiryEmail(inq, { business, when = new Date(), toast, source, quote } = {}) {
   const f = FORMS[inq.form];
   const phone = formatPhone(inq.phone);
   const date = formatDate(inq.date);
@@ -66,9 +69,9 @@ export function buildInquiryEmail(inq, { business, when = new Date(), toast, sou
   const site = business.siteUrl;
   const address = `${business.streetAddress}, ${business.addressLocality}, ${business.addressRegion} ${business.postalCode}`;
 
-  const noun = source ? 'lead' : f.event ? 'inquiry' : 'message';
+  const noun = quote ? 'quote' : source ? 'lead' : f.event ? 'inquiry' : 'message';
   const email = String(inq.email || '').trim();
-  const subject = `New ${f.label.toLowerCase()} ${noun}${source ? ` (${source.label})` : ''}: ${inq.name}` + (guests ? `, ${guests} guests` : '') + (shortDate ? `, ${shortDate}` : '');
+  const subject = `New ${f.label.toLowerCase()} ${noun}${source ? ` (${source.label})` : ''}: ${inq.name}` + (guests ? `, ${guests} guests` : '') + (shortDate ? `, ${shortDate}` : '') + (quote ? `. Call ${quote.callText}` : '');
   const preheader = [inq.name, phone, email].filter(Boolean).join(', ') + (date ? `. ${date}` : '') + (guests ? `. ${guests} guests` : '') + '.';
   const mailto = email ? `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent('Señor Tequila\'s: your ' + (f.event ? f.label.toLowerCase() + ' inquiry' : 'message'))}` : '';
   const primary = `display: inline-block; background: ${T.green}; color: ${T.ink}; font-family: ${BODY}; font-weight: 800; font-size: 17px; text-decoration: none; padding: 15px 24px; border-radius: 12px; margin: 0 8px 8px 0;`;
@@ -82,10 +85,11 @@ export function buildInquiryEmail(inq, { business, when = new Date(), toast, sou
               <td style="padding: 14px 0; border-top: 1px solid ${T.line}; vertical-align: top; font-family: ${BODY}; font-size: 16px; line-height: 1.5; color: ${T.cream}; font-weight: 600;">${value}</td>
             </tr>`;
   const none = `<span style="color: ${T.muted}; font-weight: 400;">Not given</span>`;
+  const quoteLine = quote ? `${quote.who} calls ${first} ${quote.callText}. The guest picked that time on the site, and the event is attached to add to your calendar. The site showed an estimate of ${quote.range}; the final price is set on the call.` : '';
   // Whether the lead is already in Toast. Green when it is, red with the fix when it is not.
   const toastLine = !toast ? '' : toast.ok
     ? 'Added to Toast Catering & Events. Toast emailed the guest its confirmation.'
-    : source ? 'Not added to Toast. Enter this one in Toast Catering & Events by hand.'
+    : source || quote ? 'Not added to Toast. Enter this one in Toast Catering & Events by hand.'
     : 'Not added to Toast. Enter this one in Toast Catering & Events by hand. The guest got the website\'s confirmation instead.';
   const toastBanner = !toast ? '' : `
         <tr>
@@ -130,7 +134,7 @@ export function buildInquiryEmail(inq, { business, when = new Date(), toast, sou
         </tr>
         <tr>
           <td class="st-pad" style="padding: 26px 36px 0;">
-            <div style="font-family: ${LABEL}; font-weight: 600; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: ${T.gold};">${esc(f.label)} · ${source ? esc(source.label) + ' lead' : 'Website ' + noun}</div>
+            <div style="font-family: ${LABEL}; font-weight: 600; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: ${T.gold};">${esc(f.label)} · ${source ? esc(source.label) + ' lead' : quote ? 'Instant quote' : 'Website ' + noun}</div>
             <div class="st-h1" style="font-family: ${DISPLAY}; font-size: 34px; line-height: 1.02; text-transform: uppercase; color: ${T.cream}; margin-top: 8px;">New <span style="color: ${T.green};">${esc(f.label)}</span> ${noun}</div>
           </td>
         </tr>
@@ -164,7 +168,7 @@ export function buildInquiryEmail(inq, { business, when = new Date(), toast, sou
 ${toastBanner}        <tr>
           <td class="st-pad" style="padding: 24px 36px 0;">
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background: rgba(56, 176, 73, 0.1); border: 1px solid rgba(56, 176, 73, 0.45); border-radius: 12px;">
-              <tr><td style="padding: 14px 18px; font-family: ${BODY}; font-size: 14px; line-height: 1.55; color: ${T.text};"><strong style="color: ${T.cream}; font-weight: 700;">${source ? 'Call fast:' : 'What the site promised:'}</strong> ${source ? 'This person just filled out a form on an ad. These leads go cold within the hour.' : esc(f.promise) + (f.event ? ' No deposit until they say yes.' : '')}</td></tr>
+              <tr><td style="padding: 14px 18px; font-family: ${BODY}; font-size: 14px; line-height: 1.55; color: ${T.text};"><strong style="color: ${T.cream}; font-weight: 700;">${quote ? 'Call booked:' : source ? 'Call fast:' : 'What the site promised:'}</strong> ${quote ? esc(quoteLine) : source ? 'This person just filled out a form on an ad. These leads go cold within the hour.' : esc(f.promise) + (f.event ? ' No deposit until they say yes.' : '')}</td></tr>
             </table>
           </td>
         </tr>
@@ -201,7 +205,7 @@ ${toastBanner}        <tr>
     inq.details || 'Nothing written.',
     '',
     ...(toastLine ? [`Toast: ${toastLine}`, ''] : []),
-    source ? 'Call fast: this person just filled out a form on an ad. These leads go cold within the hour.' : `What the site promised: ${f.promise}` + (f.event ? ' No deposit until they say yes.' : ''),
+    quote ? `Call booked: ${quoteLine}` : source ? 'Call fast: this person just filled out a form on an ad. These leads go cold within the hour.' : `What the site promised: ${f.promise}` + (f.event ? ' No deposit until they say yes.' : ''),
     '',
     source ? `Received ${formatSent(when)} from a ${source.label}${source.from ? ': ' + source.from : ''}` : `Sent ${formatSent(when)} from ${site}${inq.page}`,
     `${business.name}, ${address}`,

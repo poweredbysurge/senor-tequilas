@@ -1,0 +1,344 @@
+---
+// The quote landing page: where the ads send people, and the page behind every "Start your
+// quote" link. Its own document, without the site header, menu and footer component, so
+// nothing on it leads away from the quote; the header, sections and footer below were built
+// from Header6, /private-parties and Footer2 on 4 December and approved as a preview. The quote
+// card is the shared component. Kept out of search and the sitemap (src/data/preview-pages.ts,
+// LANDING_PAGES): the content that should rank lives on /private-parties and /catering.
+// See DESIGN-DEBT.md entries 174 and 187.
+import business from '../data/business.json';
+import quote from '../data/quote.json';
+import QuoteFlow from '../components/QuoteFlow.astro';
+import Tracking from '../components/Tracking.astro';
+
+const site = business.siteUrl;
+const title = "Start Your Quote: Private Parties and Catering | Señor Tequilas";
+const description = "Pick the date, a headcount, the food and the bar. See your price range on the spot, then pick a time for a call with Tomas.";
+const tel = business.telephone.replace(/^\+1-/, '');
+const telHref = 'tel:' + tel.replace(/\D/g, '');
+const mapsUrl = 'https://maps.google.com/?q=' + encodeURIComponent(`${business.streetAddress} ${business.addressLocality} ${business.addressRegion} ${business.postalCode}`).replace(/%20/g, '+');
+// "15:00" as "3 PM", and the opening hours grouped the way business.json groups them.
+const clock = (hhmm) => { if (hhmm === '00:00') return 'midnight'; const h = Number(hhmm.slice(0, 2)), m = hhmm.slice(3); return `${h % 12 || 12}${m === '00' ? '' : ':' + m} ${h < 12 ? 'AM' : 'PM'}`; };
+const hours = business.hours.map((h) => [h.days.length > 1 ? `${h.days[0].slice(0, 3)} to ${h.days[h.days.length - 1].slice(0, 3)}` : h.days[0].slice(0, 3), `${clock(h.opens)} to ${clock(h.closes)}`]);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex, follow" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <meta name="theme-color" content="#121210" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Señor Tequila's" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="Start Your Quote: Private Parties and Catering" />
+    <meta property="og:description" content="Pick the date, a headcount, the food and the bar. See your price range on the spot, then pick a time for a call with Tomas." />
+    <meta property="og:url" content={site + "/party-quote"} />
+    <meta property="og:image" content={site + "/party-quote/img/og-start-your-quote.jpg"} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Start Your Quote. Private parties and catering at Señor Tequila's, with a birthday party at the restaurant." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Start Your Quote: Private Parties and Catering" />
+    <meta name="twitter:description" content="Pick the date, a headcount, the food and the bar. See your price range on the spot, then pick a time for a call with Tomas." />
+    <meta name="twitter:image" content={site + "/party-quote/img/og-start-your-quote.jpg"} />
+    <link rel="preload" as="image" fetchpriority="high" href="/images/24e322da4fd1060e.jpg" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/archivo-black-400.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/barlow-400.woff2" />
+    <Tracking />
+    <style is:inline>
+@font-face{font-family:'Archivo Black';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/archivo-black-400.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/barlow-400.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/barlow-600.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/barlow-700.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:800;font-display:swap;src:url(/fonts/barlow-800.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/barlow-condensed-500.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/barlow-condensed-600.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+
+/* Built from the senor-tequilas repo: Header6 and Footer2 markup, the tokens in tweaks.css entry 53,
+   the inquiry form styling on /private-parties and the site's self-hosted fonts. */
+:root{--green:rgb(56,176,73);--green-hi:rgb(76,201,95);--ink:rgb(12,18,13);--gold:rgb(185,156,102);--gold-hi:rgb(214,188,133);
+--cream:rgb(246,239,228);--txt:rgb(234,226,214);--bg:rgb(18,18,16);--card:rgb(28,27,24);--line:rgb(42,40,32);--fline:rgb(58,56,47);
+--dur:160ms;--ease:cubic-bezier(.2,.6,.3,1);--gut:clamp(18px,4.6vw,48px);--cp:clamp(16px,2.4vw,22px);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:Barlow,system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.5;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--gold-hi);outline-offset:2px}
+a,button{transition:background-color var(--dur) var(--ease),border-color var(--dur) var(--ease),color var(--dur) var(--ease),box-shadow var(--dur) var(--ease),transform var(--dur) var(--ease)}
+.nw{white-space:nowrap}
+
+/* Header6, landing version: logo and two buttons */
+.site-h{position:sticky;top:0;z-index:60;background:rgba(18,18,16,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid rgba(185,156,102,.16)}
+.hrow{position:relative;max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px clamp(14px,4vw,40px)}
+.logo{display:inline-flex;flex:0 0 auto}.logo img{width:auto;height:34px}
+.hbtns{display:flex;align-items:center;gap:8px}
+.pill{display:inline-flex;align-items:center;min-height:44px;border-radius:999px;font-size:13px;padding:9px 14px;text-transform:uppercase;white-space:nowrap}
+.pill.out{border:1.5px solid rgba(185,156,102,.75);color:var(--txt);font-weight:700}
+.pill.grn{background:var(--green);color:var(--ink);font-weight:800;letter-spacing:.02em;padding:9px 16px;box-shadow:rgba(56,176,73,.4) 0 0 18px}
+
+/* buttons: scp2 primary, scp1 outlined (tweaks.css entries 21 and 53) */
+.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;border-radius:12px;min-height:52px;padding:16px 22px;font-size:15px;text-transform:uppercase;letter-spacing:.04em;cursor:pointer;box-sizing:border-box}
+.btn.grn{background:var(--green);color:var(--ink);font-weight:800;border:0;box-shadow:rgba(56,176,73,.35) 0 0 30px}
+.btn.out{border:1.5px solid rgba(185,156,102,.75);color:var(--txt);font-weight:700;background:rgba(18,18,16,.4)}
+:is(.btn.grn,.pill.grn):is(:hover,:focus-visible){background:var(--green-hi);box-shadow:0 0 24px rgba(56,176,73,.55)}
+:is(.btn.out,.pill.out):is(:hover,:focus-visible){border-color:var(--gold-hi);background-color:rgba(185,156,102,.12);color:var(--cream)}
+.btn.sm{min-height:48px;padding:12px 20px}
+
+/* type */
+.eyebrow{display:flex;align-items:center;gap:10px;font:600 14px/1.3 'Barlow Condensed',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-hi)}
+.eyebrow::before{content:'';flex:0 0 26px;height:1px;background:rgba(185,156,102,.6)}
+.h2{color:var(--cream);font:400 clamp(28px,5.5vw,46px)/1.02 'Archivo Black',sans-serif;margin:8px 0 0;text-transform:uppercase;text-wrap:balance}
+.p{font-size:15px;line-height:1.7;color:rgba(234,226,214,.85);margin:14px 0 0;max-width:60ch;text-wrap:pretty}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:rgb(10,10,9)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero>.scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,18,16,.94) 0%,rgba(18,18,16,.8) 45%,rgba(18,18,16,.62) 100%)}
+.hero-in{position:relative;max-width:1180px;margin:0 auto;padding:clamp(32px,5vw,64px) var(--gut);display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(min-width:960px){.hero-in{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)}}
+@media(max-width:959px){.qf{max-width:640px;width:100%}}
+.hero-copy{padding-top:clamp(0px,3vw,36px)}
+h1{color:var(--cream);font:400 clamp(2.5rem,4.6vw,4.5rem)/.94 'Archivo Black',sans-serif;letter-spacing:-.015em;margin:14px 0 0;text-transform:uppercase;text-wrap:balance;max-width:16ch}
+h1 span{color:var(--green)}
+.lede{font-size:clamp(15px,1.6vw,18px);line-height:1.6;color:rgba(234,226,214,.88);max-width:50ch;margin:16px 0 0;text-wrap:pretty}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.facts{list-style:none;padding:0;margin:26px 0 0;display:flex;flex-wrap:wrap;gap:8px 20px}
+.facts li{display:flex;align-items:center;gap:8px;font:600 14px/1.3 'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:rgba(234,226,214,.85)}
+.facts li::before{content:'';flex:0 0 6px;height:6px;border-radius:50%;background:var(--green)}
+
+/* the quote card itself is src/components/QuoteFlow.astro */
+
+/* sections below the hero */
+.sec{background:var(--bg);border-top:1px solid rgba(185,156,102,.2);padding:clamp(40px,7vw,88px) 0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 var(--gut)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:rgb(35,33,28)}
+.card .cb{padding:20px;display:flex;flex-direction:column;gap:8px}
+.card .lab{font:600 11px/1.3 'Barlow Condensed',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--green)}
+.card .ct{font-weight:700;font-size:16px;color:var(--cream)}
+.card p{margin:0;font-size:14px;line-height:1.6;color:rgba(234,226,214,.82)}
+.price-sec{background:rgb(20,18,16);border-top:1px solid rgba(185,156,102,.2);padding:clamp(36px,6vw,64px) 0}
+.pbox{background:var(--card);border:1px solid rgba(185,156,102,.35);border-radius:18px;padding:clamp(20px,3vw,28px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;align-items:center}
+.pbox h3{color:var(--cream);font:400 clamp(24px,3.4vw,36px)/1.02 'Archivo Black',sans-serif;margin:8px 0 0;text-transform:uppercase}
+.pbox p{font-size:15px;line-height:1.7;color:rgba(234,226,214,.85);margin:0;text-wrap:pretty}
+.pbox strong{color:var(--cream)}
+
+/* rooms, add-ons and FAQ, brought over from /private-parties */
+.sec.raise{background:rgb(26,25,22)}.sec.raise .card{background:var(--bg)}
+.rt{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.rn{font:400 20px/1.1 'Archivo Black',sans-serif;text-transform:uppercase;color:var(--cream)}
+.seat{font:400 15px/1.1 'Archivo Black',sans-serif;text-transform:uppercase;color:var(--green)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.tags span{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-hi);border:1px solid rgba(185,156,102,.35);border-radius:999px;padding:4px 9px}
+.ctas.c{justify-content:center;margin-top:28px}
+.swipe{display:none}
+.faq-sec{background:linear-gradient(rgba(70,8,14,.7),rgba(40,4,8,.86)),url(/party-quote/img/faq-bg.webp) center/cover no-repeat rgb(40,4,8);border-top:1px solid rgba(191,30,46,.3);padding:clamp(44px,7vw,88px) 0}
+.faq-in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:clamp(24px,4vw,56px);align-items:start}
+.faq-in .h2{margin-top:0}
+.tel-lg{display:inline-block;margin-top:16px;font:400 clamp(22px,3vw,30px)/1 'Archivo Black',sans-serif;color:var(--green)}
+.faq{display:grid;gap:10px}
+.faq details{background:rgba(18,18,16,.72);border:1px solid rgba(185,156,102,.3);border-radius:14px;overflow:hidden}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;min-height:52px;cursor:pointer;font-weight:700;font-size:15px;color:var(--cream)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';flex:0 0 auto;width:28px;height:28px;border-radius:50%;border:1px solid rgba(185,156,102,.5);display:inline-flex;align-items:center;justify-content:center;color:var(--gold-hi);font-size:16px;line-height:1}
+.faq details[open] summary::after{content:'\2212'}
+.faq summary:is(:hover,:focus-visible){color:var(--gold-hi)}
+.faq details p{font-size:14px;line-height:1.6;color:rgba(234,226,214,.82);padding:0 18px 16px;margin:0}
+.faq details a{color:var(--gold-hi);text-decoration:underline;text-underline-offset:3px}
+
+/* Footer2, green theme (tweaks.css entry 52) */
+.site-f{position:relative;background:linear-gradient(rgba(6,52,20,.86),rgba(6,52,20,.93)),url(/images/site/folklore-green-sm.webp) center/cover no-repeat rgb(6,52,20);border-top:1px solid rgba(185,156,102,.3);padding:clamp(44px,7vw,88px) 0 clamp(24px,3vw,36px);overflow:hidden}
+.f-top{text-align:center}
+.f-kick{font:600 14px/1.3 'Barlow Condensed',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-hi)}
+.f-h{font:400 clamp(34px,7vw,76px)/.98 'Archivo Black',sans-serif;letter-spacing:-.01em;margin:10px 0 0;text-transform:uppercase;color:var(--cream)}
+.f-h span{color:var(--gold)}
+.f-tag{font:600 clamp(13px,1.5vw,16px)/1.3 'Barlow Condensed',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:rgba(234,226,214,.82);margin-top:14px}
+.f-ctas{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:26px}
+.f-ctas .btn{padding:16px 40px;min-height:56px}
+.f-ctas .btn.out{color:var(--cream);background:rgba(13,13,11,.4)}
+.ft-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px clamp(20px,3vw,40px);margin-top:clamp(34px,4.4vw,56px);padding-top:clamp(26px,3.4vw,40px);border-top:1px solid rgba(185,156,102,.28)}
+.ft-h{margin:0 0 10px;font:600 14px/1.3 'Barlow Condensed',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-hi)}
+.ft-nav ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.ft-nav a{display:inline-flex;align-items:center;min-height:36px;font-size:15px;color:rgba(234,226,214,.88)}
+.ft-nav a:is(:hover,:focus-visible),.f-info a:is(:hover,:focus-visible){color:var(--cream)}
+.f-info{border-top:1px solid rgba(185,156,102,.28);margin-top:clamp(22px,3vw,34px);padding-top:clamp(22px,3vw,34px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:26px;align-items:start}
+.f-info>div{display:flex;gap:14px;align-items:flex-start}
+.f-ico{flex:0 0 auto;color:var(--gold-hi);margin-top:1px}
+.f-addr{font-size:15px;line-height:1.7;color:rgba(234,226,214,.88)}
+.f-addr .tel{color:var(--gold);font-weight:700}
+.f-hours{display:grid;grid-template-columns:auto auto;column-gap:18px;row-gap:6px;font-size:15px;line-height:1.5}
+.f-hours span:nth-child(odd){color:rgba(234,226,214,.65)}.f-hours span:nth-child(even){color:rgba(234,226,214,.9);font-weight:600}
+.f-soc{flex-wrap:wrap;align-items:center!important;gap:10px!important}
+.f-soc a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;color:var(--txt)}
+.f-soc a:is(:hover,:focus-visible){background:rgba(185,156,102,.16);color:var(--cream)}
+.f-base{border-top:1px solid rgba(185,156,102,.28);margin-top:clamp(20px,3vw,30px);padding-top:18px;display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between;align-items:center;font-size:13px;color:rgba(234,226,214,.6)}
+.f-base a{color:rgba(234,226,214,.7)}
+@media(min-width:900px){.f-info>.fc{border-left:1px solid rgba(185,156,102,.22);padding-left:clamp(20px,3vw,40px)}}
+@media(max-width:899px){.ft-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.f-info{justify-items:center;text-align:center}.f-info>div{justify-content:center}}
+
+/* phones: the site's mobile pass (site.css and tweaks.css entries 19, 39 and 41) */
+@media(max-width:767px){
+.logo img{height:27px}.hbtns{gap:6px}.pill,.pill.grn{padding-left:10px;padding-right:10px;font-size:12px;letter-spacing:normal}
+.hero>img{filter:brightness(.42)}.hero{box-shadow:inset 0 0 0 100vmax rgba(0,0,0,.45)}
+.hero-in{padding-top:40px}.hero-copy{padding-top:0;text-align:center}
+h1{font-size:clamp(2rem,9.4vw,3.5rem);letter-spacing:-.02em;max-width:100%;margin-left:auto;margin-right:auto}
+.lede{margin-left:auto;margin-right:auto}
+.hero-copy .eyebrow,.facts{justify-content:center}
+.ctas{display:grid;grid-template-columns:minmax(0,1fr)}.ctas .btn{width:100%}
+.sec{padding:80px 0}.price-sec{padding:80px 0}.faq-sec{padding:80px 0}
+.rt{align-items:center}.tags{justify-content:center}.ctas.c{display:grid}
+/* rooms and add-ons swipe sideways on a phone instead of stacking seven cards deep */
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-left:calc(-1 * var(--gut));margin-right:calc(-1 * var(--gut));padding:0 var(--gut) 6px;scroll-padding:0 var(--gut)}
+.rail::-webkit-scrollbar{display:none}.rail .card{flex:0 0 80%;scroll-snap-align:start}
+.swipe{display:block;margin:14px 0 0;text-align:center;font:600 13px/1.3 'Barlow Condensed',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgba(234,226,214,.7)}
+.faq-in>div:first-child{text-align:center}.faq-in .p{margin-left:auto;margin-right:auto}
+.sec .eyebrow{justify-content:center}.sec .h2,.sec .p{text-align:center;margin-left:auto;margin-right:auto}
+.card .cb{text-align:center}
+.pbox{text-align:center}.pbox .eyebrow{justify-content:center}
+.f-ctas .btn{width:100%}
+.ft-nav a{min-height:44px}
+.qf{margin:0 auto}
+}
+@media(max-width:389px){.hrow{padding-left:7px;padding-right:7px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}a,button{transition:none}}
+    </style>
+  </head>
+  <body data-route="/party-quote">
+<div class="root" data-c1p-root>
+<header class="site-h" data-screen-label="Header">
+<div class="hrow">
+<a class="logo" href="/"><img src="/images/site/logo.webp" width="410" height="94" alt="Señor Tequila's" /></a>
+<div class="hbtns">
+<a class="pill out" href={telHref} aria-label={"Call " + tel}>Call</a>
+<a class="pill grn" href="#quote">Start Your Quote</a>
+</div>
+</div>
+</header>
+
+<main>
+<section class="hero" data-screen-label="Quote hero">
+<img src="/images/24e322da4fd1060e.jpg" width="860" height="573" alt="The bar at Señor Tequila's in green, blue and red light" fetchpriority="high" />
+<div class="scrim" aria-hidden="true"></div>
+<div class="hero-in">
+<div class="hero-copy">
+<div class="eyebrow">Germantown, MD · Parties and Catering</div>
+<h1>Get your party price <span>on the spot</span></h1>
+<p class="lede">Pick the date, a headcount, the food and the bar. Your price range shows as you go. Then choose a time for Tomas, our private party and catering coordinator, to call you with the final number.</p>
+<div class="ctas"><a class="btn grn" href="#quote">Start Your Quote</a><a class="btn out" href={telHref}>Call {tel}</a></div>
+<ul class="facts"><li>{quote.guests.min} to {quote.guests.max} guests</li><li>Four rooms, two patios</li><li>Catering within 20 miles</li></ul>
+</div>
+<QuoteFlow />
+</div>
+</section>
+
+<section class="sec" data-screen-label="How it works">
+<div class="wrap">
+<div class="eyebrow">How it works</div>
+<h2 class="h2">Three steps to a real number</h2>
+<p class="p">You see what your party costs, per guest and in total, before anyone calls.</p>
+<div class="cards">
+<div class="card"><img src="/images/site/quince-platters-800.webp" width="640" height="480" alt="A table covered with party platters, tacos, tortas and margaritas" loading="lazy" /><div class="cb"><div class="lab">Step 1</div><div class="ct">Build your party</div><p>Private party or catering, the date, a headcount, and what you want to eat and drink.</p></div></div>
+<div class="card"><img src="/images/dishes/fajita-mazatlan-800.webp" width="640" height="288" alt="A fajita skillet of shrimp, steak and chicken with tortillas and sides" loading="lazy" /><div class="cb"><div class="lab">Step 2</div><div class="ct">See your range</div><p>The estimate builds as you answer, per guest and for the whole group.</p></div></div>
+<div class="card"><img src="/images/site/mexican-room-800.webp" width="640" height="426" alt="The Mexican Room set for dinner with painted wooden chairs and star lanterns" loading="lazy" /><div class="cb"><div class="lab">Step 3</div><div class="ct">Talk to Tomas</div><p>Pick a call time that suits you. Tomas goes over the details and sets your final price.</p></div></div>
+</div>
+</div>
+</section>
+
+<section class="sec raise" id="rooms" data-screen-label="Spaces">
+<div class="wrap">
+<div class="eyebrow">The spaces</div>
+<h2 class="h2">Four Rooms, Two Patios, One Kitchen</h2>
+<p class="p">Room for 12 to 400. Tomas helps you pick the right space on your call.</p>
+<div class="cards rail">
+<div class="card"><img src="/images/site/mexican-room-800.webp" width="640" height="426" alt="The Mexican Room set for dinner with painted wooden chairs and star lanterns" loading="lazy" /><div class="cb"><div class="rt"><span class="rn">Mexican Room</span><span class="seat">Seats 112</span></div><p>Our main dining room.</p><div class="tags"><span>Private</span><span>A/V wired</span></div></div></div>
+<div class="card"><img src="/party-quote/img/room-international.webp" width="640" height="428" alt="The International Room" loading="lazy" /><div class="cb"><div class="rt"><span class="rn">International Room</span><span class="seat">Seats 96</span></div><p>Our second dining room, and where most private events happen.</p><div class="tags"><span>Private</span><span>Most booked</span></div></div></div>
+<div class="card"><img src="/party-quote/img/room-indoor-patio.webp" width="640" height="961" alt="The indoor patio" loading="lazy" /><div class="cb"><div class="rt"><span class="rn">Indoor Patio</span><span class="seat">Seats 48</span></div><p>Under a roof, windows open all summer, warm and closed in for winter.</p><div class="tags"><span>Private</span><span>Year-round</span></div></div></div>
+<div class="card"><img src="/party-quote/img/room-bar.webp" width="640" height="853" alt="The bar area" loading="lazy" /><div class="cb"><div class="rt"><span class="rn">Bar Area</span><span class="seat">Seats 108, up to 150 standing</span></div><p>Sixteen tables, two long tables, a 20-seat counter, and the DJ booth.</p><div class="tags"><span>DJ booth</span><span>Standing 150</span></div></div></div>
+<div class="card"><img src="/party-quote/img/room-vallarta.webp" width="640" height="360" alt="The Vallarta patio" loading="lazy" /><div class="cb"><div class="rt"><span class="rn">Vallarta</span><span class="seat">Seats 60</span></div><p>Outdoor patio, open in the summer.</p><div class="tags"><span>Outdoor</span><span>Summer</span></div></div></div>
+<div class="card"><img src="/party-quote/img/room-tulum.webp" width="640" height="360" alt="The Tulum patio" loading="lazy" /><div class="cb"><div class="rt"><span class="rn">Tulum</span><span class="seat">Seats 60</span></div><p>Outdoor patio, open in the summer.</p><div class="tags"><span>Outdoor</span><span>Summer</span></div></div></div>
+<div class="card"><img src="/party-quote/img/room-whole-house.webp" width="640" height="360" alt="Señor Tequila's from the outside at dusk" loading="lazy" /><div class="cb"><div class="rt"><span class="rn">The Whole House</span><span class="seat">Up to 400</span></div><p>Nobody's done it yet. We'd love to be talked into it.</p><div class="tags"><span>Full buyout</span><span>Ask us</span></div></div></div>
+</div>
+<p class="swipe" aria-hidden="true">Swipe for more</p>
+<div class="ctas c"><a class="btn grn" href="#quote">Start Your Quote</a></div>
+</div>
+</section>
+
+<section class="sec" id="entertainment" data-screen-label="Entertainment add-ons">
+<div class="wrap">
+<div class="eyebrow">Book the night</div>
+<h2 class="h2">Entertainment Add-Ons</h2>
+<p class="p">Beyond the room and the food, we can book the night for you. Ask Tomas about any of these on your call.</p>
+<div class="cards rail">
+<div class="card"><img src="/party-quote/img/addon-sound-light.webp" width="640" height="360" alt="The DJ booth with its sound and lighting rig" loading="lazy" /><div class="cb"><div class="lab">Sound and light</div><div class="ct">DJ booth with professional sound and lighting</div></div></div>
+<div class="card"><img src="/party-quote/img/addon-hosts.webp" width="640" height="360" alt="Staff leading a table celebration with sparklers" loading="lazy" /><div class="cb"><div class="lab">Hosts</div><div class="ct">DJs and party hosts</div></div></div>
+<div class="card"><img src="/party-quote/img/addon-karaoke.webp" width="640" height="360" alt="Karaoke night in the bar area" loading="lazy" /><div class="cb"><div class="lab">Sing</div><div class="ct">Karaoke</div></div></div>
+<div class="card"><img src="/party-quote/img/addon-live-music.webp" width="640" height="360" alt="A saxophone player in the dining room" loading="lazy" /><div class="cb"><div class="lab">Live music</div><div class="ct">Live acoustic guitar or saxophone</div></div></div>
+<div class="card"><img src="/party-quote/img/addon-mariachi.webp" width="640" height="360" alt="A seven-piece mariachi in burgundy charro suits with violin, trumpets, guitar and vihuela" loading="lazy" /><div class="cb"><div class="lab">Mariachi</div><div class="ct">Mariachi</div></div></div>
+<div class="card"><img src="/party-quote/img/addon-dance-floor.webp" width="640" height="360" alt="The LED dance floor, lit" loading="lazy" /><div class="cb"><div class="lab">Dance floor</div><div class="ct">LED dance floor, brought in for the night</div></div></div>
+<div class="card"><img src="/party-quote/img/addon-transformers.webp" width="640" height="360" alt="A transformer performer on the floor" loading="lazy" /><div class="cb"><div class="lab">Show</div><div class="ct">Transformer performers</div></div></div>
+</div>
+<p class="swipe" aria-hidden="true">Swipe for more</p>
+<div class="ctas c"><a class="btn grn" href="#quote">Start Your Quote</a></div>
+</div>
+</section>
+
+<section class="price-sec" data-screen-label="Quote pricing">
+<div class="wrap"><div class="pbox">
+<div><div class="eyebrow">Pricing</div><h3>What the range covers</h3></div>
+<p><strong>Your range is an estimate.</strong> It is the food and bar you pick, priced per guest, times your headcount. Room fees for private parties and any catering fees come on top where they apply. Tomas confirms the final number on your call.</p>
+</div></div>
+</section>
+<section class="faq-sec" id="faq" data-screen-label="Quote FAQ">
+<div class="wrap faq-in">
+<div><h2 class="h2">Common questions</h2>
+<p class="p">Didn't find it? The events team picks up.</p>
+<a class="tel-lg" href={telHref}>{tel}</a>
+<div class="ctas"><a class="btn grn" href="#quote">Start Your Quote</a></div></div>
+<div class="faq">
+<details open><summary>Can we bring our own cake or décor?</summary><p>Yes, you can bring your own cake, but a small $20 fee will be applied. Décor is welcome. Please check with management before bringing in your décor.</p></details>
+<details><summary>What does it cost?</summary><p>Build your quote at the top of this page and you get a price range on the spot. Tomas confirms the final number on your call. Because every event is different, deposits are set contract by contract. We walk you through it before you commit.</p></details>
+<details><summary>Open bar?</summary><p>Open bar, cash bar or drink tickets, your call. A dedicated bartender and a mini bar in your room are available as upgrades.</p></details>
+<details><summary>How does the food work?</summary><p>Two ways. A short menu of our most popular dishes handed to your guests when they sit down, or a buffet: tacos, appetizers, fajitas, enchiladas, anything on the menu, built the way you want it.</p></details>
+<details><summary>Which dates are unavailable?</summary><p>Cinco de Mayo, Valentine's Day, Thanksgiving and July 4. We are closed December 24 and 25. On New Year's Eve, private rooms are available at holiday rates, see <a href="/new-years-eve">New Year's Eve</a>. All other nights are open.</p></details>
+<details><summary>How far out should we book?</summary><p>The sooner, the better. Rooms book fast.</p></details>
+<details><summary>Do you do kids' menus and dietary needs?</summary><p>Every event menu has vegetarian, vegan and gluten-free built in. Kids eat from their own menu.</p></details>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="site-f" data-screen-label="Footer">
+<div class="wrap">
+<div class="f-top">
+<div class="f-kick">Señor Tequila's</div>
+<h2 class="f-h">From Mexico,<br /><span>With Love.</span></h2>
+<div class="f-tag">Folklore &nbsp;·&nbsp; Kitchen &nbsp;·&nbsp; Cantina</div>
+<div class="f-ctas"><a class="btn grn" href="#quote">Start Your Quote</a><a class="btn out" href={telHref}>Call {tel}</a></div>
+</div>
+<nav aria-label="Footer" class="ft-nav">
+<div><h3 class="ft-h">Eat and drink</h3><ul><li><a href="/birria-tacos">Birria Tacos</a></li><li><a href="/birria-ramen">Birria Ramen</a></li><li><a href="/street-tacos">Street Tacos</a></li><li><a href="/fajitas-molcajetes">Fajitas &amp; Molcajetes</a></li><li><a href="/la-dulceria">Desserts</a></li><li><a href="/margaritas">Margaritas</a></li><li><a href="/tequila-bar">Tequila &amp; Mezcal</a></li><li><a href="/bar">Bar &amp; Cantina</a></li></ul></div>
+<div><h3 class="ft-h">Nights</h3><ul><li><a href="/happy-hour">Happy Hour</a></li><li><a href="/taco-tuesday">Taco Tuesday</a></li><li><a href="/karaoke">Karaoke Thursdays</a></li><li><a href="/game-day">Game Day</a></li><li><a href="/late-night">Late Night</a></li><li><a href="/valentines-day">Valentine's Day</a></li><li><a href="/new-years-eve">New Year's Eve</a></li></ul></div>
+<div><h3 class="ft-h">Parties and catering</h3><ul><li><a href="/private-parties">Private Events</a></li><li><a href="/private-parties/quinceaneras-celebrations">Quinceañeras</a></li><li><a href="/private-parties/weddings-receptions">Weddings &amp; Showers</a></li><li><a href="/holiday-parties">Holiday Parties</a></li><li><a href="/catering">Catering</a></li></ul></div>
+<div><h3 class="ft-h">Visit</h3><ul><li><a href="/menu">Menu</a></li><li><a href="/takeout-delivery">Takeout</a></li><li><a href="/our-story">Our Story</a></li><li><a href="/contact">Contact</a></li><li><a href="/#gift">Gift Cards</a></li><li><a href="/guides">Guides</a></li></ul></div>
+</nav>
+<div class="f-info">
+<div><span class="f-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+<div class="f-addr"><a href={mapsUrl} target="_blank" rel="noopener">{business.streetAddress}<br />{business.addressLocality}, {business.addressRegion} {business.postalCode}</a><br /><a class="tel" href={telHref}>{tel}</a></div></div>
+<div class="fc"><span class="f-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg></span>
+<div class="f-hours">{hours.map(([d, t]) => <Fragment><span>{d}</span><span>{t}</span></Fragment>)}</div></div>
+<div class="fc f-soc"><a href="https://www.instagram.com/senortequilas_/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.facebook.com/SenorTequilasDMV" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3h-3.1V8.2c0-.9.3-1.5 1.5-1.5h1.7V4.1C16.4 4 15.5 4 14.5 4c-2.2 0-3.7 1.3-3.7 3.8V10H8v3h2.8v8h2.7z"/></svg></a><a href="https://www.google.com/maps/place/?q=place_id:ChIJfQWUP2wstokR0hf-aq2yO5Y" target="_blank" rel="noopener" aria-label="Google"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M21.6 12.2c0-.7-.1-1.3-.2-1.9H12v3.6h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.2z"/><path d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.7-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z"/><path d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2L6.4 14z"/><path d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.8-2.8A10 10 0 0 0 3.1 7.4L6.4 10C7.2 7.6 9.4 5.9 12 5.9z"/></svg></a><a href="https://www.yelp.com/biz/senor-tequilas-germantown-2" target="_blank" rel="noopener" aria-label="Yelp"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M11 3.2v8.3c0 .7-.9 1-1.3.4L5.4 6.3c-.3-.4-.2-1 .3-1.2A12 12 0 0 1 9.8 3c.6-.1 1.2.5 1.2 1.1zM10.3 13.6c.5.3.5 1 0 1.3l-3.7 2.4c-.5.3-1.1 0-1.2-.5a11 11 0 0 1-.3-3.2c0-.6.6-1 1.1-.8zM13.4 14.6c-.3-.6.2-1.3.9-1.2l4.3.7c.6.1.9.7.6 1.2a11 11 0 0 1-2 2.5c-.4.4-1.1.2-1.4-.3zM13.6 11.2c-.6.2-1.2-.4-1-1l1.4-4.1c.2-.6.9-.8 1.3-.4a11 11 0 0 1 2 2.4c.3.5 0 1.2-.5 1.3zM12.3 16.4c.6-.2 1.2.3 1.1.9l-.3 4.4c0 .6-.6 1-1.2.8a11 11 0 0 1-3-1.3c-.5-.3-.5-1 0-1.3z"/></svg></a></div>
+</div>
+<div class="f-base"><span>© {new Date().getFullYear()} {business.name} · Family-owned in Germantown since 2015</span><a href="/privacy">Privacy</a></div>
+</div>
+</footer>
+</div>
+  </body>
+</html>
