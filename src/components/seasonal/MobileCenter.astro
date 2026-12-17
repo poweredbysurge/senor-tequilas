@@ -11,8 +11,10 @@
   @media (max-width: 767px) {
     /* ---- text, everywhere ---- */
     .sc-host:is(.hp, .ny, .br) section,
-    .sc-host:is(.hp, .ny, .br) section *:not(input):not(textarea):not(select) { text-align: center !important; }
-    .sc-host:is(.hp, .ny, .br) section :is(p, h2, h3, blockquote, figure, table, form, ul, ol) { margin-left: auto !important; margin-right: auto !important; }
+    /* the quote card (.qf, src/components/QuoteFlow.astro) is left out: it sets its own alignment
+       and has to look the same here as on /private-parties (16 December, DESIGN-DEBT entry 189) */
+    .sc-host:is(.hp, .ny, .br) section *:not(input):not(textarea):not(select):not(.qf):not(.qf *) { text-align: center !important; }
+    .sc-host:is(.hp, .ny, .br) section :is(p, h2, h3, blockquote, figure, table, form, ul, ol):not(.qf *) { margin-left: auto !important; margin-right: auto !important; }
 
     /* ---- rows of chips, buttons, numbers and bylines ---- */
     .sc-host:is(.hp, .ny, .br) :is(.hp-chips, .hp-nums, .hp-price-heroes, .hp-prices, .hp-ent-head, .ny-facts, .ny-ctas, .br-ctas, .br-delivery, .rq-c, .rl) { justify-content: center !important; }
@@ -46,9 +48,7 @@
     .sc-host.hp .hp-step-n { display: flex !important; margin-left: auto; margin-right: auto; }
     .sc-host.hp .hp-steps-line { display: none; }
 
-    /* ---- the inquiry form's header (Tomas's photo and line) stacks ---- */
-    .sc-host.hp .hp-form-head { flex-direction: column; justify-content: center; }
-    .sc-host:is(.hp, .ny, .br) form label { justify-items: center; }
+    .sc-host:is(.hp, .ny, .br) form label:not(.qf *) { justify-items: center; }
 
     /* ---- the menu board: number, name and note stack in one centred column ---- */
     .sc-host.br .mb-row { display: flex !important; flex-direction: column; align-items: center; gap: 2px; }
