@@ -5499,3 +5499,15 @@ Sam, 16 December: the quote should only offer times that are free on Tomas's cal
 - **Spanish strings:** the two dictionary keys changed with their English sentences, so the Spanish pages keep their translations. The build still reports 15 strings in English, the same as before.
 - **Hardcoded on purpose:** the homepage card and the /private-parties sentence are written as text, not read from `quote.json`, because the Spanish dictionaries are keyed by the exact English sentence. If the quote's prices change, these two and the Spanish landing page change by hand.
 - **Checked:** build (41 pages), `check-build` and `scripts/check-nov16.mjs` pass (/catering/cost has no overflow at 360, 390, 768 and 1440). No "$26" and no "from $22" left in any built page.
+
+## 192. Section-kit split heroes stay bright on phones; four wording fixes on /catering/cost, 16 December
+
+Mario, 16 December, after reading /catering/cost on his phone.
+
+- **Hero photo was dark on phones.** Rule 39 in `src/styles/tweaks.css` darkens every hero `<img>` below 768 to `brightness(0.42)`, for heroes whose copy sits over the photo. On the section-kit split heroes the photo is its own panel under the copy, so it only dulled the picture. One new exemption in the same block, `section.kt-hero[data-hero="split"] .kt-hero-photo img { filter: none }`, which covers all four split heroes: /catering/cost, /bar, /easter and /family-friendly. The section scrim and desktop are unchanged (desktop never had the filter).
+- **/catering/cost wording** (the lines Mario approved from the review):
+  - "Those are 2026 price ranges" is now "Those are current price ranges", so it does not date itself in January.
+  - "Illustrative, using the starting rates" is now "using the low and high rates", since the examples show ranges (entry 191).
+  - "sits in the upper half of the drop-off range" is now "sits from the middle to the top": the national range is $12 to $22 (midpoint $17) and the taco bar starts at $16.
+  - The closing band said "Call ... or send the form". The button opens the quote now, so it says "or start a quote below".
+- **Checked:** build (41 pages). At 390px the four split hero images compute `filter: none`, no sideways scroll on any of them; at 1440 /catering/cost is unchanged.

@@ -1060,6 +1060,13 @@ body[data-route] header a[data-m-hide] { display: inline-flex !important; }
     box-shadow: none !important;
   }
 
+  /* The section-kit split heroes (/bar, /easter, /family-friendly, /catering/cost): on a phone
+     the photo is its own panel under the copy, not behind it, so it stays at full brightness
+     (Mario, 16 December, DESIGN-DEBT.md entry 192). */
+  body[data-route] section.kt-hero[data-hero="split"] .kt-hero-photo img {
+    filter: none !important;
+  }
+
   /* /taco-tuesday paints its hero photograph on an inner div rather than an <img>. The other
      inner backgrounds inside heroes are the lucha collage texture, which is already dark. */
   body[data-route="/taco-tuesday"] section[data-screen-label="Taco hero"] [style*="eca8597506381a36"] {
