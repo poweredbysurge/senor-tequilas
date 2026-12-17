@@ -7,6 +7,7 @@ import Kit from '../../components/kit/Kit.astro';
 import Crumbs from '../../components/kit/Crumbs.astro';
 import Photo from '../../components/kit/Photo.astro';
 import business from '../../data/business.json';
+import quote from '../../data/quote.json';
 import { PHONE_HREF, assertFacts, faqLd } from '../../lib/authored.js';
 import { PHOTOS, photoSrcset, HERO_SIZES, moreThan, RATING, PHONE_PAREN, crumbLd, serviceLd } from '../../lib/kit.js';
 
@@ -15,9 +16,14 @@ import { PHOTOS, photoSrcset, HERO_SIZES, moreThan, RATING, PHONE_PAREN, crumbLd
   the child of /catering. Copy is verbatim from the 16 November batch, round 2 (Roberto's
   corrections of 19 November). The price is in the answer box, on the first phone screen.
 
-  PRICES ARE ALLOWED ON THIS PAGE: $22 and $26 a person, the $30 delivery fee and $40 an hour per
-  server are Roberto's, confirmed 19 November. Do not strip them in a sweep. No Offer or price
-  markup in the schema.
+  PRICES ARE ALLOWED ON THIS PAGE: the per-person prices, the $30 delivery fee and $40 an hour per
+  server. Do not strip them in a sweep. No Offer or price markup in the schema.
+
+  Since 16 December the per-person prices are the quote's ranges, read from src/data/quote.json
+  (taco bar and fajita buffet, low and high, approved by Jeremy on 4 December), so this page and
+  the quote card cannot disagree. Before that the page said "from $22" and "from $26" (Roberto,
+  19 November). The delivery fee and the server rate are still Roberto's. The worked examples are
+  computed below from the same numbers. See DESIGN-DEBT.md entry 191.
 
   OPEN, WAITING ON ROBERTO (each is a one-line change here):
     TODO(staffing)  the server staffing rule: the Staff driver and the worked examples
@@ -44,8 +50,27 @@ const ICON = {
   'Upgrades': '<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>',
   'Tax': '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/>',
 };
+// The quote's per-person ranges, and the delivery fee used in the examples.
+const [, TACO_LO, TACO_HI] = quote.entree.taco;
+const [, FAJ_LO, FAJ_HI] = quote.entree.fajita;
+const TACO = `$${TACO_LO} to $${TACO_HI}`;
+const FAJITA = `$${FAJ_LO} to $${FAJ_HI}`;
+const DELIVERY = 30;
+const usd = (n) => '$' + (Number.isInteger(n) ? n.toLocaleString('en-US') : n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+// One worked example: guests times the low and the high price, plus delivery when it is dropped off.
+const example = (t, guests, lo, hi, delivered) => {
+  const fee = delivered ? DELIVERY : 0;
+  const a = guests * lo, b = guests * hi;
+  return {
+    t,
+    math: `${guests} × $${lo} to $${hi} = ${usd(a)} to ${usd(b)}, ${delivered ? `plus $${DELIVERY} delivery` : 'no delivery fee'}.`,
+    n: `About ${usd(a + fee)} to ${usd(b + fee)} before tax`,
+    tail: `, or ${usd((a + fee) / guests)} to ${usd((b + fee) / guests)} a head.`,
+  };
+};
+
 const DRIVERS = [
-  ['The package', 'Taco Bar from $22. Fajita Buffet from $26. Build Your Own, anything on <a href="/menu">the menu</a>, quoted per event.'],
+  ['The package', `Taco Bar ${TACO}. Fajita Buffet ${FAJITA}. Build Your Own, anything on <a href="/menu">the menu</a>, quoted per event.`],
   ['Headcount', 'Pricing is per person, so at 20, 60 or 100 guests you can estimate the total before you call. No minimum.'],
   ['Delivery', '$30 flat, up to 20 miles from Germantown. That covers <a href="/mexican-restaurant-gaithersburg-md">Gaithersburg</a>, <a href="/mexican-restaurant-clarksburg-md">Clarksburg</a>, Boyds, Urbana and most of Frederick. Outside 20 miles, ask. Pickup from the restaurant is free.'],
   // TODO(staffing): add the per-guest rule once Roberto confirms
@@ -58,9 +83,9 @@ const DRIVERS = [
 
 // TODO(staffing): add one staffed example once Roberto confirms the rule
 const EXAMPLES = [
-  { t: 'Office lunch for 25, drop-off taco bar.', math: '25 × $22 = $550, plus $30 delivery.', n: 'About $580 before tax', tail: ', or $23.20 a head.' },
-  { t: 'Family party for 50, drop-off fajita buffet.', math: '50 × $26 = $1,300, plus $30 delivery.', n: 'About $1,330 before tax', tail: ', or $26.60 a head.' },
-  { t: 'Team banquet for 120, taco bar, picked up at the restaurant.', math: '120 × $22 = $2,640, no delivery fee.', n: 'About $2,640 before tax', tail: ', or $22 a head.' },
+  example('Office lunch for 25, drop-off taco bar.', 25, TACO_LO, TACO_HI, true),
+  example('Family party for 50, drop-off fajita buffet.', 50, FAJ_LO, FAJ_HI, true),
+  example('Team banquet for 120, taco bar, picked up at the restaurant.', 120, TACO_LO, TACO_HI, false),
 ];
 
 const FAQ = [
@@ -84,7 +109,7 @@ const ld = [
   faqLd(FAQ),
 ];
 ---
-<Base title="Taco Catering Cost in Germantown, MD | Señor Tequila's" description="Taco catering from Señor Tequila's starts from $22 a person, delivered within 20 miles of Germantown for $30. What moves the price, with examples. Get a quote." canonical="https://senortequilas.com/catering/cost" ogImage={HERO.src} shareImage={{ src: HERO.src, w: HERO.w, h: HERO.h }} route={PAGE}>
+<Base title="Taco Catering Cost in Germantown, MD | Señor Tequila's" description={`Taco catering from Señor Tequila's runs ${TACO} a person, delivered within 20 miles of Germantown for $30. What moves the price, with examples. Get a quote.`} canonical="https://senortequilas.com/catering/cost" ogImage={HERO.src} shareImage={{ src: HERO.src, w: HERO.w, h: HERO.h }} route={PAGE}>
 <div class="kt">
   <Kit />
   <Header5 />
@@ -95,14 +120,14 @@ const ld = [
       <Crumbs items={CRUMBS} />
       <div class="kt-hero-grid">
         <div>
-          <div class="kt-eyebrow">Prices checked November 2026</div>
+          <div class="kt-eyebrow">Prices checked December 2026</div>
           <h1 class="kt-h1">How Much Does Taco Catering Cost in Germantown, MD?</h1>
-          <p class="kt-sub">From $22 a person, with the math shown before you call.</p>
+          <p class="kt-sub">{TACO} a person, with the math shown before you call.</p>
           <div class="kt-answer">
             <div class="kt-answer-k">The short answer</div>
-            <p>Taco catering from Señor Tequila's starts from <strong>$22 a person</strong> for a drop-off taco bar, delivered within 20 miles of Germantown for a flat $30. The fajita buffet starts from $26 a person. There is no minimum headcount, and we need 48 hours' notice.</p>
+            <p>Taco catering from Señor Tequila's runs <strong>{TACO} a person</strong> for a drop-off taco bar, delivered within 20 miles of Germantown for a flat $30. The fajita buffet runs {FAJITA} a person. There is no minimum headcount, and we need 48 hours' notice.</p>
           </div>
-          <p class="kt-p">Those are 2026 starting prices before tax, not a quote. Every order is priced for the date, the headcount and the menu, and you get a detailed quote before you commit.</p>
+          <p class="kt-p">Those are 2026 price ranges before tax, not a quote. Every order is priced for the date, the headcount and the menu, and you get a detailed quote before you commit.</p>
           <div class="kt-ctas">
             <a href={QUOTE} class="kt-btn">Get a Catering Quote</a>
           </div>
@@ -169,7 +194,7 @@ const ld = [
         <div>
           <div class="kt-eyebrow">Against the national ranges</div>
           <h2 class="kt-h2">How that compares</h2>
-          <p class="kt-p"><a href={SOURCE_WEDDING} target="_blank" rel="noopener">A 2026 catering guide</a> puts restaurant drop-off taco bars at about $12 to $22 a guest nationally, caterer-run buffets at $22 to $38, and staffed taco stations at $28 to $50 or more, with rentals and service fees commonly adding $500 to $2,500 on top. <a href={SOURCE_TACO_MAN} target="_blank" rel="noopener">A separate April 2026 guide</a> prices live "taco man" service at $12 to $28 a person with a 25-person minimum. Our drop-off sits at the top of the drop-off range because the tortillas are made here and the birria is an eight-hour braise, and there is no minimum order and no rental line.</p>
+          <p class="kt-p"><a href={SOURCE_WEDDING} target="_blank" rel="noopener">A 2026 catering guide</a> puts restaurant drop-off taco bars at about $12 to $22 a guest nationally, caterer-run buffets at $22 to $38, and staffed taco stations at $28 to $50 or more, with rentals and service fees commonly adding $500 to $2,500 on top. <a href={SOURCE_TACO_MAN} target="_blank" rel="noopener">A separate April 2026 guide</a> prices live "taco man" service at $12 to $28 a person with a 25-person minimum. Our drop-off sits in the upper half of the drop-off range because the tortillas are made here and the birria is an eight-hour braise, and there is no minimum order and no rental line.</p>
         </div>
         <div>
           <div class="kt-eyebrow">The same kitchen</div>
