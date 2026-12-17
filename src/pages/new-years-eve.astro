@@ -12,7 +12,8 @@ import FlyerCard from '../components/seasonal/FlyerCard.astro';
 import RatingLine from '../components/seasonal/RatingLine.astro';
 import ReviewQuote from '../components/seasonal/ReviewQuote.astro';
 import Faq from '../components/seasonal/Faq.astro';
-import { EYEBROW, RULE, H2, P, LINK, WRAP, IMG, FRAME, BTN_PRIMARY, BTN_GHOST, SMALL, FORM, LABEL, FIELD, PHONE_DISPLAY, assertFacts, faqLd, RESTAURANT_ID } from '../lib/authored.js';
+import QuoteFlow from '../components/QuoteFlow.astro';
+import { EYEBROW, RULE, H2, P, LINK, WRAP, IMG, FRAME, BTN_PRIMARY, BTN_GHOST, SMALL, PHONE_DISPLAY, assertFacts, faqLd, RESTAURANT_ID } from '../lib/authored.js';
 
 /*
   /new-years-eve, concept 2a "The Countdown" (design/concepts/2026-10-25-selected). Published 26
@@ -21,6 +22,10 @@ import { EYEBROW, RULE, H2, P, LINK, WRAP, IMG, FRAME, BTN_PRIMARY, BTN_GHOST, S
 
   PRICES ARE ALLOWED ON THIS PAGE (client decision for holiday pages): the $15 bar cover and the
   $500 gift certificate. Do not strip them in a sweep.
+
+  Since 16 December the private room form is the quote card, opened on a private party with
+  December 31 filled in. The page still says holiday rates apply: the card shows the standard
+  range and Tomas confirms the number on the call. See DESIGN-DEBT.md entry 190.
 */
 const PAGE = '/new-years-eve';
 const PAGE_URL = business.siteUrl + PAGE;
@@ -66,7 +71,7 @@ const FAQ = [
   { q: 'Can we reserve a table in the bar area for the countdown?',
     a: 'No. The bar area is first come, first served on New Year\'s Eve, and it fills early. Reservations are for the dining rooms. If you want a guaranteed spot for a group, book a private room.' },
   { q: "Can we book a private room for our own New Year's Eve party?",
-    a: 'Yes. Rooms seat 48 to 112, with sound, lighting, a microphone and a screen built in, and the full kitchen behind them. Holiday rates apply. Contact Tomas by phone or the form on this page and he replies within 24 hours with a formal invoice.' },
+    a: 'Yes. Rooms seat 48 to 112, with sound, lighting, a microphone and a screen built in, and the full kitchen behind them. Holiday rates apply. Build your quote on this page for a price range and pick a time for Tomas to call. He confirms the final number and sends a formal invoice.' },
 ];
 
 const LOCATION = {
@@ -212,20 +217,11 @@ const CHIP = 'display: inline-flex; align-items: center; border: 1px solid rgba(
       <div class="ny-room-copy">
         <div style={EYEBROW}><span style={RULE}></span>Your own countdown</div>
         <h2 style={H2}>Your Own Room for the Countdown</h2>
-        <p style={P}>Private rooms are available on New Year's Eve. You get a room that seats 48 to 112 with its own sound and lighting from the DJ booth, a microphone and a large HDMI screen, your playlist or our DJ, and the kitchen on your side of the wall. Groups from 12. Holiday rates apply, and Tomas quotes them when you call.</p>
-        <p style={P}>Tomas replies within 24 hours with a formal invoice and a secure payment link. The deposit is the room fee. Rooms, photos and the tour are on <a href="/private-parties" style={LINK}>private parties</a>.</p>
+        <p style={P}>Private rooms are available on New Year's Eve. You get a room that seats 48 to 112 with its own sound and lighting from the DJ booth, a microphone and a large HDMI screen, your playlist or our DJ, and the kitchen on your side of the wall. Groups from 12. Build your quote here and see a price range on the spot. Holiday rates apply on New Year's Eve, so Tomas confirms the final number when he calls.</p>
+        <p style={P}>Pick a time for his call at the end of the quote. He follows up with a formal invoice and a secure payment link. The deposit is the room fee. Rooms, photos and the tour are on <a href="/private-parties" style={LINK}>private parties</a>.</p>
       </div>
-      <form data-inquiry="private-party" method="post" action="/api/inquiry" class="ny-form" style={FORM}>
-        <div class="ny-form-k" style="grid-column: 1 / -1;">Book a private room</div>
-        <label style={LABEL}>Name<input type="text" name="name" autocomplete="name" required minlength="2" maxlength="120" placeholder="Full name" style={FIELD} /></label>
-        <label style={LABEL}>Phone<input type="tel" name="phone" autocomplete="tel" required maxlength="40" placeholder="(301) 555-0100" style={FIELD} /></label>
-        <label style={LABEL}>Email<input type="email" name="email" autocomplete="email" maxlength="160" placeholder="Optional, for a written reply" style={FIELD} /></label>
-        <label style={LABEL}>Guest count<input type="number" name="guests" inputmode="numeric" min="1" max="5000" placeholder="e.g. 30" style={FIELD} /></label>
-        {/* the night is fixed, so the date travels with the inquiry without asking for it */}
-        <input type="hidden" name="date" value="2026-12-31" />
-        <label style={`${LABEL} grid-column: 1 / -1;`}>Tell us about the night<textarea name="details" rows="4" maxlength="4000" placeholder="How many, what time, anything we should know" style={`${FIELD} resize: vertical;`}></textarea></label>
-        <div style="grid-column: 1 / -1;"><button type="submit" style={`${BTN_PRIMARY} width: 100%;`}>Book a Private Room</button></div>
-      </form>
+      {/* the night is fixed, so the card opens with December 31 already in the date field */}
+      <QuoteFlow type="party" date="2026-12-31" />
     </div>
   </section>
 
@@ -441,8 +437,6 @@ const CHIP = 'display: inline-flex; align-items: center; border: 1px solid rgba(
   .ny-room-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .ny-room-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(18, 18, 16, 0.94) 0%, rgba(18, 18, 16, 0.86) 55%, rgba(18, 18, 16, 0.7) 100%); }
   .ny-room-grid { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: clamp(48px, 7vw, 96px) clamp(18px, 4.5vw, 48px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
-  .ny-form { margin-top: 0 !important; max-width: none !important; background: rgba(28, 27, 24, 0.96) !important; }
-  .ny-form-k { font-family: 'Archivo Black', 'Archivo Black Fallback', sans-serif; font-size: 20px; color: rgb(246, 239, 228); }
   @media (max-width: 767px) { .ny-room-grid { grid-template-columns: 1fr; } }
 
   /* ---- 5. hours ---- */

@@ -11,9 +11,11 @@
 // back and change it). Without it the first question asks. occasion = one of quote.json's
 // occasions, picked in advance on a page that is about one (the guest can change it).
 // id = the card's own id and anchor, 'quote' unless a page has a second card.
+// date = YYYY-MM-DD, filled in ahead on a page about one night (/new-years-eve). The guest can
+// change it.
 import business from '../data/business.json';
 import quote from '../data/quote.json';
-const { type = '', occasion = '', id = 'quote' } = Astro.props;
+const { type = '', occasion = '', id = 'quote', date = '' } = Astro.props;
 const tel = business.telephone.replace(/^\+1-/, '');
 const config = {
   name: business.name, city: business.addressLocality, region: business.addressRegion, street: business.streetAddress,
@@ -23,7 +25,7 @@ const config = {
   call: { hours: quote.call.hours, minutes: quote.call.minutes, leadMinutes: quote.call.leadMinutes, days: quote.call.days, lookahead: quote.call.lookahead },
 };
 ---
-<div class="qf" id={id} data-type={type} data-occasion={occasion}>
+<div class="qf" id={id} data-type={type} data-occasion={occasion} data-date={date}>
   <div class="fhead"><img src="/images/site/tomas-headshot.webp" width="288" height="288" alt="Tomas, private party and catering coordinator" /><div><div class="t">Build your quote</div><div class="s">About a minute. You see your price range before you share any contact details.</div></div></div>
   <div class="prog" aria-hidden="true"><span id={`${id}-bar`}></span></div>
   <p class="stepn" id={`${id}-stepn`}></p>
@@ -366,6 +368,7 @@ $('#'+P+'err').innerHTML=`<span>That did not send. Your answers are still here, 
 const pre=root.dataset.type||new URLSearchParams(location.search).get('type')||'';
 if(pre==='party'||pre==='catering'){S.type=pre;i=1}
 if(S.type==='party'&&root.dataset.occasion)S.occasion=root.dataset.occasion;
+if(!S.date&&/^\d{4}-\d{2}-\d{2}$/.test(root.dataset.date||''))S.date=root.dataset.date;
 render();
 });
 </script>
