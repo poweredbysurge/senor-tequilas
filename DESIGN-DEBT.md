@@ -5482,3 +5482,20 @@ Sam, 16 December: the quote should only offer times that are free on Tomas's cal
 - **Prices:** this page never listed party prices. It said "Holiday rates apply, and Tomas quotes them when you call", and that is the client's statement, so it stays. The card shows the standard range from `quote.json`, and the page now says so: build the quote for a range, holiday rates apply on New Year's Eve, Tomas confirms the final number when he calls. Same change in the private room answer of the FAQ (and its schema). If the client says New Year's Eve is priced like any other night, the "holiday rates" sentence comes out in both places. The $15 bar cover and the $500 gift certificate are untouched.
 - **Copy that named the form:** "Tomas replies within 24 hours with a formal invoice" became "Pick a time for his call at the end of the quote. He follows up with a formal invoice and a secure payment link."
 - **Checked:** build (41 pages) and `check-build` pass, `scripts/test-quote.mjs` passes. Headless Chrome at 390 and 1440: the card opens on December 31 and books through; /private-parties and /party-quote still book through with no date preset.
+
+## 191. The October catering and buffet prices come off the last five pages, 16 December
+
+- **Why:** Sam, 16 December. The quote's prices (Jeremy, 4 December, `src/data/quote.json`) are taco bar $16 to $22 a person and fajita buffet $23 to $30. Entry 189 listed where the site still said "from $22" and "from $26". This is that pass. After it, no page states the old numbers.
+- **Homepage events card** (`UpcomingEvents.astro`, Holiday Parties): "Fajita buffet from $26" is now "Fajita buffet $23 to $30 a person". Spanish in `src/data/es/p-home.json`: "Bufé de fajitas de $23 a $30 por persona".
+- **/private-parties**, the holiday sentence: "the fajita buffet from $26 a person" is now "the fajita buffet at $23 to $30 a person". Spanish in `src/data/es/p-parties.json`.
+- **/catering**, the pointer to the cost page: "Taco bars start from $22 a person" is now "Taco bars run $16 to $22 a person". Found in this pass, it was not on the entry 189 list.
+- **/restaurante-mexicano-germantown-md** (written in Spanish): "de $16 a $22 por persona para la barra de tacos y de $23 a $30 para el buffet de fajitas".
+- **/catering/cost**, the page built around the old numbers:
+  - The per-person prices are read from `quote.json` (`TACO`, `FAJITA`), in the meta description, the line under the H1, the answer box and the "package" driver.
+  - The three worked examples are computed from the same numbers by `example()`, as ranges: 25 guests on a taco bar is "$400 to $550, plus $30 delivery. About $430 to $580 before tax, or $17.20 to $23.20 a head", and so on. They cannot go stale against the quote.
+  - "Those are 2026 starting prices" became "price ranges". The eyebrow reads "Prices checked December 2026".
+  - The comparison with the national figures said our drop-off "sits at the top of the drop-off range" ($12 to $22 nationally). At $16 to $22 that is no longer true, so it reads "in the upper half".
+  - The $30 delivery fee, $40 an hour per server, "no minimum headcount" (Sam: leave it) and the H1 are unchanged.
+- **Spanish strings:** the two dictionary keys changed with their English sentences, so the Spanish pages keep their translations. The build still reports 15 strings in English, the same as before.
+- **Hardcoded on purpose:** the homepage card and the /private-parties sentence are written as text, not read from `quote.json`, because the Spanish dictionaries are keyed by the exact English sentence. If the quote's prices change, these two and the Spanish landing page change by hand.
+- **Checked:** build (41 pages), `check-build` and `scripts/check-nov16.mjs` pass (/catering/cost has no overflow at 360, 390, 768 and 1440). No "$26" and no "from $22" left in any built page.
