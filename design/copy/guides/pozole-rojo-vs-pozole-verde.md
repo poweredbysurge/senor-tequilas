@@ -2,10 +2,10 @@
 slug: pozole-rojo-vs-pozole-verde
 url: /guides/pozole-rojo-vs-pozole-verde
 title_tag: "Pozole Rojo vs. Pozole Verde: What's the Difference?"
-meta_description: "Pozole rojo gets its color from dried red chiles. Pozole verde gets it from tomatillos and pumpkin seeds. How they taste, and where to get pozole in Germantown."
+meta_description: "Pozole rojo gets its color from dried red chiles. Pozole verde gets it from tomatillos and pumpkin seeds. How they taste, and how to tell them apart."
 byline: "By the Señor Tequila's team, reviewed by Roberto H. Rivas, co-owner"
 date_published: 2026-12-16
-date_modified: 2026-12-16
+date_modified: 2026-12-18
 article_section: Food
 primary_keyword: pozole rojo vs verde
 draft: false
@@ -13,7 +13,7 @@ draft: false
 
 # Pozole Rojo vs. Pozole Verde: What's the Difference?
 
-Same corn, different sauce. Red pozole is built on dried chiles, green on tomatillos and pumpkin seeds, and the one our kitchen makes is red.
+Same corn, different sauce. Red pozole is built on dried chiles, green on tomatillos and pumpkin seeds.
 
 Pozole rojo and pozole verde are the same soup underneath: big kernels of hominy corn simmered with meat until they split open. The difference is the sauce that goes into the broth. Pozole rojo gets its color and its heat from dried red chiles. Pozole verde gets its color from tomatillos, fresh green chiles and ground pumpkin seeds, and the seeds make it thicker.
 
@@ -43,17 +43,17 @@ For pozole rojo, dried chiles are toasted, soaked and blended, then strained int
 
 Pozole verde comes from Guerrero, on Mexico's Pacific coast. The sauce is tomatillos, green chiles and toasted pumpkin seeds ground together, sometimes with epazote or other green herbs. The seeds make the broth thick and nutty, and the tomatillos make it tart. In Guerrero it often comes to the table with avocado and chicharrón on top.
 
-## Which one should you order?
+## Which one should you try?
 
 Start with what you already like. If you love the red consommé that comes with our [quesabirria tacos](/birria-tacos), rojo is your bowl. If you always reach for the salsa verde, or you order the Enchiladas de Carnitas in our green tomatillo salsa, try verde the next time you see it.
 
-## The pozole at Señor Tequila's is rojo
+## What to order at Señor Tequila's instead
 
-Our pozole is pozole rojo: pork and hominy in a broth of red chiles. Call (301) 569-4574 to check what is ready that day.
+Señor Tequila's doesn't serve pozole right now. If the red chile broth is what you love about rojo, the closest thing on our menu is the [quesabirria tacos](/birria-tacos), which come with a cup of consommé for dipping.
 
-## Pozole for the holidays, to take home
+## Pozole and the holidays
 
-Pozole is party food in Mexico. It comes out for Independence Day on the night of September 15, for Christmas Eve, and on New Year's Day, when a hot bowl is a good answer to the night before. Tamales, pozole, birria and handmade tortillas all go home with you from Señor Tequila's. Order ahead through [catering](/catering) with 48 hours' notice.
+Pozole is party food in Mexico. It comes out for Independence Day on the night of September 15, for Christmas Eve, and on New Year's Day, when a hot bowl is a good answer to the night before. We don't make it, but our tamales de pollo go home with you for the holidays. Order ahead through [catering](/catering) with 48 hours' notice.
 
 Plan around the holiday hours. We are closed December 24 and 25, open 3 PM to 2 AM on December 31, and open at 3 PM on January 1. The [New Year's Eve page](/new-years-eve) has the night's details.
 
@@ -67,9 +67,9 @@ Pozole rojo is usually mild to medium. The dried chiles bring more color and dep
 
 Both are red chile soups that Mexican families eat on cold mornings and after long nights. Menudo is made with beef tripe. Pozole is made with pork or chicken, and hominy is always the star.
 
-**Where can I get pozole in Germantown, MD?**
+**Does Señor Tequila's serve pozole?**
 
-At Señor Tequila's, 20021 Century Blvd, next to Topgolf. Order it to take home with 48 hours' notice through catering. Call (301) 569-4574 to check what is ready that day.
+No, pozole is not on our menu right now, dine-in or to take home. If you are after that red chile flavor, our quesabirria tacos come with a cup of consommé for dipping, and our tamales de pollo can go home with you with 48 hours' notice through catering.
 
 ## Where we are
 

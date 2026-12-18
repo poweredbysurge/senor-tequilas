@@ -121,10 +121,10 @@ export const GUIDES = {
       alt: 'A black bowl of red pozole with pieces of pork, beside a small bowl of shredded cabbage and sliced radish, lime wedges and a stack of tostadas',
     },
     sections: {
-      'Which one should you order?': [
+      'Which one should you try?': [
         { src: '/images/dishes/quesabirrias-hero.jpg', w: 1588, h: 751, srcset: '/images/dishes/quesabirrias-hero-800.webp 800w, /images/dishes/quesabirrias-hero.jpg 1588w', alt: 'Quesabirria tacos topped with radish and cilantro, with cups of consommé and salsa and wedges of lime', caption: 'Quesabirria tacos with consommé for dipping.' },
       ],
-      'Pozole for the holidays, to take home': [
+      'Pozole and the holidays': [
         { src: '/images/site/catering-hero.jpg', w: 1672, h: 941, alt: 'A taco catering table: rows of tacos on wooden boards, bowls of salsa, radish and lime, and trays of carne asada, al pastor and chicken behind', caption: 'Catering needs 48 hours\' notice.' },
       ],
       'Where we are': [
@@ -132,7 +132,7 @@ export const GUIDES = {
       ],
     },
     schema: { about: { '@id': RESTAURANT_ID } },
-    cta: [{ label: 'Order to Take Home', href: '/catering' }, { label: 'Call (301) 569-4574', href: 'tel:3015694574' }],
+    cta: [{ label: 'See the Quesabirria Tacos', href: '/birria-tacos' }, { label: 'See the Full Menu', href: '/menu' }],
     facts: { street: '20021 Century Blvd', phone: '301-569-4574' },
   },
   'nfl-playoffs-germantown-md': {

@@ -101,7 +101,7 @@ If you have been searching for birria ramen near Germantown, Gaithersburg or Fre
 
 **Delivery.** DoorDash, Uber Eats and Grubhub all carry it.
 
-**For a crowd.** Birria, tamales, pozole and handmade tortillas all go home for a group. See [catering](/catering). And if you want the bowl in a room with a microphone and a DJ booth, the [private parties](/private-parties) page explains how that works.
+**For a crowd.** Birria, tamales and handmade tortillas all go home for a group. See [catering](/catering). And if you want the bowl in a room with a microphone and a DJ booth, the [private parties](/private-parties) page explains how that works.
 
 The full description and current pricing live on the [menu](/menu) and on the [birria ramen page](/birria-ramen).
 

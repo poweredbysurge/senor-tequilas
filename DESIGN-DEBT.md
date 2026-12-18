@@ -5511,3 +5511,12 @@ Mario, 16 December, after reading /catering/cost on his phone.
   - "sits in the upper half of the drop-off range" is now "sits from the middle to the top": the national range is $12 to $22 (midpoint $17) and the taco bar starts at $16.
   - The closing band said "Call ... or send the form". The button opens the quote now, so it says "or start a quote below".
 - **Checked:** build (41 pages). At 390px the four split hero images compute `filter: none`, no sideways scroll on any of them; at 1440 /catering/cost is unchanged.
+
+## 193. Pozole removed site-wide, 18 December
+
+- **Why:** Roberto, 18 December: Señor Tequila's no longer serves pozole, on the menu or to take home. This replaces the "kept on purpose" note about seasonal take-home pozole and the pozole facts listed as open in entry 186.
+- **Take-home lines, pozole dropped, the rest unchanged:** `src/pages/holiday-parties.astro`, `src/pages/friendsgiving.astro` (FAQ answer, which is also its schema, and the strip, now "Tamales, Birria"), `src/pages/birria-ramen.astro`, `design/copy/guides/what-is-birria-ramen.md`.
+- **`src/pages/new-years-eve.astro`:** the paragraph that opened on pozole for New Year's Day now opens "Nobody wants to cook the morning after."
+- **`src/pages/restaurante-mexicano-germantown-md.astro`:** "Pozole y tamales" is now "Tamales".
+- **`/guides/pozole-rojo-vs-pozole-verde` stays** as a guide to the two soups (`design/copy/guides/pozole-rojo-vs-pozole-verde.md`, `src/data/guides.js`). It now says plainly that we don't serve pozole and points to the quesabirria tacos and the tamales. Changed: the meta description, the line under the H1, the "order" heading (now "try"), the Señor Tequila's section, the holiday section, the last FAQ and both buttons. The FAQ schema is built from the same copy. The photo stays because it shows the dish.
+- **Source copy:** `design/copy/holiday-pages-copy-2026-10-24.md` matches the pages. The old `PASTE-*.md` briefs and design concepts are history and were left alone.

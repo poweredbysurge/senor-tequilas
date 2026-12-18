@@ -45,7 +45,7 @@ Bring your own décor, and check with us first on anything that attaches to a wa
 Most holiday groups go buffet, and most of those go fajita buffet: from $26 a person, chicken and steak sizzling on the line, rice, beans, guacamole, and tortillas pressed by hand that morning. People go back for thirds. We plan for that.
 The other way to run it is a short, handpicked menu printed for your group, so guests order what they want and nobody stands in a line in a blazer. Quotes for other setups start at $22 a person. Either way it is the kitchen our regulars drive across the county for, not a catering company's version of it.
 Dessert is made in house: churros, flan, tres leches. A dessert table is a real option.
-Sending people home with something? We sell tamales, pozole, birria and handmade tortillas to take home. Ask Tomas to add them to the order.
+Sending people home with something? We sell tamales, birria and handmade tortillas to take home. Ask Tomas to add them to the order.
 [The menu](/menu/) · [If the party is at your office instead, catering](/catering/)
 
 ### SECTION: The bar
@@ -163,7 +163,7 @@ Tomas replies within 24 hours with a formal invoice and a secure payment link. T
 - **December 24 and 25:** closed.
 - **December 31:** 3 PM to 2 AM.
 - **January 1:** open at 3 PM, regular Friday hours.
-Pozole on New Year's Day is a tradition in a lot of Mexican houses, and it is a good one for the morning after. Tamales, pozole, birria and handmade tortillas all go home with you. Order ahead through [catering](/catering/) with 48 hours notice, or grab them with [takeout](/takeout-delivery/) earlier in the week.
+Nobody wants to cook the morning after. Tamales, birria and handmade tortillas all go home with you. Order ahead through [catering](/catering/) with 48 hours notice, or grab them with [takeout](/takeout-delivery/) earlier in the week.
 
 ### SECTION: The Holiday Gift Box
 **Eyebrow:** Your NYE visit counts
@@ -253,7 +253,7 @@ The Birria Ramen is not on the [happy hour](/happy-hour/) menu. It is a $21 dinn
 **Eyebrow:** It travels
 **H2:** Order It In
 Birria ramen is one of the few noodle dishes that travels well, because the consommé goes in its own container and the noodles do not sit in it until you say so. Roberto's words: "Travels great. Available in every way."
-Pickup through [Toast](/takeout-delivery/) up to 15 minutes before close. Delivery through DoorDash, Uber Eats and Grubhub. And if you want the braise without the noodles, birria goes home by itself too, along with tamales, pozole and handmade tortillas.
+Pickup through [Toast](/takeout-delivery/) up to 15 minutes before close. Delivery through DoorDash, Uber Eats and Grubhub. And if you want the braise without the noodles, birria goes home by itself too, along with tamales and handmade tortillas.
 
 ### SECTION: Local
 **Eyebrow:** Where the bowl is
