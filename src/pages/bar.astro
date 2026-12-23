@@ -76,8 +76,8 @@ const COCKTAILS = [
 ];
 
 const REVIEWS = [
-  reviewExcerpt('Madison Wright', 'Their drinks are amazing as well & I highly recommend the virgin mango daiquiri!!'),
-  reviewExcerpt('Juan Majano', 'Our favorite waiter, Alejandro, always had the best attitude and gave the best recommendations for the menu and bar.'),
+  reviewExcerpt('Matt McGivney', 'Shoutout to Luis our excellent bartender. Great time at the bar with margaritas and bingo night!'),
+  reviewExcerpt('crystal', 'I went today and sat at the bar. The service was just as amazing as sitting at a regular table.'),
 ];
 
 const FAQ = [
@@ -203,12 +203,12 @@ const ld = [
     </div>
   </section>
 
-  <!-- 7. who runs it: the owners, two review cards -->
-  <section data-screen-label="Who runs it" data-band="raise" class="kt-sec">
+  <!-- 7. guests on the bar: two review cards -->
+  <section data-screen-label="From the bar stools" data-band="raise" class="kt-sec">
     <div class="kt-wrap">
-      <div class="kt-eyebrow">Family-owned since 2003</div>
-      <h2 class="kt-h2">Who runs it</h2>
-      <p class="kt-p">Señor Tequila's is owned by brothers Roberto and Alex Rivas, family-owned since 2003 and in Germantown since 2015. Google has it at {RATING} stars from {moreThan(business.reviews.total)} reviews.</p>
+      <div class="kt-eyebrow">Two notes from August</div>
+      <h2 class="kt-h2">From guests who sat at the bar</h2>
+      <p class="kt-p">You do not need a table to eat here. These two guests had Luis behind the bar in August and wrote about it on Google.</p>
       <div class="kt-reviews">
         {REVIEWS.map((r) => <ReviewCard review={r} />)}
       </div>

@@ -14,9 +14,9 @@ const ADDRESS = `${business.streetAddress}, ${business.addressLocality}, ${busin
 const POSTER = '/videos/friendsgiving-flyer-poster.jpg';
 const INQUIRE = '/private-parties#inquire';
 
-// One real review, chosen for the party it describes: a 20+ group event with music. If it is
+// One real review, chosen for the party it describes: friends out celebrating together. If it is
 // ever removed from reviews.json the card is simply not rendered; it is never rewritten.
-const review = allReviews.find((r) => !r.hidden && r.author === 'George Ju' && r.rating === 5);
+const review = allReviews.find((r) => r.author === 'Carla Vasquez' && r.rating === 5);
 
 // Photographs from the client's Drive folder, originals in design/source-art/friendsgiving/.
 // Nights in the bar area from October and November 2025. Alt text written from the photos.
@@ -359,7 +359,7 @@ const IMG = 'display: block; width: 100%; height: 100%; object-fit: cover;';
               <blockquote style="margin: 10px 0px 0px; font-size: 14px; line-height: 1.6; color: rgba(234, 226, 214, 0.88); white-space: pre-line;">{review.text}</blockquote>
             </figure>
           )}
-          <p style="font-size: 14px; line-height: 1.6; color: rgba(234, 226, 214, 0.8); margin: 18px 0px 0px;"><span style="color: rgb(185, 156, 102); letter-spacing: 2px;" aria-hidden="true">★★★★★</span> {business.reviews.rating} stars across {roundedTotal(business.reviews.total)} Google reviews. Family-owned by the Rivas brothers, in Germantown since 2015.</p>
+          <p style="font-size: 14px; line-height: 1.6; color: rgba(234, 226, 214, 0.8); margin: 18px 0px 0px;"><span style="color: rgb(185, 156, 102); letter-spacing: 2px;" aria-hidden="true">★★★★★</span> {business.reviews.rating} stars across {roundedTotal(business.reviews.total)} Google reviews.</p>
         </div>
         <figure style="margin: 0px;">
           <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;">

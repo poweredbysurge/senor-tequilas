@@ -40,14 +40,14 @@ const LCP_IMAGE = {
   '/fajitas-molcajetes': '/images/dishes/triple-a-molcajete-hero.jpg',
   '/la-dulceria': '/images/dishes/churros-hero.jpg',
   '/our-story': '/images/site/our-story-hero.webp',
-  '/private-parties': '/images/24e322da4fd1060e.jpg',
+  '/private-parties': '/images/site/nights/staff-birthday-sombrero.webp',
   '/private-parties/quinceaneras-celebrations': '/images/site/celebration-cake.jpg',
-  '/private-parties/weddings-receptions': '/images/site/weddings-hero.jpg',
+  '/private-parties/weddings-receptions': '/images/site/nights/long-table-white-flowers.webp',
   '/catering': '/videos/catering-testimonial.jpg',   // the hero video's poster
   '/margaritas': '/images/site/margaritas-hero.webp',
   '/tequila-bar': '/images/0fcbe6ef39392a93.jpg',
   '/happy-hour': '/images/site/folklore-green-sm.webp',
-  '/late-night': '/images/24e322da4fd1060e.jpg',
+  '/late-night': '/images/site/nights/friends-margaritas-red-light.webp',
   '/karaoke': '/images/3468c5be0b3897f2.jpg',
   '/taco-tuesday': '/images/eca8597506381a36.jpg',
   '/game-day': '/images/site/game-day-hero.jpg',
@@ -59,13 +59,13 @@ const LCP_IMAGE = {
   '/birria-ramen': { href: '/images/dishes/birria-ramen.jpg', srcset: '/images/dishes/birria-ramen-800.webp 800w, /images/dishes/birria-ramen.jpg 1265w', sizes: '(max-width: 767px) 92vw, min(42vw, 500px)' },
   // the 16 November batch: each hero from src/lib/kit.js, the same strings as the page's <img>
   '/bar': kitLcp(KIT_PHOTOS.barRoom, KIT_HERO_SIZES.split),
-  '/valentines-day': kitLcp(KIT_PHOTOS.mexicanRoom, KIT_HERO_SIZES.stats),
+  '/valentines-day': kitLcp(KIT_PHOTOS.rosePetalCocktail, KIT_HERO_SIZES.stats),
   '/mexican-restaurant-clarksburg-md': kitLcp(KIT_PHOTOS.exterior, KIT_HERO_SIZES.stats),
   '/catering/cost': kitLcp(KIT_PHOTOS.platters, KIT_HERO_SIZES.split),
   // the Dec 16 batch
-  '/easter': kitLcp(KIT_PHOTOS.mariachiGroup, KIT_HERO_SIZES.split),
+  '/easter': kitLcp(KIT_PHOTOS.mariachi, KIT_HERO_SIZES.split),
   '/family-friendly': kitLcp(KIT_PHOTOS.kidsMeal, KIT_HERO_SIZES.split),
-  '/restaurante-mexicano-germantown-md': kitLcp(KIT_PHOTOS.barTvs, KIT_HERO_SIZES.stats),
+  '/restaurante-mexicano-germantown-md': kitLcp(KIT_PHOTOS.laJefaCup, KIT_HERO_SIZES.stats),
   // the 23 December batch (entry 196)
   '/mexican-restaurant-frederick-md': kitLcp(KIT_PHOTOS.threeFriends, KIT_HERO_SIZES.split),
   '/mexican-restaurant-urbana-md': kitLcp(KIT_PHOTOS.intlRoomParty, KIT_HERO_SIZES.split),
@@ -513,7 +513,11 @@ const jsonLd = {
             var max = rail.scrollWidth - rail.clientWidth - 1;
             prev.disabled = rail.scrollLeft <= 0;
             next.disabled = rail.scrollLeft >= max;
+            // Outside the homepage the rail holds only the nights that fit the page, and three
+            // cards fit a wide screen: no arrows then (DESIGN-DEBT.md entry 199).
+            prev.style.visibility = next.style.visibility = max <= 0 ? 'hidden' : '';
           }
+          window.addEventListener('resize', sync);
           if (prev) prev.addEventListener('click', function () { rail.scrollBy({ left: -step(), behavior: 'smooth' }); });
           if (next) next.addEventListener('click', function () { rail.scrollBy({ left: step(), behavior: 'smooth' }); });
           rail.addEventListener('scroll', sync, { passive: true });

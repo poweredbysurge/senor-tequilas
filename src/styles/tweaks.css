@@ -323,7 +323,7 @@ body[data-route="/private-parties"] a[href="/private-parties/quinceaneras-celebr
 
 /* The weddings card showed a table of drinks. Same scoping as the quinceaneras card above. */
 body[data-route="/private-parties"] a[href="/private-parties/weddings-receptions"] {
-  background-image: url(/images/site/celebration-cake.jpg) !important;
+  background-image: url(/images/site/nights/long-table-white-flowers-800.webp) !important;
   background-size: cover !important;
   background-position: center !important;
 }
