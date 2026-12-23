@@ -29,7 +29,7 @@ const PAGE = '/restaurante-mexicano-germantown-md';
 assertFacts(PAGE, { street: '20021 Century Blvd', phone: '301-569-4574', hours: HOURS_NOV16 });
 
 const CRUMBS = [{ name: 'Inicio', href: '/' }, { name: 'Restaurante mexicano', href: PAGE }];
-const HERO = PHOTOS.barTvs;
+const HERO = { ...PHOTOS.laJefaCup, alt: 'Un jarrito de barro pintado con el borde escarchado de sal y chile, con bebidas de colores detrás' };
 const R_MAMA = reviewExcerpt('Pamela Vasquez', 'Excelente atención, Pedi un asiento preferencial para mi hijo y nos dieron la acomodación sin ningún inconveniente, La atención de primera, La comida estaba del top');
 const R_BDAY = reviewExcerpt('Gaby Jordan', 'Un lugar muy bonito agradable Joni nuestro mesero nos brindo un exelente servicio vinimos a Celebrar el primer añito de mi hijo muy agradecida');
 
@@ -207,21 +207,8 @@ const ld = [
     </div>
   </section>
 
-  <!-- 8. quiénes somos -->
-  <section data-screen-label="Quiénes somos" class="kt-sec">
-    <div class="kt-wrap">
-      <div class="kt-split">
-        <div>
-          <h2 class="kt-h2">Quiénes somos</h2>
-          <p class="kt-p">Somos un restaurante de familia desde 2003, de los hermanos Roberto y Alex Rivas. Alex lleva la cocina y Roberto el salón. Las tortillas se hacen en casa y la birria se cuece ocho horas. En Google tenemos {RATING} estrellas con {masDe(business.reviews.total)} reseñas.</p>
-        </div>
-        <Photo id="brothers" />
-      </div>
-    </div>
-  </section>
-
   <!-- 9. FAQ -->
-  <section id="preguntas" data-screen-label="Preguntas frecuentes" data-band="raise" class="kt-sec">
+  <section id="preguntas" data-screen-label="Preguntas frecuentes" class="kt-sec">
     <div class="kt-wrap">
       <div class="kt-faq-grid">
         <div class="kt-faq-head"><h2 class="kt-h2">Preguntas frecuentes</h2></div>

@@ -59,7 +59,7 @@ There is no vegan menu, and some answers depend on how a dish is prepared, so as
 
 ## How we cook
 
-Señor Tequila's is owned by brothers Roberto and Alex Rivas, family-owned since 2003 and in Germantown since 2015. Tortillas are made in-house and the desserts are made here. Google has the restaurant at 4.6 stars from more than 5,700 reviews.
+Tortillas and desserts are both made in our own kitchen, so when you ask what is in something, the person who made it is a few steps away.
 
 ## Vegetarian questions
 

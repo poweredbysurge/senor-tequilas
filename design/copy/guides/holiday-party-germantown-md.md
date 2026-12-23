@@ -124,15 +124,13 @@ Ask every venue the same list.
 
 ## Why Groups Choose Señor Tequila's
 
-Señor Tequila's is a family-owned Mexican restaurant on Century Blvd, next to Topgolf, run by the Rivas brothers in Germantown since 2015. Four private rooms hand-painted by artists from Mexico City, and the whole house decorated for the holidays from the foyer to the bar by November 12. The kitchen, the bar and the sound are already in the building, so one booking covers the whole night.
+Señor Tequila's is on Century Blvd, next to Topgolf. It has four private rooms hand-painted by artists from Mexico City, and the whole house is decorated for the holidays from the foyer to the bar by November 12. The kitchen, the bar and the sound are already in the building, so one booking covers the whole night.
 
-A guest who hosted a surprise party for 25 wrote this on Google:
+A guest who came in with a big group in November wrote this on Google:
 
-"I had a party of 25 last Friday and the service from Jonathan and the manager Tomas was phenomenal! It was a surprise party for my mom so I needed everything to be perfect so they walked me through all of the steps to ensure the night was successful and executed it perfectly."
+"We had a party of over 50 people and they were kind, helpful, responsive and timely."
 
-**Sian R., 5-star Google review**
-
-4.6 stars across more than 5,700 Google reviews.
+**Laura M., 5-star Google review**
 
 Here is how we answer the questions above:
 

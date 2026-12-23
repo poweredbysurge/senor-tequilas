@@ -26,7 +26,7 @@ assertFacts(PAGE, { street: '20021 Century Blvd', phone: '301-569-4574', hours: 
 
 const CRUMBS = [{ name: 'Home', href: '/' }, { name: 'Near Clarksburg', href: PAGE }];
 const HERO = PHOTOS.exterior;
-const REVIEW = reviewExcerpt('George Ju', 'they set up a dedicated space for us on the outdoor patio that worked perfectly for our group... our server, Emil, was able to split checks by family');
+const REVIEW = reviewExcerpt('Juliana Henao-Llerena', 'Great food and excellent service. Emil was great with our group of 40.');
 
 const NIGHTS = [
   ['Monday', 'Monday is buy one, get one free margaritas on the rocks.'],
@@ -112,7 +112,7 @@ const ld = [
         <div>
           <div class="kt-eyebrow">Teams, birthdays, big tables</div>
           <h2 class="kt-h2">For the Clarksburg crowd</h2>
-          <p class="kt-p">Kids' sports teams and birthday tables are a weekly thing here. One group of more than twenty from a kids' team got the outdoor patio in September:</p>
+          <p class="kt-p">Kids' sports teams and birthday tables are a weekly thing here. In September we had a group of 40 in, and one of them wrote:</p>
           <div style="margin-top: 22px;"><ReviewCard review={REVIEW} /></div>
           <p class="kt-p">Groups from 12 can book one of four <a href="/private-parties">private rooms</a>. Catering delivers to Clarksburg, inside our 20-mile range from Germantown, with 48 hours' notice and a $30 delivery fee. See <a href="/catering/cost">how catering prices out</a>.</p>
         </div>
@@ -132,15 +132,15 @@ const ld = [
     </div>
   </section>
 
-  <!-- 5. who we are: Split, the dining room -->
-  <section data-screen-label="Who we are" data-band="raise" class="kt-sec">
+  <!-- 5. one location: Split, the flower ceiling -->
+  <section data-screen-label="One kitchen" data-band="raise" class="kt-sec">
     <div class="kt-wrap">
       <div class="kt-split">
-        <Photo id="mexicanRoom" caption="The Mexican Room, the main dining room." />
+        <Photo id="flowerHallway" ratio="4 / 3" caption="Inside the restaurant in Germantown." />
         <div>
           <div class="kt-eyebrow">One location only</div>
-          <h2 class="kt-h2">Who we are</h2>
-          <p class="kt-p">Owned by brothers Roberto and Alex Rivas, family-owned since 2003 and in Germantown since 2015. Google: {RATING} stars from {moreThan(business.reviews.total)} reviews. One location only, in Germantown.</p>
+          <h2 class="kt-h2">One kitchen, ten minutes away</h2>
+          <p class="kt-p">Germantown is our only location. The table you reserve, the pickup order you grab on the way home and the catering we bring to Clarksburg all come out of the same kitchen on Century Boulevard.</p>
           <a class="kt-more" href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener">Read the reviews on Google</a>
         </div>
       </div>

@@ -98,6 +98,13 @@ export const PHOTOS = {
   flan: { src: '/images/5f160b46337b3506.jpg', w: 573, h: 860, alt: 'Flan in caramel sauce with whipped cream, mint and an orchid' },
   happyHourBoard: { src: '/images/site/happy-hour-bar.webp', w: 1024, h: 683, alt: 'Happy hour drinks lined up: draft beers, house margaritas and sangria in mugs, and three shooters on a board' },
   cincoTacos: { src: '/images/dishes/tacos-cinco-mamalones.jpg', w: 1579, h: 1201, s: true, alt: 'Five street tacos with different fillings around three salsas, with cucumber, radish and lime' },
+  // the 23 December variety pass (DESIGN-DEBT.md entry 199): client photos that were in Drive and not on the site
+  flowerHallway: { src: '/images/site/nights/flower-hallway-masks.webp', w: 1350, h: 2400, s: true, alt: 'Pink flowers and woven lamps hanging from the ceiling, with painted masks on the wall' },
+  orchidMargarita: { src: '/images/site/nights/orchid-margarita.webp', w: 1024, h: 1536, s: true, alt: 'An orange cocktail in a coupe glass with a chili-salt rim, a dried orange wheel and a purple orchid' },
+  rosePetalCocktail: { src: '/images/site/nights/rose-petal-cocktail.webp', w: 1406, h: 2000, s: true, alt: 'A hand holding up a purple cocktail with a white foam top and dried rose petals, the bar area behind it' },
+  laJefaCup: { src: '/images/site/nights/la-jefa-clay-cup.webp', w: 1024, h: 1536, s: true, alt: 'A painted clay cup with a chili-salt rim, with yellow, blue and red drinks behind it' },
+  redLightFriends: { src: '/images/site/nights/friends-margaritas-red-light.webp', w: 1600, h: 1069, s: true, alt: 'Two friends holding margaritas at a table in the bar area, lit red' },
+  mariachiQuartet: { src: '/images/site/addon-mariachi-quartet.jpg', w: 793, h: 446, alt: 'A four-piece mariachi in the restaurant: a violin, a vihuela, a guitar and a singer in a long green dress' },
 };
 export const photoSrcset = (p) => (p.s ? `${p.src.replace(/\.(jpg|webp)$/, '-800.webp')} 800w, ${p.src} ${p.w}w` : undefined);
 // for Base.astro's LCP_IMAGE map: the same strings the hero <img> carries

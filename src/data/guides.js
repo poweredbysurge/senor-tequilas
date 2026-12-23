@@ -33,16 +33,12 @@ export function relatedPhoto(href) {
 export const GUIDES = {
   'what-is-birria-ramen': {
     hero: {
-      src: '/images/dishes/birria-ramen.jpg', w: 1265, h: 929,
-      srcset: '/images/dishes/birria-ramen-800.webp 800w, /images/dishes/birria-ramen.jpg 1265w',
-      alt: 'A bowl of birria ramen: noodles in red consommé with shredded birria beef, corn, sliced radish and cilantro, limes on the side',
+      src: '/images/c07b265e8346f5a1.jpg', w: 860, h: 573,
+      alt: 'A white bowl of birria ramen with radish, corn, cilantro and lime',
     },
     sections: {
       'Birria vs Birria Ramen vs Birria Tacos': [
-        { src: '/images/dishes/quesabirrias-hero.jpg', w: 1588, h: 751, alt: 'Quesabirria tacos topped with radish and cilantro, with cups of consommé and salsa and wedges of lime' },
-      ],
-      'Fifteen Recipes and the Trunk of a Car': [
-        { src: '/images/site/brothers.jpg', w: 1600, h: 1600, ratio: '4 / 3', alt: "Alex and Roberto Rivas, the brothers who own Señor Tequila's, laughing together in the dining room in front of a painted mural, one in a chef's apron" },
+        { src: '/images/dishes/birria-ramen.jpg', w: 1265, h: 929, alt: 'A bowl of birria ramen: noodles in red consommé with shredded birria beef, corn, sliced radish and cilantro, limes on the side' },
       ],
       // the three /birria-ramen uses
       'What to Drink With It': [
@@ -63,10 +59,10 @@ export const GUIDES = {
     },
     sections: {
       'Headcount to Room Size': [
-        { src: '/images/site/mexican-room.webp', w: 1400, h: 933, alt: 'The Mexican Room set for dinner: long tables, painted wooden chairs, a star lantern and hand-painted portraits on the walls' },
+        { src: '/images/site/nights/long-table-white-flowers.webp', w: 1800, h: 1200, srcset: '/images/site/nights/long-table-white-flowers-800.webp 800w, /images/site/nights/long-table-white-flowers.webp 1800w', alt: 'A long table set for a party with green linens, gold plates and tall white flowers, between hand-painted chairs' },
       ],
       'Company Holiday Party Ideas That Work in a Restaurant': [
-        { src: '/images/site/addon-mariachi-ensemble.jpg', w: 1600, h: 900, alt: 'A seven-piece mariachi in black and silver charro suits playing between the tables' },
+        { src: '/images/site/nights/blue-airplane-shots.webp', w: 1600, h: 1069, srcset: '/images/site/nights/blue-airplane-shots-800.webp 800w, /images/site/nights/blue-airplane-shots.webp 1600w', alt: 'A blue model airplane carrying a row of shots and a lit sparkler to a table of guests' },
       ],
       // the gift box photo /holiday-parties uses
       "Why Groups Choose Señor Tequila's": [
@@ -149,7 +145,7 @@ export const GUIDES = {
         { src: '/images/site/catering-hero.jpg', w: 1672, h: 941, alt: 'A taco catering table: rows of tacos on wooden boards, bowls of salsa, radish and lime, and trays of carne asada, al pastor and chicken behind', caption: 'Catering needs 48 hours\' notice.' },
       ],
       'Where we are': [
-        { src: '/images/site/exterior-dusk.webp', w: 1058, h: 595, srcset: '/images/site/exterior-dusk-800.webp 800w, /images/site/exterior-dusk.webp 1058w', alt: "The front of Señor Tequila's at dusk: the lit green sign over the entrance, mariachi statues by the door and string lights over the patio", caption: "Señor Tequila's on Century Boulevard." },
+        { src: '/images/site/nights/flower-hallway-masks.webp', w: 1350, h: 2400, srcset: '/images/site/nights/flower-hallway-masks-800.webp 800w, /images/site/nights/flower-hallway-masks.webp 1350w', alt: 'Pink flowers and woven lamps hanging from the ceiling, with painted masks on the wall', ratio: '4 / 3', caption: "Inside Señor Tequila's on Century Boulevard." },
       ],
     },
     schema: { about: { '@id': RESTAURANT_ID } },
@@ -159,13 +155,13 @@ export const GUIDES = {
   'nfl-playoffs-germantown-md': {
     blueprint: true,
     hero: {
-      src: '/images/site/bar-tvs-sports.webp', w: 1600, h: 1069,
-      srcset: '/images/site/bar-tvs-sports-800.webp 800w, /images/site/bar-tvs-sports.webp 1600w',
-      alt: 'A full bar area with football and basketball on the two big TVs either side of the glowing heart-shaped back bar, under a flower ceiling and woven lanterns',
+      src: '/images/site/nights/sparkler-shots-football-night.webp', w: 1600, h: 1069,
+      srcset: '/images/site/nights/sparkler-shots-football-night-800.webp 800w, /images/site/nights/sparkler-shots-football-night.webp 1600w',
+      alt: 'Staff bringing an airplane of shots with a sparkler to a table of guests, football on the TVs behind them',
     },
     sections: {
       'Where to sit': [
-        { src: '/images/site/dining-room-night.webp', w: 1500, h: 880, srcset: '/images/site/dining-room-night-800.webp 800w, /images/site/dining-room-night.webp 1500w', alt: 'The bar area on a busy night: guests at painted tables under a flower ceiling and woven lanterns, the lit heart-shaped back bar and TVs along the wall', caption: 'The bar area: 108 seats and more than 13 TVs.' },
+        { src: '/images/site/watch-party-room.jpg', w: 1200, h: 1600, ratio: '4 / 3', srcset: '/images/site/watch-party-room-800.webp 800w, /images/site/watch-party-room.jpg 1200w', alt: 'Fans in jerseys filling a long table in the bar area on a match night, TVs glowing above the back bar', caption: 'The bar area: 108 seats and more than 13 TVs.' },
       ],
       'What to order for the game': [
         { src: '/images/dishes/tacos-cinco-mamalones.jpg', w: 1579, h: 1201, ratio: '1 / 1', srcset: '/images/dishes/tacos-cinco-mamalones-800.webp 800w, /images/dishes/tacos-cinco-mamalones.jpg 1579w', alt: 'Five street tacos with different fillings around three salsas, with cucumber, radish and lime', caption: 'Cinco Mamalones, Quesabirria Tacos and Birria Fries.' },

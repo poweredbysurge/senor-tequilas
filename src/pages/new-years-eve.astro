@@ -45,7 +45,7 @@ const FLYER = {
   alt: "Señor Tequila's 2027 New Year's Eve Masquerade Party flyer: DJ Gerra 8 PM to 2 AM, $15 bar cover includes mask, party favors and champagne toast, dress code business casual, no sneakers, no jeans, strictly enforced, first come, first served, 20021 Century Blvd, Germantown, Maryland",
 };
 const FLYER_LD = business.siteUrl + FLYER.jpg;
-const ROOM_BG = { src: '/images/site/international-room-long-tables.webp', w: 1600, h: 900 };
+const ROOM_BG = { src: '/images/site/nights/quince-head-table.webp', w: 1600, h: 906 };
 // the dinner Event and the Restaurant node keep the image they were published with; the
 // masquerade Event uses the flyer
 const LD_IMAGE_PATH = '/images/site/friendsgiving/friendsgiving-full-bar-area.webp';
@@ -267,7 +267,7 @@ const CHIP = 'display: inline-flex; align-items: center; border: 1px solid rgba(
     <div style={`${WRAP} text-align: center;`}>
       <div style={`${EYEBROW} justify-content: center;`}><span style={RULE}></span>{roundedTotal(business.reviews.total).replace('over', 'Over')} reviews<span style={RULE}></span></div>
       <h2 style={`${H2} margin-left: auto; margin-right: auto;`}>What People Say After a Night Here</h2>
-      <p style={`${P} margin-left: auto; margin-right: auto;`}>Our Google reviews mention the DJ nights more than we expected. {business.reviews.rating} stars across {roundedTotal(business.reviews.total)} of them, and family-owned by the Rivas brothers, Roberto and Alex, in Germantown since 2015.</p>
+      <p style={`${P} margin-left: auto; margin-right: auto;`}>Our Google reviews mention the DJ nights more than we expected.</p>
       <div class="ny-pull"><ReviewQuote name={REVIEW.name} text={REVIEW.text} size="clamp(20px, 2.4vw, 30px)" /></div>
       <div class="ny-rating"><RatingLine /></div>
     </div>
@@ -287,7 +287,7 @@ const CHIP = 'display: inline-flex; align-items: center; border: 1px solid rgba(
 
   <!-- 9. close: dark photo field, centred -->
   <section data-screen-label="Close" class="ny-close">
-    <div class="ny-close-media" aria-hidden="true"><img src="/images/site/friendsgiving/friendsgiving-full-bar-area.webp" alt="" width="1600" height="1069" loading="lazy" decoding="async" /></div>
+    <div class="ny-close-media" aria-hidden="true"><img src="/images/site/nights/sombrero-sparkler.webp" alt="" width="1109" height="1080" loading="lazy" decoding="async" /></div>
     <div class="ny-close-inner">
       <h2 class="ny-close-h2">Reserve Dinner. Stay for the Toast.</h2>
       <p style={`${P} margin-left: auto; margin-right: auto;`}>Book the early table on Toast Tables, eat properly, and let the masks find you at 8.</p>
