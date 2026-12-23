@@ -19,7 +19,7 @@ console.log('[game-day] schedule at build:', JSON.stringify(schedule.sources || 
 const scheduleHtml = renderSchedule(schedule, { business });
 const fights = upcomingFights(fightData.fights);
 ---
-<Base title="Where to Watch the Commanders, Eagles, Steelers & Every NFL Game in Germantown, MD | Señor Tequila's" description="Every NFL game on, every Sunday: Commanders, Ravens, Eagles, Steelers. World Cup and Champions League watch parties. Bar area seats 108. Germantown, MD." canonical="https://senortequilas.com/game-day" ogImage="/images/site/game-day-hero.jpg" extraTypes={['SportsActivityLocation', 'BarOrPub']} route="/game-day">
+<Base title="Where to Watch the Commanders, Eagles, Steelers & Every NFL Game in Germantown, MD | Señor Tequila's" description="We show every NFL game, every Sunday: Commanders, Ravens, Eagles, Steelers. World Cup and Champions League watch parties. Bar area seats 108. Germantown, MD." canonical="https://senortequilas.com/game-day" ogImage="/images/site/game-day-hero.jpg" extraTypes={['SportsActivityLocation', 'BarOrPub']} route="/game-day">
 <!--
   /game-day, the twenty-second page. Authored, not extracted: the design never drew it.
   Written against the Sept 14 call. Soccer leads and NFL follows on purpose, because the
@@ -100,7 +100,7 @@ const fights = upcomingFights(fightData.fights);
         <span style="width: 26px; height: 1px; background: rgba(214, 188, 133, 0.7);"></span>Every day we are open, in season
       </div>
       <h2 style="color: rgb(246, 239, 228); font-family: 'Archivo Black', sans-serif; font-size: clamp(26px, 4.6vw, 42px); line-height: 1.04; margin: 10px 0px 0px; text-transform: uppercase; text-wrap: balance;">Every NFL Game, Every Sunday</h2>
-      <p style="font-size: 15px; line-height: 1.7; color: rgba(234, 226, 214, 0.85); margin: 14px 0px 0px; max-width: 62ch; text-wrap: pretty;">Every NFL game is on, every day we are open during the season, with the sound up on the big ones. Big games are first come, first served, so get here early if you want the table you want.</p>
+      <p style="font-size: 15px; line-height: 1.7; color: rgba(234, 226, 214, 0.85); margin: 14px 0px 0px; max-width: 62ch; text-wrap: pretty;">We show every NFL game on the days we are open during the season, with the sound up on the big ones. Big games are first come, first served, so get here early if you want the table you want.</p>
 
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 12px; margin-top: 24px;">
         <div style="background: rgb(28, 27, 24); border: 1px solid rgb(42, 40, 32); border-radius: 16px; padding: 22px 20px 20px; text-align: center; display: flex; flex-direction: column; align-items: center;">
@@ -121,14 +121,14 @@ const fights = upcomingFights(fightData.fights);
         <div style="background: rgb(28, 27, 24); border: 1px solid rgb(42, 40, 32); border-radius: 16px; padding: 22px 20px 20px; text-align: center; display: flex; flex-direction: column; align-items: center;">
           <img src="/images/teams/baltimore-ravens-logo.png" alt="Baltimore Ravens logo" width="64" height="64" loading="lazy" decoding="async" style="width: 64px; height: 64px; object-fit: contain; margin: 0px 0px 12px;" />
           <h3 style="font-family: 'Archivo Black', sans-serif; font-size: 16px; text-transform: uppercase; color: rgb(246, 239, 228); margin: 0px; line-height: 1.15;">Ravens</h3>
-          <p style="font-size: 13px; line-height: 1.55; color: rgba(234, 226, 214, 0.8); margin: 8px 0px 0px;">Baltimore is straight up the road. Every Ravens game is on, so where to watch the Ravens game is ten minutes off 270 in a Ravens bar that is not a chain.</p>
+          <p style="font-size: 13px; line-height: 1.55; color: rgba(234, 226, 214, 0.8); margin: 8px 0px 0px;">Baltimore is straight up the road. Every Ravens game is on, so you can watch it just off 270, in a Ravens bar that is not a chain.</p>
         </div>
       </div>
 
       <div style="margin-top: 14px; background: linear-gradient(rgba(60, 44, 18, 0.5), rgba(28, 20, 8, 0.72)); border: 1px solid rgba(185, 156, 102, 0.4); border-radius: 18px; padding: 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;">
         <div>
           <h3 style="color: rgb(246, 239, 228); font-family: 'Archivo Black', sans-serif; font-size: clamp(20px, 3vw, 28px); text-transform: uppercase; line-height: 1.05; margin: 0px;">From the First Kickoff to the Last Whistle</h3>
-          <p style="font-size: 14px; line-height: 1.6; color: rgba(234, 226, 214, 0.85); margin: 8px 0px 0px; max-width: 52ch;">Every NFL game on, every Sunday, with TVs in the bar area, the International Room and the patio.</p>
+          <p style="font-size: 14px; line-height: 1.6; color: rgba(234, 226, 214, 0.85); margin: 8px 0px 0px; max-width: 52ch;">We show every NFL game, every Sunday, on TVs in the bar area, the International Room and the patio.</p>
         </div>
         <a href="#bar-area" style="display: inline-flex; align-items: center; justify-content: center; background: rgb(185, 156, 102); color: rgb(18, 18, 16); font-weight: 800; font-size: 14px; padding: 14px 22px; border-radius: 12px; min-height: 48px; box-sizing: border-box;">The bar area →</a>
       </div>
@@ -156,7 +156,7 @@ const fights = upcomingFights(fightData.fights);
         </div>
       )}
       <!-- [PENDING: confirm UFC]. If Roberto confirms they show it, this copy adds "and UFC". -->
-      <p style="font-size: 15px; line-height: 1.7; color: rgba(234, 226, 214, 0.85); margin: 14px 0px 0px; max-width: 62ch; text-wrap: pretty;">Most fights are showing, so get here early. Available for select events only, and it fills.</p>
+      <p style="font-size: 15px; line-height: 1.7; color: rgba(234, 226, 214, 0.85); margin: 14px 0px 0px; max-width: 62ch; text-wrap: pretty;">We show select fights, and the room fills up, so get here early.</p>
     </div>
   </section>
 
@@ -185,7 +185,7 @@ const fights = upcomingFights(fightData.fights);
         <div style="background: rgb(28, 27, 24); border: 1px solid rgb(42, 40, 32); border-radius: 16px; padding: 18px 20px;">
           <div style="font-family: 'Barlow Condensed', sans-serif; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: rgb(214, 188, 133);">After 9</div>
           <div style="font-family: 'Archivo Black', sans-serif; font-size: 16px; text-transform: uppercase; color: rgb(246, 239, 228); margin-top: 5px; line-height: 1.15;">21 and Over, Fri and Sat</div>
-          <p style="font-size: 13px; line-height: 1.55; color: rgba(234, 226, 214, 0.8); margin: 8px 0px 0px;">The bar area is 21 and over after 9 PM on Friday and Saturday. Under 21 leaves the bar area by 10.</p>
+          <p style="font-size: 13px; line-height: 1.55; color: rgba(234, 226, 214, 0.8); margin: 8px 0px 0px;">The bar area is 21 and over after 9 PM on Friday and Saturday. Anyone under 21 moves to a dining room by 10.</p>
         </div>
       </div>
       <p style="font-size: 14px; line-height: 1.7; color: rgba(234, 226, 214, 0.8); margin: 16px 0px 0px; max-width: 62ch; text-wrap: pretty;">Bringing more than twelve? That goes through <a href="/private-parties" style="color: rgb(214, 188, 133); font-weight: 700;">private events</a> so we can hold a room for you. We are next to Topgolf with free parking at the door.</p>
@@ -248,7 +248,7 @@ const fights = upcomingFights(fightData.fights);
         <div data-dc-tpl="98" style="padding: 14px 16px 16px;">
           <div data-dc-tpl="99" style="font-family: &quot;Barlow Condensed&quot;, sans-serif; font-weight: 600; font-size: 13px; color: rgb(185, 156, 102); letter-spacing: 0.12em; text-transform: uppercase;"><span class="sc-interp">Thursdays</span> · <span class="sc-interp">7:30 to midnight</span></div>
           <div data-dc-tpl="100" style="font-family: &quot;Archivo Black&quot;, sans-serif; font-size: 17px; text-transform: uppercase; line-height: 1.1; margin-top: 4px;"><span class="sc-interp">Karaoke</span></div>
-          <div data-dc-tpl="101" style="font-size: 13px; line-height: 1.5; color: rgba(234, 226, 214, 0.85); margin-top: 6px;"><span class="sc-interp">Karaoke in the bar area, hosted by DJ Willy. NFL on.</span> <a href="/karaoke" style="color: rgb(214, 188, 133); font-weight: 700;">Karaoke nights</a>.</div>
+          <div data-dc-tpl="101" style="font-size: 13px; line-height: 1.5; color: rgba(234, 226, 214, 0.85); margin-top: 6px;"><span class="sc-interp">Karaoke in the bar area, hosted by DJ Willy. We show Thursday night football in season.</span> <a href="/karaoke" style="color: rgb(214, 188, 133); font-weight: 700;">Karaoke nights</a>.</div>
         </div>
       </div>
     
@@ -268,7 +268,7 @@ const fights = upcomingFights(fightData.fights);
         <div data-dc-tpl="98" style="padding: 14px 16px 16px;">
           <div data-dc-tpl="99" style="font-family: &quot;Barlow Condensed&quot;, sans-serif; font-weight: 600; font-size: 13px; color: rgb(185, 156, 102); letter-spacing: 0.12em; text-transform: uppercase;"><span class="sc-interp">Saturdays</span> · <span class="sc-interp">9 PM to 1 AM</span></div>
           <div data-dc-tpl="100" style="font-family: &quot;Archivo Black&quot;, sans-serif; font-size: 17px; text-transform: uppercase; line-height: 1.1; margin-top: 4px;"><span class="sc-interp">Live DJ</span></div>
-          <div data-dc-tpl="101" style="font-size: 13px; line-height: 1.5; color: rgba(234, 226, 214, 0.85); margin-top: 6px;"><span class="sc-interp">Live DJ in the bar area, 9 PM to 1 AM. College football on. <strong style="font-weight: 800; color: rgb(214, 188, 133);">21+ in the bar area after 9 PM.</strong></span></div>
+          <div data-dc-tpl="101" style="font-size: 13px; line-height: 1.5; color: rgba(234, 226, 214, 0.85); margin-top: 6px;"><span class="sc-interp">Live DJ in the bar area, 9 PM to 1 AM. We show college football in season. <strong style="font-weight: 800; color: rgb(214, 188, 133);">21+ in the bar area after 9 PM.</strong></span></div>
         </div>
       </div>
     
@@ -278,7 +278,7 @@ const fights = upcomingFights(fightData.fights);
         <div data-dc-tpl="98" style="padding: 14px 16px 16px;">
           <div data-dc-tpl="99" style="font-family: &quot;Barlow Condensed&quot;, sans-serif; font-weight: 600; font-size: 13px; color: rgb(185, 156, 102); letter-spacing: 0.12em; text-transform: uppercase;"><span class="sc-interp">Sundays</span> · <span class="sc-interp">6:30 to 9:30</span></div>
           <div data-dc-tpl="100" style="font-family: &quot;Archivo Black&quot;, sans-serif; font-size: 17px; text-transform: uppercase; line-height: 1.1; margin-top: 4px;"><span class="sc-interp">Live Mariachi</span></div>
-          <div data-dc-tpl="101" style="font-size: 13px; line-height: 1.5; color: rgba(234, 226, 214, 0.85); margin-top: 6px;"><span class="sc-interp">Live mariachi over dinner. Every NFL game on, from the first kickoff to the last whistle.</span></div>
+          <div data-dc-tpl="101" style="font-size: 13px; line-height: 1.5; color: rgba(234, 226, 214, 0.85); margin-top: 6px;"><span class="sc-interp">Live mariachi over dinner. We show every NFL game in season, from the first kickoff to the last whistle.</span></div>
         </div>
       </div>
     
