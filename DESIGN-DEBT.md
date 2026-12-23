@@ -5584,3 +5584,7 @@ Mario, 16 December, after reading /catering/cost on his phone.
 - **Party pages:** the shared "Every quote is custom" paragraph and the three identical "Custom quote" cards are replaced on Quinceañeras, Weddings and Catering with what each party gets. Deposit terms are explained on `/party-quote`. Open bar and food questions are answered there and not on `/private-parties`; cake, booking time and kids' menus are answered on `/private-parties` only.
 - **Seats:** the "~100 each" figure on Quinceañeras and Weddings is now 112 seated, the largest room.
 - **Reviews:** thirteen added in full from the Google profile export. Nine are hidden from the homepage wall because another page uses them, and George Ju and Dee Williams are now hidden for the same reason.
+
+## 200. Lotería flyer says 8:00 PM, 23 December
+
+- Mario, 23 December: the Wednesday flyer said 7:30 PM, and lotería runs 8 to 10 PM (Roberto, 9 September). `day-wednesday.webp` now says 8:00 PM. Only the time was changed, in the same typeface (Poppins). The file name is the same, so the homepage, `/happy-hour`, `/taco-tuesday` and the Spanish pages all get it. This closes the "new art is coming" note on the Wednesday flyer above.
