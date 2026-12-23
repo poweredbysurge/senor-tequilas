@@ -62,11 +62,13 @@ Ours comes out of the same kitchen as dinner, the house margarita and the handcr
 We moved the end of happy hour on purpose. Until September 2026 it ended at 5, and one regular had told us plainly in March 2025 why that didn't work:
 
 "This was my weekday spot for happy hour until recently they changed the happy hours until 5pm I get off work until 6pm."
+
 **Alejandro L, Google review**
 
 Since September 29, 2026, happy hour runs from 3 to 6. A guest wrote this August:
 
 "I got the margarita flight, tacos al pastor, quesabirria taco, plantanitos, and house margarita. Everything was delicious, food came out fast, and the drinks were strong as heck but still had good flavor."
+
 **crystal waters, Google review**
 
 ## After 6: what's on each night

@@ -15,7 +15,7 @@ import { PHOTOS, photoSrcset, HERO_SIZES, moreThan, RATING, MAPS_URL, ADDRESS_LI
   /mexican-restaurant-urbana-md, a city page (PAGE-TEMPLATES 4.2).
   Copy: the client approval doc "Dec 16, 2026 to Jan 15, 2027 | New Pages for Approval, Batch 2",
   round 2 (Roberto's edits plus our proofread, 23 December 2026). Party and catering prices come
-  from quote.json, not the doc, which still had the October numbers. See DESIGN-DEBT.md entry 195.
+  from quote.json, not the doc, which still had the October numbers. See DESIGN-DEBT.md entry 196.
   NO PHOTOGRAPH ON THIS PAGE WAS TAKEN IN URBANA, and none is captioned as if it were.
 */
 const PAGE = '/mexican-restaurant-urbana-md';
@@ -94,7 +94,7 @@ const ld = [
         <div>
           <h2 class="kt-h2">Birthdays and Sunday mariachi</h2>
           <p class="kt-p">Live mariachi plays in the dining room every Sunday, 6:30 PM to 9:30 PM. Tell your server it is a birthday and the staff will celebrate with you at the table. One family wrote after their grandmother's birthday:</p>
-          <ReviewCard review={R_GRANDMA} />
+          <div style="margin-top: 22px;"><ReviewCard review={R_GRANDMA} /></div>
           <p class="kt-p">For a bigger party, four <a href="/private-parties">private rooms</a> take groups from 12, and private event quotes start at {PARTY_FROM} a person.</p>
         </div>
         <Photo id="birthdayTable" ratio="4 / 3" />
@@ -120,7 +120,7 @@ const ld = [
           <h2 class="kt-h2">Who's behind it</h2>
           <p class="kt-p">Señor Tequila's is owned by brothers Roberto and Alex Rivas, family-owned since 2003 and in Germantown since 2015. Alex runs the kitchen and Roberto runs the room. One location only.</p>
         </div>
-        <Photo id="alex" ratio="4 / 3" />
+        <Photo id="alex" ratio="4 / 5" />
       </div>
     </div>
   </section>

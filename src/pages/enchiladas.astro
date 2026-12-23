@@ -15,7 +15,7 @@ import { PHOTOS, photoSrcset, HERO_SIZES, moreThan, RATING, ADDRESS_LINE, PHONE_
   /enchiladas, a dish page (PAGE-TEMPLATES 4.1).
   Copy: the client approval doc "Dec 16, 2026 to Jan 15, 2027 | New Pages for Approval, Batch 2",
   round 2 (Roberto's edits plus our proofread, 23 December 2026). Party and catering prices come
-  from quote.json, not the doc, which still had the October numbers. See DESIGN-DEBT.md entry 195.
+  from quote.json, not the doc, which still had the October numbers. See DESIGN-DEBT.md entry 196.
 */
 const PAGE = '/enchiladas';
 assertFacts(PAGE, { street: '20021 Century Blvd', phone: '301-569-4574', hours: HOURS_NOV16 });
@@ -102,7 +102,7 @@ const ld = [
           <h2 class="kt-h2">Mole poblano: ask for a taste first</h2>
           <p class="kt-p">Mole poblano is the dark sauce Puebla is known for, made from dried chiles, spices and a little chocolate. It is more rich than it is spicy.</p>
           <p class="kt-p">If you have never had it, ask your server for a free taste of our mole before you order the Enchiladas de Mole. If it is not for you, nothing is lost. Two guests on the sauces:</p>
-          <div class="kt-reviews" style="grid-template-columns: minmax(0, 1fr);"><ReviewCard review={R_SAMPLES} /><ReviewCard review={R_MOLE} /></div>
+          <div class="kt-reviews" style="grid-template-columns: minmax(0, 1fr); margin-top: 22px;"><ReviewCard review={R_SAMPLES} /><ReviewCard review={R_MOLE} /></div>
         </div>
         <Photo id="pollosDivorciados" ratio="1 / 1" caption="Mole on one half of the Pollos Divorciados, flor de calabaza on the other." />
       </div>
@@ -114,7 +114,7 @@ const ld = [
         <div>
           <h2 class="kt-h2">Green, bright and a little sharp: the carnitas</h2>
           <p class="kt-p">The Enchiladas de Carnitas go the other way. They are filled with slow-cooked pork carnitas and covered in a green tomatillo salsa made in our kitchen, then finished with cheese and sour cream. If you like salsa verde on your tacos, this is the plate.</p>
-          <ReviewCard review={R_GREEN} />
+          <div style="margin-top: 22px;"><ReviewCard review={R_GREEN} /></div>
         </div>
         <Photo id="enchiladasCarnitas" ratio="4 / 3" caption="Enchiladas de Carnitas." />
       </div>

@@ -5545,3 +5545,17 @@ Mario, 16 December, after reading /catering/cost on his phone.
 - **Name:** the page titles that said "Señor Tequilas" now say "Señor Tequila's".
 - **Spanish:** the matching dictionary strings, "Fin de Año" for New Year's Eve, and a grammar pass on `/restaurante-mexicano-germantown-md`.
 - **Left alone, waiting on the client:** the Easter page's Lent dishes that are not on `/menu`, the New Year's Eve reservation size, handmade tortillas on tacos, and the 134 against 150 standing figure on `/holiday-parties`.
+
+## 196. Seven pages for the Dec 16 to Jan 15 cycle, 23 December
+
+- **New pages:** `/mexican-restaurant-frederick-md`, `/mexican-restaurant-urbana-md`, `/mexican-restaurant-boyds-md`, `/enchiladas`, `/mexican-seafood-germantown-md` (section kit), and two guides, `/guides/happy-hour-gaithersburg-md` and `/guides/things-to-do-germantown-md`. The Cinco de Mayo page of the same cycle waits on the client's answers.
+- **Copy:** the two client approval docs (Dec 16 to Jan 15 batch 2, Jan 16 to Feb 15 batch 2), round 2, 23 December: Roberto's edits plus our proofread.
+- **Where the pages differ from the docs, on purpose:**
+  - Prices come from `quote.json` through `TACO_PRICE`, `FAJITA_PRICE` and `PARTY_FROM` in `src/lib/kit.js`: taco bar $16 to $22, fajita buffet $23 to $30, private parties from $16. The docs still had the October "from $22" and "from $26" (entries 189 and 191).
+  - Two review excerpts are shorter than in the docs, so a guest's typos are not on the page: Amy Speer (Frederick) and Dee Williams (seafood).
+  - Things to Do says "in Germantown since 2015", and the watch party photo's alt text describes the photo.
+  - The happy hour menu is two tables, drinks and bites, so it fits a phone.
+  - Links to pages that do not exist yet (Topgolf, Mariachi Sundays) are left out.
+- **Guides signed by Roberto:** a byline that starts "By Roberto" makes him the article's author in the schema. The team's guides still name the restaurant. `GuideBlocks` takes an optional `pos` (crop) and `max` (width) on a photo. Two new sections: Happy Hour, Local.
+- **Reviews:** eight added to `reviews.json`, in full from the Google profile export, hidden from the homepage wall.
+- **Links in:** `/catering/cost` (the three towns), `/menu` (enchiladas and seafood), and `/es/menu` through its dictionary.

@@ -50,7 +50,7 @@ export const PHOTOS = {
   mariachiFlag: { src: '/images/site/mariachi-trio-flag.webp', w: 1200, h: 1600, s: true, alt: 'A mariachi trio in Mexico jerseys playing under a Mexican flag in the bar' },
   tacosOverhead: { src: '/images/site/tacos-overhead-margarita.webp', w: 1024, h: 1536, s: true, alt: 'Plates of tacos with salsas and a big red margarita on a painted table, seen from above' },
   intlRoomParty: { src: '/images/site/international-room-airplane-delivery.webp', w: 1600, h: 1069, s: true, alt: 'Staff celebrating with a family table in the International Room' },
-  // the dish pages and town pages of 23 December (entry 195), photos already in the repo
+  // the dish pages and town pages of 23 December (entry 196), photos already in the repo
   enchiladasMole: { src: '/images/dishes/enchiladas-de-mole.jpg', w: 1600, h: 1157, s: true, alt: 'Three chicken enchiladas under dark mole poblano with sesame seeds and sour cream' },
   enchiladasCarnitas: { src: '/images/site/dish-enchiladas-de-carnitas-lg.webp', w: 1254, h: 1254, alt: 'Enchiladas de Carnitas in green tomatillo salsa with sour cream, with Mexican rice and black beans on the side' },
   enchiladasEspinaca: { src: '/images/dishes/enchiladas-de-espinaca.jpg', w: 1600, h: 849, s: true, alt: 'Spinach and cheese enchiladas in yellow squash blossom sauce with queso fresco and crema' },

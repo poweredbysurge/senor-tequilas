@@ -26,6 +26,7 @@ Topgolf Germantown is at 20101 Century Blvd, on the same stretch of Century Boul
 Groups come here before and after Topgolf all the time, for all sorts of outings and for birthdays. The [bar area](/bar) seats 108, with two 12-seat long tables, and a group of 12 or more can book its own room through [Private Parties](/private-parties). One guest wrote:
 
 "Decided to give this place a try after a visit to Top Golf next door. So glad we did!"
+
 **Wendy King, Google review**
 
 ## A show at BlackRock Center for the Arts
@@ -41,6 +42,7 @@ The Maryland SoccerPlex is at 18031 Central Park Circle in Boyds, inside South G
 When the team wants to eat after the game, families are welcome in the dining rooms every day, and there is a kids' menu, [Pa' los Niños](/family-friendly). Teams of 12 or more can book space through [Private Parties](/private-parties). A soccer parent who brought a whole team wrote:
 
 "Finding a venue in the Germantown area that can seamlessly accommodate large sports groups while delivering top-tier hospitality is rare, but Señor Tequila nailed it."
+
 **Iris Yen, Google review**
 
 ## A walk at Black Hill Regional Park
@@ -61,6 +63,7 @@ Germantown is quiet on a weeknight, so we fill the week ourselves. This is what 
 After one bingo night, a guest wrote:
 
 "It was so much fun and I highly recommend coming again especially for game nights!"
+
 **Ginny Gavidia, Google review**
 
 ## Things to do in Germantown questions

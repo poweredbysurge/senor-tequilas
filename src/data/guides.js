@@ -163,7 +163,7 @@ export const GUIDES = {
     // the schedule table repeats the weekly hours
     facts: { street: '20021 Century Blvd', phone: '301-569-4574', hours: HOURS_NOV16 },
   },
-  // ---- 23 December: two guides signed by Roberto, DESIGN-DEBT.md entry 195
+  // ---- 23 December: two guides signed by Roberto, DESIGN-DEBT.md entry 196
   'happy-hour-gaithersburg-md': {
     blueprint: true,
     hero: {

@@ -68,6 +68,11 @@ at 360, 390, 768 and 1440 after a build. See DESIGN-DEBT.md entry 166.
 | The Bar: Germantown's Mexican Cantina | `/bar` |
 | Valentine's Day Dinner in Germantown, MD: Sunday, February 14, 2027 | `/valentines-day` |
 | How Much Does Taco Catering Cost in Germantown, MD? | `/catering/cost` |
+| Mexican Restaurant near Frederick, MD: Straight Down I-270 | `/mexican-restaurant-frederick-md` |
+| Mexican Restaurant near Urbana, MD: Ten Miles Down 270 | `/mexican-restaurant-urbana-md` |
+| Mexican Restaurant near Boyds, MD: Dinner After Black Hill | `/mexican-restaurant-boyds-md` |
+| Enchiladas in Germantown, MD | `/enchiladas` |
+| Mexican Seafood in Germantown, MD | `/mexican-seafood-germantown-md` |
 | Easter Sunday Dinner in Germantown, MD: March 28, 2027 | `/easter` |
 | Family-Friendly Restaurant in Germantown, MD | `/family-friendly` |
 | Restaurante Mexicano en Germantown, MD (Spanish, `lang="es"`) | `/restaurante-mexicano-germantown-md` |
@@ -77,7 +82,8 @@ Plus two generated routes: `src/pages/sitemap.xml.js` and `src/pages/robots.txt.
 "Germantown" may appear inside an H1 only on `/happy-hour`, `/mexican-restaurant-gaithersburg-md`,
 the seasonal and dish landing pages (`/new-years-eve`, `/birria-ramen`, `/friendsgiving` and
 `/valentines-day`), `/bar`, `/catering/cost` (client-approved H1s, entry 166), `/easter`,
-`/family-friendly` and `/restaurante-mexicano-germantown-md` (client-approved H1s, entry 171), and
+`/family-friendly` and `/restaurante-mexicano-germantown-md` (client-approved H1s, entry 171), `/enchiladas` and
+`/mexican-seafood-germantown-md` (entry 196), and
 `/guides` and every guide under it (`/guides/<slug>`). Any other page keeps it out of the H1. See
 DESIGN-DEBT.md entries 137, 146, 166 and 171.
 

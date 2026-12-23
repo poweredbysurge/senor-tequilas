@@ -15,7 +15,7 @@ import { PHOTOS, photoSrcset, HERO_SIZES, moreThan, RATING, MAPS_URL, ADDRESS_LI
   /mexican-restaurant-frederick-md, a city page (PAGE-TEMPLATES 4.2), sibling of the Clarksburg page.
   Copy: the client approval doc "Dec 16, 2026 to Jan 15, 2027 | New Pages for Approval, Batch 2",
   round 2 (Roberto's edits plus our proofread, 23 December 2026). Party and catering prices come
-  from quote.json, not the doc, which still had the October numbers. See DESIGN-DEBT.md entry 195.
+  from quote.json, not the doc, which still had the October numbers. See DESIGN-DEBT.md entry 196.
   NO PHOTOGRAPH ON THIS PAGE WAS TAKEN IN FREDERICK, and none is captioned as if it were.
 */
 const PAGE = '/mexican-restaurant-frederick-md';
@@ -112,7 +112,7 @@ const ld = [
         <div>
           <h2 class="kt-h2">Birthdays, teams and office parties</h2>
           <p class="kt-p">Another family drove down for a birthday and wrote about their server, Miguel:</p>
-          <ReviewCard review={R_BIRTHDAY} />
+          <div style="margin-top: 22px;"><ReviewCard review={R_BIRTHDAY} /></div>
           <p class="kt-p">Four <a href="/private-parties">private rooms</a> take groups from 12, and the International Room seats 96. Private event quotes start at {PARTY_FROM} a person. <a href={business.reserveUrl} target="_blank" rel="noopener">Reserve online</a> for up to twelve, or call <a href={PHONE_HREF} class="kt-tel">{PHONE_PAREN}</a> for a bigger table.</p>
           <p class="kt-p">Catering is {TACO_PRICE} a person for the taco bar and {FAJITA_PRICE} for the fajita buffet, with 48 hours' notice. Delivery is $30 within 20 miles of Germantown. See <a href="/catering/cost">how catering prices out</a>.</p>
         </div>

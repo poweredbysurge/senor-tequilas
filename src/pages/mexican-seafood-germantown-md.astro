@@ -14,7 +14,7 @@ import { PHOTOS, photoSrcset, HERO_SIZES, moreThan, RATING, ADDRESS_LINE, PHONE_
 /*
   /mexican-seafood-germantown-md, a menu-section page (PAGE-TEMPLATES 4.1), live before Lent 2027 (February 10).
   Copy: the client approval doc "Dec 16, 2026 to Jan 15, 2027 | New Pages for Approval, Batch 2",
-  round 2 (Roberto's edits plus our proofread, 23 December 2026). See DESIGN-DEBT.md entry 195.
+  round 2 (Roberto's edits plus our proofread, 23 December 2026). See DESIGN-DEBT.md entry 196.
 */
 const PAGE = '/mexican-seafood-germantown-md';
 assertFacts(PAGE, { street: '20021 Century Blvd', phone: '301-569-4574', hours: HOURS_NOV16 });
@@ -103,7 +103,7 @@ const ld = [
         <div>
           <h2 class="kt-h2">The ceviche: ask what's in it today</h2>
           <p class="kt-p">Ceviche is raw seafood cured in lime juice until it turns firm and opaque, mixed with onion, tomato, cilantro and chile. Ours is a daily ceviche, so what goes into it depends on the day. One guest had it with both fish and shrimp. It works as a starter for the table or a light plate on its own.</p>
-          <ReviewCard review={R_CEVICHE} />
+          <div style="margin-top: 22px;"><ReviewCard review={R_CEVICHE} /></div>
         </div>
         <Photo id="ceviche" ratio="4 / 3" caption="The daily ceviche." />
       </div>
@@ -127,7 +127,7 @@ const ld = [
           <h2 class="kt-h2">Shrimp on the sizzling plates</h2>
           <p class="kt-p">You don't have to order from the Mariscos list to get seafood. The plates below come with shrimp, alone or with other meats. The fajitas and molcajetes come with Mexican rice, beans and corn or flour tortillas, and the <a href="/fajitas-molcajetes">fajitas and molcajetes page</a> has photos of each one.</p>
           <p class="kt-p">A guest who ordered fajitas with steak, shrimp and chicken wrote:</p>
-          <ReviewCard review={R_FAJITA} />
+          <div style="margin-top: 22px;"><ReviewCard review={R_FAJITA} /></div>
         </div>
         <Photo id="fajitaCamarones" ratio="4 / 3" caption="The Tradicional Fajita with shrimp." />
       </div>
@@ -155,7 +155,7 @@ const ld = [
           <h2 class="kt-h2">Who's cooking</h2>
           <p class="kt-p">Señor Tequila's is owned by brothers Roberto and Alex Rivas, family-owned since 2003 and in Germantown since 2015. Alex runs the kitchen and Roberto runs the room.</p>
         </div>
-        <Photo id="alex" ratio="4 / 3" />
+        <Photo id="alex" ratio="4 / 5" />
       </div>
     </div>
   </section>
