@@ -5520,3 +5520,12 @@ Mario, 16 December, after reading /catering/cost on his phone.
 - **`src/pages/restaurante-mexicano-germantown-md.astro`:** "Pozole y tamales" is now "Tamales".
 - **`/guides/pozole-rojo-vs-pozole-verde` stays** as a guide to the two soups (`design/copy/guides/pozole-rojo-vs-pozole-verde.md`, `src/data/guides.js`). It now says plainly that we don't serve pozole and points to the quesabirria tacos and the tamales. Changed: the meta description, the line under the H1, the "order" heading (now "try"), the Señor Tequila's section, the holiday section, the last FAQ and both buttons. The FAQ schema is built from the same copy. The photo stays because it shows the dish.
 - **Source copy:** `design/copy/holiday-pages-copy-2026-10-24.md` matches the pages. The old `PASTE-*.md` briefs and design concepts are history and were left alone.
+
+## 194. Happy hour runs in the entire restaurant, 23 December
+
+- **Why:** Roberto's edit on the Frederick page draft (22 to 23 December) says happy hour is in the entire restaurant. The site disagreed with itself: `/happy-hour` said "in every area" in its description only, while `/bar`, the birria ramen page and guide, `/friendsgiving` and the Spanish landing page said the bar area. Mario chose "Entire restaurant" on 23 December. Days and hours are unchanged: Monday to Friday, 3 PM to 6 PM, none on weekends.
+- **Changed:** `/happy-hour` (description, hero line, intro line), `/bar`, `/birria-ramen`, `/friendsgiving` (three places, one of them the FAQ and its schema), `/restaurante-mexicano-germantown-md` ("en todo el restaurante") and `design/copy/guides/what-is-birria-ramen.md`. Spanish strings for `/es/happy-hour` are in `src/data/es/p-contact-hh.json`; the older sentence stays there because the homepage still uses it.
+- **Not changed on purpose:** every other "bar area" fact (karaoke, the DJs, 21 and over after 9 PM on Friday and Saturday, covers, seats). Those are about the bar area.
+- **Do not use `happy-hour-flier.jpg`.** The picture itself says "Open - 5PM", the hours from before 29 September. No page shows it today. The rule in `Base.astro` that names it matches nothing on the current homepage.
+- **Added:** `happy-hour-spread.jpg`, a JPG copy of the webp already on the site, so the Gaithersburg happy hour guide draft (a Google Doc, which cannot embed webp) can show it in place of that old flier.
+- **Checked:** build (41 pages) and `check-build` pass. No built page ties happy hour to the bar area in English or Spanish.

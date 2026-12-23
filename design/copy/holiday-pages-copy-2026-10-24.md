@@ -247,7 +247,7 @@ It went on the menu in 2021. It has been a top ten seller since. Frequent guests
 **Eyebrow:** Cold and carbonated
 **H2:** What to Drink With It
 A cold michelada. A Mexican Coke. A Negra Modelo. Roberto's rule is anything cold and carbonated, because the bowl is rich and the bubbles reset your mouth between bites.
-The Birria Ramen is not on the [happy hour](/happy-hour/) menu. It is a $21 dinner, not a $7 snack, and it is on the menu at full price every hour we are open. The happy hour drinks are, though, 3 to 6, Monday to Friday, in the bar area. [The margaritas](/margaritas/)
+The Birria Ramen is not on the [happy hour](/happy-hour/) menu. It is a $21 dinner, not a $7 snack, and it is on the menu at full price every hour we are open. The happy hour drinks are, though, 3 to 6, Monday to Friday, in the entire restaurant. [The margaritas](/margaritas/)
 
 ### SECTION: Takeout
 **Eyebrow:** It travels
