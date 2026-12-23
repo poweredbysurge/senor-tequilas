@@ -4,13 +4,31 @@
 // ## headings exactly; src/lib/guides.js fails the build if one stops matching, so a retitled
 // section cannot silently lose its photo. See DESIGN-DEBT.md entry 145.
 import business from './business.json';
-import { HOURS_NOV16, MAPS_URL } from '../lib/kit.js';
+import { HOURS_NOV16, MAPS_URL, PHOTOS, photoSrcset } from '../lib/kit.js';
 
 const MENU_ITEM_ID = business.siteUrl + '/birria-ramen#menuitem';   // defined on /birria-ramen, never redefined
 const RESTAURANT_ID = business.siteUrl + '/#restaurant';
 
 // the author's portrait, for the "About this guide" section of a guide Roberto signs
 const ROBERTO_PORTRAIT = { src: '/images/site/brother-ricardo.webp', w: 920, h: 1446, ratio: '4 / 5', pos: '50% 30%', max: 320, alt: "Roberto Rivas, co-owner of Señor Tequila's, arms crossed outside the restaurant", caption: 'Roberto H. Rivas, co-owner.' };
+
+// The photo on a Related card, by the page it links to (entry 197). A card that links to another
+// guide uses that guide's own hero. Pick one that no guide linking here already shows.
+const RELATED = {
+  '/happy-hour': PHOTOS.happyHourGroup,
+  '/mexican-restaurant-gaithersburg-md': PHOTOS.exterior,
+  '/private-parties': PHOTOS.intlRoom,
+  '/family-friendly': PHOTOS.birthdayTable,
+  '/friendsgiving': PHOTOS.longTable,
+  '/birria-tacos': PHOTOS.quesabirriaDip,
+};
+export function relatedPhoto(href) {
+  const p = RELATED[href];
+  if (p) return { ...p, srcset: photoSrcset(p) };
+  const hero = GUIDES[href.replace('/guides/', '')]?.hero;
+  if (!hero) throw new Error(`Related card: no photo for ${href} in src/data/guides.js`);
+  return hero;
+}
 
 export const GUIDES = {
   'what-is-birria-ramen': {

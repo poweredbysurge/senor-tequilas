@@ -5559,3 +5559,8 @@ Mario, 16 December, after reading /catering/cost on his phone.
 - **Guides signed by Roberto:** a byline that starts "By Roberto" makes him the article's author in the schema. The team's guides still name the restaurant. `GuideBlocks` takes an optional `pos` (crop) and `max` (width) on a photo. Two new sections: Happy Hour, Local.
 - **Reviews:** eight added to `reviews.json`, in full from the Google profile export, hidden from the homepage wall.
 - **Links in:** `/catering/cost` (the three towns), `/menu` (enchiladas and seafood), and `/es/menu` through its dictionary.
+
+## 197. A photo on every Related card in the guides, 23 December
+
+- Mario, 23 December: the Related cards at the foot of a blog need images. Every guide with a Related line gets them, the two older ones included.
+- The photo is chosen by the page the card links to: `RELATED` in `src/data/guides.js`, or the other guide's own hero. The build stops if a linked page has no photo there.

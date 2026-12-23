@@ -10,7 +10,7 @@ import Footer2 from '../../components/Footer2.astro';
 import Faq from '../../components/seasonal/Faq.astro';
 import GuideBlocks from '../../components/guides/GuideBlocks.astro';
 import business from '../../data/business.json';
-import { HERO_SIZES } from '../../data/guides.js';
+import { HERO_SIZES, relatedPhoto } from '../../data/guides.js';
 import { publishedGuides, parseGuide, isoDate, longDate } from '../../lib/guides.js';
 import { EYEBROW, RULE, BTN_PRIMARY, BTN_GHOST, PHONE_DISPLAY, PHONE_HREF, faqLd, RESTAURANT_ID } from '../../lib/authored.js';
 
@@ -142,11 +142,15 @@ const midAt = BLUEPRINT ? Math.floor(g.sections.length / 2) : -1;
         <ul class={`gd-rel${g.related.length === 1 ? ' is-one' : ''}`}>
           {g.related.map((r) => {
             const other = guideFor(r.href);
+            const im = relatedPhoto(r.href);
             return (
               <li><a href={r.href} class="gd-rel-card">
+                <span class="gd-rel-media"><img src={im.src} srcset={im.srcset} sizes="(max-width: 767px) 92vw, 374px" alt={im.alt} width={im.w} height={im.h} loading="lazy" decoding="async" /></span>
+                <span class="gd-rel-text">
                 <span class="gd-rel-k">{other ? `Guide · ${other.data.article_section}` : "Señor Tequila's"}</span>
                 <span class="gd-rel-t">{r.text}</span>
                 <span class="gd-rel-go">{other ? 'Read the guide' : 'See the page'}</span>
+                </span>
               </a></li>
             );
           })}
@@ -228,9 +232,13 @@ const midAt = BLUEPRINT ? Math.floor(g.sections.length / 2) : -1;
   .gd-rel { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .gd-rel.is-one { grid-template-columns: minmax(0, 1fr); max-width: 420px; }
   @media (max-width: 767px) { .gd-rel { grid-template-columns: minmax(0, 1fr); } }
-  .gd-rel-card { display: flex; flex-direction: column; gap: 6px; height: 100%; box-sizing: border-box; padding: 18px 20px; border-radius: 16px; border: 1px solid rgba(185, 156, 102, 0.35); background: rgb(28, 27, 24); color: rgb(234, 226, 214); transition: border-color 200ms ease; }
+  .gd-rel-card { display: flex; flex-direction: column; height: 100%; box-sizing: border-box; border-radius: 16px; overflow: hidden; border: 1px solid rgba(185, 156, 102, 0.35); background: rgb(28, 27, 24); color: rgb(234, 226, 214); transition: border-color 200ms ease; }
   .gd-rel-card:hover, .gd-rel-card:focus-visible { border-color: rgb(214, 188, 133); }
   .gd-rel-card:focus-visible { outline: 2px solid rgb(214, 188, 133); outline-offset: 3px; }
+  .gd-rel-media { display: block; aspect-ratio: 16 / 10; overflow: hidden; background: rgb(20, 18, 16); }
+  .gd-rel-media img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 600ms ease; }
+  .gd-rel-card:hover .gd-rel-media img { transform: scale(1.03); }
+  .gd-rel-text { display: flex; flex-direction: column; gap: 6px; flex: 1 1 auto; padding: 18px 20px; }
   .gd-rel-k { font-family: 'Barlow Condensed', 'Barlow Condensed Fallback', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: rgb(214, 188, 133); }
   .gd-rel-t { font-family: 'Archivo Black', 'Archivo Black Fallback', sans-serif; font-size: 17px; line-height: 1.2; text-transform: uppercase; color: rgb(246, 239, 228); }
   .gd-rel-go { margin-top: auto; padding-top: 6px; font-weight: 700; font-size: 14px; color: rgb(214, 188, 133); }
