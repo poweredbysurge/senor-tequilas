@@ -77,7 +77,7 @@ A guest wrote this on Google:
 
 **Allergens.** The noodles are wheat. Tell your server about anything else and the kitchen will walk you through the bowl.
 
-**Not on happy hour.** The [happy hour](/happy-hour) specials run Monday to Friday, 3 to 6 in the bar area. The ramen stays full price, every hour we are open.
+**Not on happy hour.** The [happy hour](/happy-hour) specials run Monday to Friday, 3 to 6, in the entire restaurant. The ramen stays full price, every hour we are open.
 
 ## Fifteen Recipes and the Trunk of a Car
 
