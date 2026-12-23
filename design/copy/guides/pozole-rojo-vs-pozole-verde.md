@@ -65,7 +65,7 @@ Pozole rojo is usually mild to medium. The dried chiles bring more color and dep
 
 **What is the difference between pozole and menudo?**
 
-Both are red chile soups that Mexican families eat on cold mornings and after long nights. Menudo is made with beef tripe. Pozole is made with pork or chicken, and hominy is always the star.
+Both are soups that Mexican families eat on cold mornings and after long nights. Menudo is made with beef tripe. Pozole is made with pork or chicken, and hominy is always the star.
 
 **Does Señor Tequila's serve pozole?**
 

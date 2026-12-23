@@ -23,7 +23,7 @@ Short version: in Germantown you have three choices, your couch, a chain sports 
 
 ## Three ways to watch in Germantown
 
-**At home.** Cheapest, and you control the remote. The catch is the food. If you are feeding more than eight, a catered taco bar costs from $22 a person, delivered, and nobody has to cook. Order 48 hours ahead.
+**At home.** Cheapest, and you control the remote. The catch is the food. If you are feeding more than eight, a catered taco bar runs $16 to $22 a person plus $30 for delivery, and nobody has to cook. Order 48 hours ahead.
 
 **A chain sports bar.** Screens are not the problem there. Ask two things before you go: whether there is a wait for a table by 5, and whether the kitchen serves through the fourth quarter or drops to a snack list.
 
@@ -34,7 +34,7 @@ Short version: in Germantown you have three choices, your couch, a chain sports 
 1. **Is the sound on?** A bar with twelve screens and the jukebox on is not a watch party. Here the Super Bowl plays in full surround sound.
 2. **Can you reserve?** Most bars go first come, first served for the Super Bowl, and so do we. Big games fill the bar area before kickoff, so come early.
 3. **How late is the kitchen open?** The game will run past 10 PM. Ask whether the menu runs to the final whistle or drops to a snack list at 9. Here the bar stays open until the Super Bowl is over, with a late night menu available.
-4. **Can kids come?** Our bar area is all ages on Sundays. The 21-and-over rule is Friday and Saturday after 9 PM only.
+4. **Can kids come?** Yes, here kids can sit in the bar area on Sundays. The 21-and-over rule is Friday and Saturday after 9 PM only.
 5. **Where do you park?** Free lot at the door, next to Topgolf off I-270.
 
 ## The room at Señor Tequila's
@@ -64,7 +64,7 @@ The game airs on ESPN Deportes and Univision. Mexico matches already pack this r
 
 ## Super Bowl party at home: the catering version
 
-If the couch wins, the taco bar travels. Drop-off catering starts from $22 a person, delivered within 20 miles of Germantown for $30, with 48 hours' notice and no minimum headcount. Trays arrive with sternos, serving utensils and napkins. Order by Friday, February 12, for Sunday delivery. See [how catering prices out](/catering/cost).
+If the couch wins, the taco bar travels. A drop-off taco bar runs $16 to $22 a person, delivered within 20 miles of Germantown for $30, with 48 hours' notice and no minimum headcount. Trays arrive with sternos, serving utensils and napkins. Order by Friday, February 12, for Sunday delivery. See [how catering prices out](/catering/cost).
 
 ## Super Bowl 2027 questions
 
@@ -82,7 +82,7 @@ The restaurant closes at 10 PM. The bar stays open until the game is over.
 
 **Is the bar area 21 and over on Super Bowl Sunday?**
 
-No. The 21-and-over rule applies to the bar area after 9 PM on Friday and Saturday. Sunday is all ages.
+No. The 21-and-over rule applies to the bar area after 9 PM on Friday and Saturday. On Sundays, guests of all ages can sit there.
 
 **Is there a cover charge?**
 

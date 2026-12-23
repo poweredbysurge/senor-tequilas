@@ -44,7 +44,7 @@ The International Room and the patio have screens too, most likely with the soun
 
 Big games are first come, first served, so come before kickoff rather than calling ahead. Bringing more than twelve? That goes through [private events](/private-parties), so we can hold a room for you.
 
-Who can come: the dining rooms are all ages every day. The bar area is 21 and over after 9 PM on Friday and Saturday only. Sunday and Monday games are all ages in every room.
+Who can come: families are welcome in the dining rooms every day. The bar area is 21 and over after 9 PM on Friday and Saturday only. On Sunday and Monday, kids can watch the game in any room.
 
 ## What is on each playoff day
 
@@ -69,7 +69,7 @@ Every Commanders, Ravens, Eagles and Steelers game is on in the bar area all sea
 
 ## Hosting the playoff party at home instead
 
-If the couch wins, the food travels. A drop-off taco bar starts from $22 a person and the fajita buffet from $26, with no minimum headcount. Delivery is $30 within 20 miles of Germantown, trays come with sternos, serving utensils and napkins, and we need 48 hours' notice. For a Sunday game, order by Friday. See [catering](/catering).
+If the couch wins, the food travels. A drop-off taco bar runs $16 to $22 a person and the fajita buffet $23 to $30, with no minimum headcount. Delivery is $30 within 20 miles of Germantown, trays come with sternos, serving utensils and napkins, and we need 48 hours' notice. For a Sunday game, order by Friday. See [catering](/catering).
 
 ## NFL playoff questions
 
@@ -83,7 +83,7 @@ No. The bar area is first come, first served for big games. Groups of more than 
 
 **Can I bring my kids to watch the game?**
 
-Yes. The dining rooms are all ages every day, and the bar area is all ages except after 9 PM on Friday and Saturday.
+Yes. Kids are welcome in the dining rooms every day, and in the bar area except after 9 PM on Friday and Saturday.
 
 **How late are you open on playoff days?**
 

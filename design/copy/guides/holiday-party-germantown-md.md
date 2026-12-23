@@ -39,11 +39,11 @@ December Fridays and Saturdays go first. Work backward from that.
 
 Start with a per-person figure and multiply, because the headcount will move and the math has to move with it. Five lines:
 
-- **Food.** Quotes at Señor Tequila's start from $22 a person. The fajita buffet, the most popular holiday order, starts from $26. See [how catering prices out](/catering/cost).
+- **Food.** Menus at Señor Tequila's start at $16 a person. The fajita buffet, the most popular holiday order, runs $23 to $30. See [how catering prices out](/catering/cost).
 
 - **Drinks.** The biggest swing in the budget. Two tickets per guest keeps it predictable. An open bar does not.
 
-- **Room fee.** Some venues charge one, some waive it with a minimum spend. Weekday fees are lower everywhere. Here they start from $200.
+- **Room fee.** Some venues charge one, some waive it with a minimum spend. Weekday fees are lower everywhere. Here they start from $200 an hour.
 
 - **Tax and gratuity.** Sales tax, Maryland's higher tax on alcohol and a large-group service charge all add to the bill, so ask each venue for its exact figure.
 
@@ -132,7 +132,7 @@ A guest who hosted a surprise party for 25 wrote this on Google:
 
 **Sian R., 5-star Google review**
 
-4.6 stars across more than 5,600 Google reviews.
+4.6 stars across more than 5,700 Google reviews.
 
 Here is how we answer the questions above:
 

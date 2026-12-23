@@ -5529,3 +5529,19 @@ Mario, 16 December, after reading /catering/cost on his phone.
 - **Do not use `happy-hour-flier.jpg`.** The picture itself says "Open - 5PM", the hours from before 29 September. No page shows it today. The rule in `Base.astro` that names it matches nothing on the current homepage.
 - **Added:** `happy-hour-spread.jpg`, a JPG copy of the webp already on the site, so the Gaithersburg happy hour guide draft (a Google Doc, which cannot embed webp) can show it in place of that old flier.
 - **Checked:** build (41 pages) and `check-build` pass. No built page ties happy hour to the bar area in English or Spanish.
+
+## 195. Proofread of every live page, English and Spanish, 23 December
+
+- **Why:** Roberto was unhappy with grammar in our drafts, and Mario wants no more of it. All 41 pages were read sentence by sentence: body copy, titles, descriptions, FAQs, image descriptions and the words inside the images. Guest reviews are verbatim and were not touched.
+- **Wording that was not literally true:** "The dining rooms are all ages" (nine pages) now says families are welcome. "NFL on." and "College football on." on the nightly cards now say "We show ... in season". On Thursday the card names Thursday night football.
+- **Contradictions, settled with facts already on file:**
+  - Birria is braised 8 hours everywhere. `/birria-tacos` (eyebrow) and `/menu` still said 12.
+  - Three guides still had the October catering prices. They now match `quote.json`: taco bar $16 to $22, fajita buffet $23 to $30.
+  - `/private-parties/quinceaneras-celebrations` and `/weddings-receptions` promised 120 seated and 200 standing. The largest private dining room is 112 seated, 134 standing.
+  - The draft beer list on `/bar` and the Spanish landing page matches `/menu`.
+  - `/fajitas-molcajetes` matches `/menu` on what is in a molcajete and what comes with it. `/street-tacos` no longer describes a fish taco (there is none), and Pork Belly Tacos are no longer "Coming soon" (they are on `/menu`).
+  - Uber Eats is out of the birria ramen guide (see entry 158). "Family-owned since 2015" is now "Family-owned, in Germantown since 2015".
+- **Quote marks removed** from "The birria alone is worth the drive." on `/birria-tacos`. It was placeholder copy, not a guest's words.
+- **Name:** the page titles that said "Señor Tequilas" now say "Señor Tequila's".
+- **Spanish:** the matching dictionary strings, "Fin de Año" for New Year's Eve, and a grammar pass on `/restaurante-mexicano-germantown-md`.
+- **Left alone, waiting on the client:** the Easter page's Lent dishes that are not on `/menu`, the New Year's Eve reservation size, handmade tortillas on tacos, and the 134 against 150 standing figure on `/holiday-parties`.

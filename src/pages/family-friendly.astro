@@ -32,7 +32,7 @@ const R_TEAM = reviewExcerpt('George Ju', 'they set up a dedicated space for us 
 const NIGHTS = [
   { k: 'Saturday and Sunday', w: 'Open at 11 AM for lunch, and open late: until 1 AM Saturday, 10 PM Sunday' },
   { k: 'Sunday', w: 'Live mariachi, 6:30 PM to 9:30 PM' },
-  { k: 'Tuesday', w: 'Free bingo with prizes, 8 PM to 10 PM, open to all ages.' },
+  { k: 'Tuesday', w: 'Free bingo with prizes, 8 PM to 10 PM, open to all ages' },
   { k: 'Wednesday', w: 'Free lotería with prizes, 8 PM to 10 PM, open to all ages' },
   { k: 'Any weekday', w: 'Doors at 3 PM, so an early dinner is easy' },
 ];
@@ -43,7 +43,7 @@ const FAQ = [
   { q: 'Do you have high chairs and a changing table?',
     a: "Yes. We have plenty of high chairs and booster seats, and a changing station in both the men's and women's restrooms." },
   { q: 'Can kids sit in the bar area?',
-    a: 'Yes, except after 9 PM on Friday and Saturday, when the bar area is 21 and over and anyone under 21 moves to a dining room by 10 PM. Bingo on Tuesday and lotería on Wednesday are open to everyone. The dining rooms are all ages every night.' },
+    a: 'Yes, except after 9 PM on Friday and Saturday, when the bar area is 21 and over and anyone under 21 moves to a dining room by 10 PM. Bingo on Tuesday and lotería on Wednesday are open to everyone. Families are welcome in the dining rooms every night.' },
   { q: 'What can my picky or vegetarian kid eat?',
     a: 'Mac and cheese, or a cheese quesadilla without chicken, with rice and beans or fries. There are churros and fried ice cream for dessert, and every dessert on the menu is vegetarian. The vegetarian guide lists the meatless plates for the rest of the table.',
     link: { text: 'vegetarian guide', href: '/guides/vegetarian-mexican-food-germantown' } },
@@ -53,12 +53,12 @@ const FAQ = [
 ];
 
 const ld = [
-  serviceLd({ url: PAGE, name: "Family-friendly dining at Señor Tequila's", serviceType: 'Family-friendly restaurant', description: "A family-friendly Mexican restaurant in Germantown, MD: the Pa' los Niños kids' menu at $8 a meal with rice and beans or fries, dining rooms that are all ages every night, high chairs and booster seats, changing stations, and live mariachi on Sundays." }),
+  serviceLd({ url: PAGE, name: "Family-friendly dining at Señor Tequila's", serviceType: 'Family-friendly restaurant', description: "A family-friendly Mexican restaurant in Germantown, MD: the Pa' los Niños kids' menu at $8 a meal with rice and beans or fries, dining rooms where families are welcome every night, high chairs and booster seats, changing stations, and live mariachi on Sundays." }),
   crumbLd(CRUMBS),
   faqLd(FAQ),
 ];
 ---
-<Base title="Kid-Friendly Restaurant in Germantown, MD | Señor Tequila's" description="A family-friendly Mexican restaurant in Germantown, MD: a kids' menu with rice and beans or fries, all-ages dining rooms, Sunday mariachi. Reserve a table." canonical="https://senortequilas.com/family-friendly" ogImage={SHARE.src} shareImage={SHARE} route={PAGE}>
+<Base title="Kid-Friendly Restaurant in Germantown, MD | Señor Tequila's" description="A family-friendly Mexican restaurant in Germantown, MD: a kids' menu with rice and beans or fries, dining rooms that welcome families, Sunday mariachi. Reserve a table." canonical="https://senortequilas.com/family-friendly" ogImage={SHARE.src} shareImage={SHARE} route={PAGE}>
 <div class="kt">
   <Kit />
   <Header5 />
@@ -71,9 +71,9 @@ const ld = [
         <div>
           <div class="kt-eyebrow">Open seven days a week</div>
           <h1 class="kt-h1">Family-Friendly Restaurant in Germantown, MD</h1>
-          <p class="kt-sub">A kids' menu they will eat, dining rooms that are all ages every night, and a staff team that understands how to treat your family.</p>
-          <p class="kt-p">Señor Tequila's is a Mexican restaurant on Century Boulevard in Germantown, next to Topgolf, where the dining rooms are all ages every night. There is a kids' menu, Pa' los Niños, and free parking at the door. We open at 3 PM on weekdays and 11 AM on weekends.</p>
-          <p class="kt-p">Alex and Roberto Rivas know from their own nights out with kids that dinner with children tends to go wrong in three places: a restaurant that does not care about your child, a menu with nothing they will eat, and a quiet room where every dropped fork is an event. Here there is a kids' menu, a room that is all ages every night, and a staff that takes care of your family, from the high chair to the birthday song.</p>
+          <p class="kt-sub">A kids' menu with food they will eat, dining rooms where families are welcome every night, and a staff that takes good care of your family.</p>
+          <p class="kt-p">Señor Tequila's is a Mexican restaurant on Century Boulevard in Germantown, next to Topgolf, where families are welcome in the dining rooms every night. There is a kids' menu, Pa' los Niños, and free parking at the door. We open at 3 PM on weekdays and 11 AM on weekends.</p>
+          <p class="kt-p">Alex and Roberto Rivas know from their own nights out with kids that dinner with children tends to go wrong in three places: a restaurant that does not care about your child, a menu with nothing they will eat, and a quiet room where every dropped fork is an event. Here there is a kids' menu, a lively room where families are welcome every night, and a staff that takes care of your family, from the high chair to the birthday song.</p>
           <div class="kt-ctas">
             <a href={business.reserveUrl} target="_blank" rel="noopener" class="kt-btn">Reserve a Table</a>
             <a href="/menu#cat-kids" class="kt-btn is-ghost">See the Kids' Menu</a>
@@ -103,7 +103,7 @@ const ld = [
             <li>Mac &amp; Cheese</li>
           </ul>
           <p class="kt-p">Kid drinks are a virgin daiquiri, a virgin piña colada, soda or juice: orange, pineapple, cranberry or apple. The aguas frescas, horchata and jamaica, are made in-house.</p>
-          <p class="kt-p">House-made and favorite desserts include churros with chocolate and caramel, fried ice cream, and Oreo or strawberry Malteadas. The Virgin Mangonada is mango, chamoy and Tajín with a mango paleta.</p>
+          <p class="kt-p">House-made and favorite desserts include churros with chocolate and caramel, fried ice cream, and Oreo or strawberry Malteadas. The Virgin Mangoneada is mango, chamoy and Tajín with a mango paleta.</p>
         </div>
         <Photo id="cheesePull" />
       </div>
@@ -116,10 +116,10 @@ const ld = [
       <div class="kt-split is-flip">
         <div>
           <h2 class="kt-h2">The room</h2>
-          <p class="kt-p">The dining rooms are all ages every night. The Mexican Room seats 112, the International Room 96 and the Indoor Patio 48, so there is room for a table of eight. We have plenty of high chairs and booster seats, and both the men's and women's restrooms have a changing station.</p>
-          <p class="kt-p">Nobody will look up when your table is enjoying themselves and occasionally gets loud. Sunday has a live mariachi in the dining room from 6:30 to 9:30, and the staff sings happy birthday when you tell your server. A grandmother wrote in January:</p>
+          <p class="kt-p">Families are welcome in the dining rooms every night. The Mexican Room seats 112, the International Room 96 and the Indoor Patio 48, so there is room for a table of eight. We have plenty of high chairs and booster seats, and both the men's and women's restrooms have a changing station.</p>
+          <p class="kt-p">Nobody will mind if your table is having fun and gets a little loud. Sunday has a live mariachi in the dining room from 6:30 to 9:30, and the staff sings happy birthday when you tell your server. A grandmother wrote in January:</p>
           <ReviewCard review={R_GRAN} />
-          <p class="kt-p">The bar area is all ages too, except Friday and Saturday after 9 PM, when it goes 21 and over and anyone under 21 moves to a dining room by 10 PM.</p>
+          <p class="kt-p">Kids can sit in the bar area too, except on Friday and Saturday after 9 PM, when it goes 21 and over and anyone under 21 moves to a dining room by 10 PM.</p>
         </div>
         <Photo id="intlRoomParty" />
       </div>
@@ -148,7 +148,7 @@ const ld = [
       <div class="kt-split">
         <div>
           <h2 class="kt-h2">Birthdays, teams and big tables</h2>
-          <p class="kt-p">Kids' sports teams and birthday tables are a weekly thing here. One group of more than twenty from a kids' team:</p>
+          <p class="kt-p">Kids' sports teams and birthday tables are a weekly thing here. A parent from a kids' team of more than twenty wrote:</p>
           <ReviewCard review={R_TEAM} />
           <p class="kt-p"><a href={business.reserveUrl} target="_blank" rel="noopener">Reserve online</a> for up to twelve. For more than twelve, call <a href={PHONE_HREF} class="kt-tel">{PHONE_PAREN}</a>. Groups from 12 can also book one of four <a href="/private-parties">private rooms</a>. Reserving a table is free. To change or cancel, use the link in your confirmation text or email, or call us.</p>
         </div>
