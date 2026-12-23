@@ -379,7 +379,7 @@ export function renderSchedule(data, { business, now = Date.now(), expanded = fa
     + `<h2 style="${H2}">${open ? 'This Week\'s Games' : 'Coming Up When We Open'}</h2>`
     + `<p style="${MUTED} margin: 10px 0px 0px;">All times Eastern.</p>`
     + `<div style="max-width: 760px;">`
-    + (groups.length ? first : '<p style="font-size: 15px; line-height: 1.7; color: rgba(234, 226, 214, 0.85); margin: 18px 0px 0px;">The schedule is between updates. Every NFL game is on, every day we are open.</p>')
+    + (groups.length ? first : '<p style="font-size: 15px; line-height: 1.7; color: rgba(234, 226, 214, 0.85); margin: 18px 0px 0px;">The schedule is between updates. We show every NFL game on the days we are open.</p>')
     + (rest
       ? `<div id="gd-rest" data-gd-rest${expanded ? '' : ' hidden'}>${rest}</div>`
         + `<button type="button" data-gd-more aria-controls="gd-rest" aria-expanded="${expanded}" style="margin-top: 22px; display: inline-flex; align-items: center; justify-content: center; border: 1.5px solid rgba(185, 156, 102, 0.75); color: rgb(234, 226, 214); font: 700 15px Barlow, system-ui, sans-serif; padding: 0px 22px; min-height: 48px; border-radius: 12px; background: rgba(18, 18, 16, 0.4); cursor: pointer;">${expanded ? 'Show less' : 'Show the rest of the week'}</button>`

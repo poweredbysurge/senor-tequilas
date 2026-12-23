@@ -42,7 +42,7 @@ const HOURS = [
 ];
 
 const DISHES = [
-  { k: 'Fajitas y molcajetes', w: 'Para compartir. La Fajita Mazatlán trae res, pollo y camarón en el mismo plato hirviendo, estilo parrillada.' },
+  { k: 'Fajitas y molcajetes', w: 'Para compartir. La Fajita Mazatlán trae res, pollo y camarón en un mismo sartén bien caliente, estilo parrillada.' },
   { k: 'Enchiladas de Mole', w: 'Bañadas en mole poblano. Si lo pides, te damos a probar el mole primero.' },
   { k: 'Tacos de Quesabirria', w: 'Tres tacos con doble tortilla de maíz, rellenos de birria de res cocida por ocho horas, con su consomé para remojar.' },
   { k: 'Birria Ramen', w: 'La misma birria, servida sobre fideos.' },
@@ -62,7 +62,7 @@ const NIGHTS = [
 
 const FAQ = [
   { q: "¿Dónde está Señor Tequila's?",
-    a: `En ${ADDRESS_LINE}, junto a Topgolf, saliendo de la I-270. El estacionamiento es gratis, en la puerta y alrededor del edificio. Abrimos a las 3 PM de la tarde de lunes a viernes y a las 11 AM de la mañana sábado y domingo.` },
+    a: `En ${ADDRESS_LINE}, junto a Topgolf, saliendo de la I-270. El estacionamiento es gratis, en la puerta y alrededor del edificio. Abrimos a las 3 PM de lunes a viernes y a las 11 AM sábado y domingo.` },
   { q: '¿Aceptan reservaciones?',
     a: `Sí, para los comedores. Puedes reservar en línea hasta para doce personas. Si son más de doce, llama al ${PHONE_PAREN}. El área del bar no se reserva: es por orden de llegada. Reservar es gratis. Para cambiar o cancelar, usa el enlace de tu confirmación o llámanos.`,
     link: { text: 'reservar en línea', href: business.reserveUrl } },
@@ -98,9 +98,9 @@ const ld = [
         <div class="kt-eyebrow">Se habla español</div>
         <h1 class="kt-h1">Restaurante Mexicano en Germantown, MD</h1>
         <p class="kt-sub">Tortillas hechas en casa, birria cocida ocho horas y mariachi en vivo los domingos, a un lado de Topgolf.</p>
-        <p class="kt-p">Señor Tequila's es un restaurante mexicano y cantina localizado en {business.streetAddress}, Germantown, junto a Topgolf. Es de los hermanos Roberto y Alex Rivas y está en Germantown, Maryland desde el 2015. El estacionamiento es gratis, hay mucho alrededor del edificio.</p>
+        <p class="kt-p">Señor Tequila's es un restaurante mexicano y cantina ubicado en {business.streetAddress}, Germantown, junto a Topgolf. Es de los hermanos Roberto y Alex Rivas y está en Germantown, Maryland desde el 2015. El estacionamiento es gratis y hay mucho espacio alrededor del edificio.</p>
         <p class="kt-p">Si buscas comida mexicana cerca de ti y quieres que sepa a casa, empieza por las tortillas: aquí se hacen frescas todos los días.</p>
-        <p class="kt-p">Hasta recientemente, nuestra página estaba solo en inglés. Ahora puedes mandarle esta a tu familiar, a tu mamá, tu amigo, tu compañero y hasta a tu abuelita, para que vea qué va a pedir antes de llegar.</p>
+        <p class="kt-p">Hasta hace poco, nuestra página estaba solo en inglés. Ahora puedes mandársela a tu familia, a tu mamá, a tus amigos, a tus compañeros y hasta a tu abuelita, para que vean qué van a pedir antes de llegar.</p>
         <div class="kt-ctas">
           <a href={business.reserveUrl} target="_blank" rel="noopener" class="kt-btn">Reservar una mesa</a>
           <a href="/es/menu" class="kt-btn is-ghost">Ver el menú</a>
@@ -152,8 +152,8 @@ const ld = [
       <div class="kt-split is-flip">
         <div>
           <h2 class="kt-h2">La cantina</h2>
-          <p class="kt-p">Las margaritas llevan pulpas que hacemos aquí en casa, por ejemplo: tamarindo, jamaica y jalapeño. Vienen en tres tamaños, 14 oz, 18 oz y hasta la Big Mami de 54 onzas. La michelada se prepara con una mezcla que hacemos en casa y le agregamos la cerveza que tú escojas y lleva una banderilla de tamarindo. El Cantarito se sirve en un jarrito de barro que después de tu visita te lo llevas a casa.</p>
-          <p class="kt-p">De barril hay Modelo, Miller Lite, una hazy IPA, Dos Equis Amber, Pacifico y una de temporada. La lista de tequilas y mezcales está en la <a href="/tequila-bar">página del tequila bar</a>.</p>
+          <p class="kt-p">Las margaritas llevan pulpas que hacemos aquí en casa, por ejemplo: tamarindo, jamaica y jalapeño. Vienen en tres tamaños: 14 oz, 18 oz y la Big Mami de 54 onzas. La michelada se prepara con una mezcla que hacemos en casa y la cerveza que tú escojas, y lleva una banderilla de tamarindo. El Cantarito se sirve en un jarrito de barro que te llevas a casa.</p>
+          <p class="kt-p">De barril hay Modelo, Miller Lite, Stella, Blue Moon, Pacifico, Dos Equis Amber, 60 Minute IPA y Little Hazy IPA. La lista de tequilas y mezcales está en la <a href="/tequila-bar">página del tequila bar</a>.</p>
           <p class="kt-p">El happy hour es de lunes a viernes, de 3 PM a 6 PM, en todo el restaurante: margarita de la casa a $7.</p>
         </div>
         <Photo id="cantinaDrinks" ratio="4 / 5" />
@@ -175,7 +175,7 @@ const ld = [
       </div>
       <div class="kt-split is-flip" style="margin-top: clamp(48px, 6vw, 80px);">
         <div>
-          <p class="kt-p">Los comedores son para todas las edades todas las noches. Una mamá lo contó así:</p>
+          <p class="kt-p">Las familias con niños son bienvenidas en los comedores todas las noches. Una mamá lo contó así:</p>
           <ReviewCard review={R_MAMA} lang="es" />
         </div>
         <Photo id="mariachiFlag" />

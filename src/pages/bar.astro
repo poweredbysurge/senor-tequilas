@@ -31,10 +31,10 @@ const WEEK = [
   ['Monday', 'Buy one, get one free margaritas on the rocks, lime, strawberry or mango, any size including the Big Mami'],
   ['Tuesday', 'Free bingo with prizes, 8 to 10'],
   ['Wednesday', 'Free lotería with prizes, 8 to 10'],
-  ['Thursday', '<a href="/karaoke">Karaoke</a> with DJ Willy, 7:30 to midnight. Thursday night football on'],
+  ['Thursday', '<a href="/karaoke">Karaoke</a> with DJ Willy, 7:30 to midnight. We show Thursday night football in season'],
   ['Friday', 'Live DJ, 9 PM to 1 AM. 21 and over in the bar area after 9'],
-  ['Saturday', 'Live DJ, 9 PM to 1 AM. College football on. 21 and over in the bar area after 9'],
-  ['Sunday', 'Live mariachi, 6:30 to 9:30. NFL on'],
+  ['Saturday', 'Live DJ, 9 PM to 1 AM. We show college football in season. 21 and over in the bar area after 9'],
+  ['Sunday', 'Live mariachi, 6:30 to 9:30. We show NFL games in season'],
 ];
 
 // The cocktail carousel (Mario, 19 November): every card has its own photograph. Cantarito and
@@ -84,12 +84,12 @@ const FAQ = [
   { q: 'Is there a cover charge?',
     a: "No. There is no cover on a regular night, including karaoke Thursday and the DJ nights on Friday and Saturday. Special events like Thanksgiving Eve or New Year's Eve are ticketed or carry a cover, and those are posted on their own pages ahead of time." },
   { q: 'Can I reserve a table in the bar area?',
-    a: 'No. Bar area tables are never held: it is first come, first served. Reservations are for the dining rooms, and if there is open space in the bar area when your party is seated, we will happily seat you there. The bar fills fastest on Lotería Wednesday, Karaoke Thursday, DJ weekends, Mariachi Sundays, Mexico matches and NFL Sundays. For a group of more than 20, reserve ahead, or book a private room with your own bartender, TVs, sound and microphone.',
+    a: 'No. Bar area tables are first come, first served. Reservations are for the dining rooms, and if there is open space in the bar area when your party is seated, we will happily seat you there. The bar fills fastest on Lotería Wednesday, Karaoke Thursday, DJ weekends, Mariachi Sundays, Mexico matches and NFL Sundays. For a group of more than 20, reserve ahead, or book a private room with your own bartender, TVs, sound and microphone.',
     link: { text: 'book a private room', href: '/private-parties' } },
   { q: 'Can my kids sit in the bar area?',
-    a: 'Yes, except after 9 PM on Friday and Saturday, when the bar area goes 21 and over and anyone under 21 moves to a dining room by 10. The rest of the week the bar area is all ages, and the dining rooms are all ages every night.' },
+    a: 'Yes, except after 9 PM on Friday and Saturday, when the bar area goes 21 and over and anyone under 21 moves to a dining room by 10. The rest of the week kids can sit in the bar area at any hour, and families are welcome in the dining rooms every night.' },
   { q: 'What time is last call?',
-    a: 'Fifteen minutes before closing: 9:45 PM Monday, Tuesday, Wednesday and Sunday, 11:45 PM Thursday, 12:45 AM Friday and Saturday. The kitchen serves the full menu to anyone seated before close, except Friday and Saturday after midnight, when the late night menu runs until 1 AM.',
+    a: 'Fifteen minutes before closing: 9:45 PM Monday, Tuesday, Wednesday and Sunday, 11:45 PM Thursday, 12:45 AM Friday and Saturday. The kitchen serves the full menu until close Sunday through Thursday. On Friday and Saturday the full menu runs until midnight, then the late night menu until 1 AM.',
     link: { text: 'late night menu', href: '/late-night' } },
   { q: 'Do you have beer on draft?',
     a: 'Yes. Modelo, Miller Lite, Stella, Blue Moon, Pacifico, Dos Equis Amber, 60 Minute IPA and Little Hazy IPA, in 22 oz pours, $6 during happy hour.' },
@@ -161,7 +161,7 @@ const ld = [
         <Photo id="tequilaFlight" ratio="4 / 3" />
         <div>
           <div class="kt-eyebrow">Draft, tequila and mezcal</div>
-          <p class="kt-p" style="margin-top: 12px;">On draft: Modelo, Miller Lite, a hazy IPA, Dos Equis Amber, Pacifico and a seasonal tap, in 22 oz pours.</p>
+          <p class="kt-p" style="margin-top: 12px;">On draft: Modelo, Miller Lite, Stella, Blue Moon, Pacifico, Dos Equis Amber, 60 Minute IPA and Little Hazy IPA, in 22 oz pours.</p>
           <p class="kt-p">Tequila and mezcal are organized by age, blanco to extra añejo, with flights of three 1 oz pours for anyone who wants to taste the difference before picking a favorite. The full list, with what each category tastes like, is on the <a href="/tequila-bar">tequila bar page</a>.</p>
         </div>
       </div>
@@ -183,7 +183,7 @@ const ld = [
       </div>
       <div class="kt-split is-top" style="margin-top: clamp(8px, 1.4vw, 20px);">
         <p class="kt-p"><a href="/happy-hour">Happy hour</a> is Monday to Friday, 3 to 6, in the entire restaurant: the $7 house margarita, $14 handcrafted margaritas, a Margarita Flight of three 5 oz pours for $13, 22 oz drafts for $6, and a short food list from $6. No happy hour on weekends.</p>
-        <p class="kt-p">Every NFL game is on every day we are open during the season, with the sound up on the big ones. Liga MX and Premier League matches run on weekends, Champions League during the week. Mexico and other international soccer matches fill the room before kickoff, so get here early for those. The <a href="/game-day">game day page</a> lists what is on.</p>
+        <p class="kt-p">We show every NFL game on the days we are open during the season, with the sound up on the big ones. Liga MX and Premier League matches run on weekends, Champions League during the week. Mexico and other international soccer matches fill the room before kickoff, so get here early for those. The <a href="/game-day">game day page</a> lists what is on.</p>
       </div>
     </div>
   </section>
@@ -196,7 +196,7 @@ const ld = [
           <div class="kt-eyebrow">First come, first served</div>
           <h2 class="kt-h2">The room</h2>
           <p class="kt-p">Painted chairs, a 20-seat counter, and 13-plus TVs you can see from every seat. The two long tables are the ones to aim for with a group of eight to twelve. The bar area is first come, first served. If you want a private room with your own bartender, send a note through the <a href="/private-parties">private events page</a> and we reply within 24 hours.</p>
-          <p class="kt-p">Friday and Saturday after 9 PM the bar area is 21 and over, and anyone under 21 is asked to move to a dining room by 10. Sunday through Thursday, and before 9 on weekends, families sit wherever they like: bingo, lotería, karaoke and mariachi nights are open to everyone. The dining rooms are all ages every night.</p>
+          <p class="kt-p">Friday and Saturday after 9 PM the bar area is 21 and over, and anyone under 21 is asked to move to a dining room by 10. Sunday through Thursday, and before 9 on weekends, families sit wherever they like: bingo, lotería, karaoke and mariachi nights are open to everyone. Families are welcome in the dining rooms every night.</p>
         </div>
         <Photo id="longTable" ratio="4 / 5" sizes="(max-width: 767px) 92vw, 40vw" />
       </div>

@@ -73,7 +73,7 @@ A guest wrote this on Google:
 
 **Matt P., 5-star Google review**
 
-4.6 stars across more than 5,600 Google reviews.
+4.6 stars across more than 5,700 Google reviews.
 
 **Allergens.** The noodles are wheat. Tell your server about anything else and the kitchen will walk you through the bowl.
 
@@ -99,7 +99,7 @@ If you have been searching for birria ramen near Germantown, Gaithersburg or Fre
 
 **Takeout.** Order pickup through Toast on the [takeout and delivery page](/takeout-delivery). The consommé is packed separately, which is why this ramen survives a car ride when most do not.
 
-**Delivery.** DoorDash, Uber Eats and Grubhub all carry it.
+**Delivery.** Order through DoorDash or Grubhub.
 
 **For a crowd.** Birria, tamales and handmade tortillas all go home for a group. See [catering](/catering). And if you want the bowl in a room with a microphone and a DJ booth, the [private parties](/private-parties) page explains how that works.
 
@@ -125,7 +125,7 @@ Hot and soon. Squeeze the lime first, taste before adding salsa, eat the noodles
 
 **Where can I get birria ramen near me in Maryland?**
 
-Señor Tequila's in Germantown, MD serves birria ramen for $21, dine in, pickup through Toast, or delivery on DoorDash, Uber Eats and Grubhub. 20021 Century Blvd, next to Topgolf.
+Señor Tequila's in Germantown, MD serves birria ramen for $21, dine in, pickup through Toast, or delivery on DoorDash or Grubhub. 20021 Century Blvd, next to Topgolf.
 
 **Is birria ramen a full meal?**
 
