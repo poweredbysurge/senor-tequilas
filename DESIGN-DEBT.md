@@ -5545,3 +5545,31 @@ Mario, 16 December, after reading /catering/cost on his phone.
 - **Name:** the page titles that said "Señor Tequilas" now say "Señor Tequila's".
 - **Spanish:** the matching dictionary strings, "Fin de Año" for New Year's Eve, and a grammar pass on `/restaurante-mexicano-germantown-md`.
 - **Left alone, waiting on the client:** the Easter page's Lent dishes that are not on `/menu`, the New Year's Eve reservation size, handmade tortillas on tacos, and the 134 against 150 standing figure on `/holiday-parties`.
+
+## 196. Seven pages for the Dec 16 to Jan 15 cycle, 23 December
+
+- **New pages:** `/mexican-restaurant-frederick-md`, `/mexican-restaurant-urbana-md`, `/mexican-restaurant-boyds-md`, `/enchiladas`, `/mexican-seafood-germantown-md` (section kit), and two guides, `/guides/happy-hour-gaithersburg-md` and `/guides/things-to-do-germantown-md`. The Cinco de Mayo page of the same cycle waits on the client's answers.
+- **Copy:** the two client approval docs (Dec 16 to Jan 15 batch 2, Jan 16 to Feb 15 batch 2), round 2, 23 December: Roberto's edits plus our proofread.
+- **Where the pages differ from the docs, on purpose:**
+  - Prices come from `quote.json` through `TACO_PRICE`, `FAJITA_PRICE` and `PARTY_FROM` in `src/lib/kit.js`: taco bar $16 to $22, fajita buffet $23 to $30, private parties from $16. The docs still had the October "from $22" and "from $26" (entries 189 and 191).
+  - Two review excerpts are shorter than in the docs, so a guest's typos are not on the page: Amy Speer (Frederick) and Dee Williams (seafood).
+  - Things to Do says "in Germantown since 2015", and the watch party photo's alt text describes the photo.
+  - The happy hour menu is two tables, drinks and bites, so it fits a phone.
+  - Links to pages that do not exist yet (Topgolf, Mariachi Sundays) are left out.
+- **Guides signed by Roberto:** a byline that starts "By Roberto" makes him the article's author in the schema. The team's guides still name the restaurant. `GuideBlocks` takes an optional `pos` (crop) and `max` (width) on a photo. Two new sections: Happy Hour, Local.
+- **Reviews:** eight added to `reviews.json`, in full from the Google profile export, hidden from the homepage wall.
+- **Links in:** `/catering/cost` (the three towns), `/menu` (enchiladas and seafood), and `/es/menu` through its dictionary.
+
+## 197. A photo on every Related card in the guides, 23 December
+
+- Mario, 23 December: the Related cards at the foot of a blog need images. Every guide with a Related line gets them, the two older ones included.
+- The photo is chosen by the page the card links to: `RELATED` in `src/data/guides.js`, or the other guide's own hero. The build stops if a linked page has no photo there.
+
+## 198. Own photos and own copy for each of the seven new pages, 23 December
+
+- Mario, 23 December: photos and copy repeat too much across the site, "especially with sections like 'Who's Behind It'", the seven unpublished pages of entry 196 included.
+- No photo is shared between the seven pages, and none repeats inside a page. The one exception is Roberto's portrait, which is the author photo on both guides. Six photos are new to the site at this size, from the client's Drive Media folder (three friends with one margarita, two airplanes in the International Room, birria from above, the patio bar cart, Cantaritos with a tequila bottle, the tray of shooters). Most of the rest were in the repo and on no page or one page.
+- Opening photos changed on Frederick (now a split hero), Urbana, the happy hour guide and Things to Do, because each one already opened a live page. Boyds keeps Roberto's pick, the mariachi group, at the top (Mario, 23 December), although Easter opens with it too.
+- The identical "Who's behind it / Who's cooking" section is gone from all five pages. Frederick tells the one-location story, Boyds the day's cooking, Enchiladas the handmade tortillas. Urbana and Seafood have one sentence about the brothers inside another section.
+- The "Come eat" closings, the repeated opening-hours line, the party and catering paragraphs and the two "About this guide" notes are now different on each page.
+- "More from the restaurant" cards on these five pages carry a photo each: `src/components/kit/Routes.astro`. The build stops if two cards in a set share a photo. Live pages are unchanged, except that the shared `RELATED` photos for four links in `src/data/guides.js` changed; only these two guides use them.

@@ -4,10 +4,31 @@
 // ## headings exactly; src/lib/guides.js fails the build if one stops matching, so a retitled
 // section cannot silently lose its photo. See DESIGN-DEBT.md entry 145.
 import business from './business.json';
-import { HOURS_NOV16, MAPS_URL } from '../lib/kit.js';
+import { HOURS_NOV16, MAPS_URL, PHOTOS, photoSrcset } from '../lib/kit.js';
 
 const MENU_ITEM_ID = business.siteUrl + '/birria-ramen#menuitem';   // defined on /birria-ramen, never redefined
 const RESTAURANT_ID = business.siteUrl + '/#restaurant';
+
+// the author's portrait, for the "About this guide" section of a guide Roberto signs
+const ROBERTO_PORTRAIT = { src: '/images/site/brother-ricardo.webp', w: 920, h: 1446, ratio: '4 / 5', pos: '50% 30%', max: 320, alt: "Roberto Rivas, co-owner of Señor Tequila's, arms crossed outside the restaurant", caption: 'Roberto H. Rivas, co-owner.' };
+
+// The photo on a Related card, by the page it links to (entry 197). A card that links to another
+// guide uses that guide's own hero. Pick one that no guide linking here already shows.
+const RELATED = {
+  '/happy-hour': PHOTOS.happyHourBoard,
+  '/mexican-restaurant-gaithersburg-md': PHOTOS.barLongTable,
+  '/private-parties': PHOTOS.platters,
+  '/family-friendly': PHOTOS.cheesePull,
+  '/friendsgiving': PHOTOS.longTable,
+  '/birria-tacos': PHOTOS.quesabirriaDip,
+};
+export function relatedPhoto(href) {
+  const p = RELATED[href];
+  if (p) return { ...p, srcset: photoSrcset(p) };
+  const hero = GUIDES[href.replace('/guides/', '')]?.hero;
+  if (!hero) throw new Error(`Related card: no photo for ${href} in src/data/guides.js`);
+  return hero;
+}
 
 export const GUIDES = {
   'what-is-birria-ramen': {
@@ -158,6 +179,53 @@ export const GUIDES = {
     schema: { about: { '@id': RESTAURANT_ID } },
     cta: [{ label: 'See Game Day', href: '/game-day' }, { label: 'Get Directions', href: MAPS_URL, external: true }],
     // the schedule table repeats the weekly hours
+    facts: { street: '20021 Century Blvd', phone: '301-569-4574', hours: HOURS_NOV16 },
+  },
+  // ---- 23 December: two guides signed by Roberto, DESIGN-DEBT.md entry 196
+  'happy-hour-gaithersburg-md': {
+    blueprint: true,
+    hero: {
+      src: '/images/site/friendsgiving/friendsgiving-margaritas-at-the-table.webp', w: 1600, h: 1069,
+      srcset: '/images/site/friendsgiving/friendsgiving-margaritas-at-the-table-640.webp 640w, /images/site/friendsgiving/friendsgiving-margaritas-at-the-table.webp 1600w',
+      alt: 'Four friends at a round booth table with big margaritas, chips and salsa',
+    },
+    sections: {
+      'What two people spend': [
+        { src: '/images/dishes/queso-dip.jpg', w: 1600, h: 689, srcset: '/images/dishes/queso-dip-800.webp 800w, /images/dishes/queso-dip.jpg 1600w', alt: 'A bowl of queso with cilantro in the middle of a plate of tortilla chips', caption: 'Chips and queso, $7 at happy hour.' },
+      ],
+      "After 6: what's on each night": [
+        { src: '/images/site/friendsgiving/friendsgiving-shooters-at-the-table.webp', w: 1600, h: 995, srcset: '/images/site/friendsgiving/friendsgiving-shooters-at-the-table-640.webp 640w, /images/site/friendsgiving/friendsgiving-shooters-at-the-table.webp 1600w', alt: 'Four friends holding up red shooters at a painted table in the bar area', caption: 'A night out in the bar area.' },
+      ],
+      'About this guide': [ROBERTO_PORTRAIT],
+    },
+    schema: { about: { '@id': RESTAURANT_ID } },
+    cta: [{ label: 'See Happy Hour', href: '/happy-hour' }, { label: 'Get Directions', href: MAPS_URL, external: true }],
+    facts: { street: '20021 Century Blvd', phone: '301-569-4574', hours: HOURS_NOV16 },
+  },
+  'things-to-do-germantown-md': {
+    blueprint: true,
+    hero: {
+      src: '/images/site/quince-airplane.jpg', w: 1600, h: 1069,
+      srcset: '/images/site/quince-airplane-800.webp 800w, /images/site/quince-airplane.jpg 1600w',
+      alt: "A server at Señor Tequila's holding up a model airplane loaded with shots, a sparkler on its tail, while the guests around the table cheer",
+    },
+    sections: {
+      'Topgolf, on Century Boulevard': [
+        { src: '/images/site/friendsgiving/friendsgiving-drinks-raised.webp', w: 1462, h: 1080, srcset: '/images/site/friendsgiving/friendsgiving-drinks-raised-640.webp 640w, /images/site/friendsgiving/friendsgiving-drinks-raised.webp 1462w', alt: "Friends smiling with beers in the crowded bar area at Señor Tequila's", caption: "A full bar area at Señor Tequila's, next to Topgolf." },
+      ],
+      'A show at BlackRock Center for the Arts': [
+        { src: '/images/dishes/tacos-margaritas.jpg', w: 1600, h: 1200, alt: "Tacos and margaritas on a hand-painted table at Señor Tequila's", caption: 'Dinner before the show.' },
+      ],
+      'Games at the Maryland SoccerPlex': [
+        { src: '/images/dishes/chicken-nuggets.jpg', w: 1600, h: 1062, srcset: '/images/dishes/chicken-nuggets-800.webp 800w, /images/dishes/chicken-nuggets.jpg 1600w', alt: 'Chicken nuggets and fries with a Mexican flag pick and a cup of ketchup', caption: "Chicken nuggets from the kids' menu, Pa' los Niños." },
+      ],
+      "What's on at Señor Tequila's each night": [
+        { src: '/images/site/addon-mariachi-quartet.jpg', w: 793, h: 446, alt: 'Three mariachis in embroidered charro suits and a singer in a long teal dress', caption: 'Live mariachi plays every Sunday, 6:30 PM to 9:30 PM.' },
+      ],
+      'About this guide': [ROBERTO_PORTRAIT],
+    },
+    schema: { about: { '@id': RESTAURANT_ID } },
+    cta: [{ label: 'Reserve a Table', href: business.reserveUrl, external: true }, { label: 'Get Directions', href: MAPS_URL, external: true }],
     facts: { street: '20021 Century Blvd', phone: '301-569-4574', hours: HOURS_NOV16 },
   },
 };
