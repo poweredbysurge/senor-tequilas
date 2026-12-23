@@ -86,6 +86,6 @@ Señor Tequila's is at 20021 Century Blvd, next to Topgolf, and groups come here
 
 ## About this guide
 
-Written by Roberto H. Rivas, co-owner of Señor Tequila's. Roberto runs the room and his brother Alex runs the kitchen. The family has run Señor Tequila's since 2003, and the Germantown restaurant since 2015.
+Roberto H. Rivas opened Señor Tequila's in Germantown with his brother Alex in 2015. He runs the dining room, so he meets the people who come in after a round at Topgolf, a game at the SoccerPlex or a show at BlackRock.
 
 **Related:** [Private Parties](/private-parties) · [Family-Friendly Dining](/family-friendly)

@@ -103,6 +103,6 @@ No, Señor Tequila's has no happy hour on Saturday or Sunday. On Monday, though,
 
 ## About this guide
 
-Written by Roberto H. Rivas, co-owner of Señor Tequila's. Roberto runs the room and his brother Alex runs the kitchen. The family has run Señor Tequila's since 2003, and the Germantown restaurant since 2015.
+Roberto H. Rivas owns Señor Tequila's with his brother Alex and runs the dining room, including happy hour. The prices and times in this guide are the ones in use at the restaurant in December 2026.
 
 **Related:** [Happy Hour](/happy-hour) · [Near Gaithersburg](/mexican-restaurant-gaithersburg-md)

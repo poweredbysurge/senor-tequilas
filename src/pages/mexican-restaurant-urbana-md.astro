@@ -7,6 +7,7 @@ import Kit from '../components/kit/Kit.astro';
 import Crumbs from '../components/kit/Crumbs.astro';
 import Photo from '../components/kit/Photo.astro';
 import ReviewCard from '../components/kit/ReviewCard.astro';
+import Routes from '../components/kit/Routes.astro';
 import business from '../data/business.json';
 import { PHONE_HREF, assertFacts, faqLd } from '../lib/authored.js';
 import { PHOTOS, photoSrcset, HERO_SIZES, moreThan, RATING, MAPS_URL, ADDRESS_LINE, PHONE_PAREN, HOURS_NOV16, TACO_PRICE, FAJITA_PRICE, PARTY_FROM, reviewExcerpt, crumbLd, serviceLd } from '../lib/kit.js';
@@ -22,9 +23,17 @@ const PAGE = '/mexican-restaurant-urbana-md';
 assertFacts(PAGE, { street: '20021 Century Blvd', phone: '301-569-4574', hours: HOURS_NOV16 });
 
 const CRUMBS = [{ name: 'Home', href: '/' }, { name: 'Near Urbana', href: PAGE }];
-const HERO = PHOTOS.kidsMeal;
+const HERO = PHOTOS.intlRoomParty;
 const R_NEAR = reviewExcerpt('Neno A', 'Love having this place close to my area since I live near Urbana.');
 const R_GRANDMA = reviewExcerpt('Erick Cruz', 'the food was delicious, the atmosphere was lovely, and at the end, along with the desserts, everyone sang "Happy Birthday."');
+
+// the link cards: one photograph each, none used elsewhere on this page (entry 198)
+const MORE = [
+  { href: '/mexican-restaurant-frederick-md', k: 'Farther up 270', t: 'Near Frederick', go: 'See the page', photo: 'tamarindo', pos: '50% 62%' },
+  { href: '/family-friendly', k: "Kids' meals, $8", t: 'Family-Friendly', go: 'See the page', photo: 'kidsQuesadilla', pos: '50% 66%' },
+  { href: '/private-parties', k: 'Groups from 12', t: 'Private Rooms', go: 'See the rooms', photo: 'dessertTable', pos: '50% 60%' },
+  { href: '/catering/cost', k: 'Delivered to Urbana', t: 'Catering Cost', go: 'See the prices', photo: 'arracheraTacos' },
+];
 
 const FAQ = [
   { q: "How far is Señor Tequila's from Urbana?",
@@ -67,7 +76,7 @@ const ld = [
         </div>
         <figure class="kt-hero-photo">
           <div class="kt-frame" style={`aspect-ratio: ${HERO.w} / ${HERO.h};`}>
-            <img src={HERO.src} srcset={photoSrcset(HERO)} sizes={HERO_SIZES.split} alt={HERO.alt} width={HERO.w} height={HERO.h} loading="eager" fetchpriority="high" decoding="async" style="object-position: 50% 45%;" />
+            <img src={HERO.src} srcset={photoSrcset(HERO)} sizes={HERO_SIZES.split} alt={HERO.alt} width={HERO.w} height={HERO.h} loading="eager" fetchpriority="high" decoding="async" />
           </div>
         </figure>
       </div>
@@ -78,11 +87,11 @@ const ld = [
       <div class="kt-split">
         <div>
           <h2 class="kt-h2">A dinner the whole family will eat</h2>
-          <p class="kt-p">Families are welcome in the dining rooms. The Mexican Room seats 112, the International Room seats 96 and the Indoor Patio seats 48. We have plenty of high chairs and booster seats, and changing stations in both restrooms.</p>
+          <p class="kt-p">Families are welcome in the dining rooms. Brothers Roberto and Alex Rivas own the restaurant, and they are still on the floor most nights, so ask for either one if your table needs something. The Mexican Room seats 112, the International Room seats 96 and the Indoor Patio seats 48. We have plenty of high chairs and booster seats, and changing stations in both restrooms.</p>
           <p class="kt-p"><a href="/family-friendly">Pa' los Niños, the kids' menu</a>, has multiple options, such as a cheeseburger, chicken nuggets, a chicken quesadilla or mac and cheese. Each is $8 and comes with rice and beans or fries.</p>
           <p class="kt-p">For the adults, the Mazatlán Fajita brings steak, chicken and shrimp on one skillet. The <a href="/birria-tacos">Quesabirria Tacos</a> are made with our secret birria recipe, which takes eight hours, and are served with consommé for dipping.</p>
         </div>
-        <Photo id="mexicanRoom" ratio="4 / 3" caption="The Mexican Room seats 112." />
+        <Photo id="kidsBurger" ratio="4 / 3" caption="The kids' cheeseburger with fries, $8." />
       </div>
       <p class="kt-p">People from Urbana already make the trip. A regular wrote:</p>
       <div style="margin-top: 22px; max-width: 620px;"><ReviewCard review={R_NEAR} /></div>
@@ -97,7 +106,7 @@ const ld = [
           <div style="margin-top: 22px;"><ReviewCard review={R_GRANDMA} /></div>
           <p class="kt-p">For a bigger party, four <a href="/private-parties">private rooms</a> take groups from 12, and private event quotes start at {PARTY_FROM} a person.</p>
         </div>
-        <Photo id="birthdayTable" ratio="4 / 3" />
+        <Photo id="birthdaySombrero" ratio="4 / 3" />
       </div>
     </div>
   </section>
@@ -113,18 +122,7 @@ const ld = [
       </div>
     </div>
   </section>
-  <section data-screen-label="Who's behind it" data-band="raise" class="kt-sec">
-    <div class="kt-wrap">
-      <div class="kt-split is-flip">
-        <div>
-          <h2 class="kt-h2">Who's behind it</h2>
-          <p class="kt-p">Señor Tequila's is owned by brothers Roberto and Alex Rivas, family-owned since 2003 and in Germantown since 2015. Alex runs the kitchen and Roberto runs the room. One location only.</p>
-        </div>
-        <Photo id="alex" ratio="4 / 5" />
-      </div>
-    </div>
-  </section>
-  <section id="faq" data-screen-label="Urbana FAQ" class="kt-sec">
+  <section id="faq" data-screen-label="Urbana FAQ" data-band="raise" class="kt-sec">
     <div class="kt-wrap">
       <div class="kt-faq-grid">
         <div class="kt-faq-head"><h2 class="kt-h2">Urbana questions</h2></div>
@@ -134,7 +132,7 @@ const ld = [
   </section>
   <section data-screen-label="Reserve" class="kt-cta">
     <div class="kt-wrap">
-      <h2 class="kt-h2">Come eat</h2>
+      <h2 class="kt-h2">Bring the whole family</h2>
       <p class="kt-p">{business.name}, {ADDRESS_LINE}. <a href={PHONE_HREF} class="kt-tel">{PHONE_PAREN}</a>.</p>
       <div class="kt-ctas">
         <a href={business.reserveUrl} target="_blank" rel="noopener" class="kt-btn">Reserve a Table</a>
@@ -142,15 +140,10 @@ const ld = [
       </div>
     </div>
   </section>
-  <section data-screen-label="More from the restaurant" data-band="raise" class="kt-sec">
+  <section data-screen-label="More from the restaurant" class="kt-sec">
     <div class="kt-wrap">
       <div class="kt-eyebrow">More from the restaurant</div>
-      <ul class="kt-routes">
-        <li><a class="kt-route" href="/mexican-restaurant-frederick-md"><span class="kt-route-k">Farther up 270</span><span class="kt-route-t">Near Frederick</span><span class="kt-route-go">See the page</span></a></li>
-        <li><a class="kt-route" href="/family-friendly"><span class="kt-route-k">Kids' meals, $8</span><span class="kt-route-t">Family-Friendly</span><span class="kt-route-go">See the page</span></a></li>
-        <li><a class="kt-route" href="/private-parties"><span class="kt-route-k">Groups from 12</span><span class="kt-route-t">Private Rooms</span><span class="kt-route-go">See the rooms</span></a></li>
-        <li><a class="kt-route" href="/catering/cost"><span class="kt-route-k">Delivered to Urbana</span><span class="kt-route-t">Catering Cost</span><span class="kt-route-go">See the prices</span></a></li>
-      </ul>
+      <Routes items={MORE} />
     </div>
   </section>
 

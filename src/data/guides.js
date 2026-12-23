@@ -15,10 +15,10 @@ const ROBERTO_PORTRAIT = { src: '/images/site/brother-ricardo.webp', w: 920, h: 
 // The photo on a Related card, by the page it links to (entry 197). A card that links to another
 // guide uses that guide's own hero. Pick one that no guide linking here already shows.
 const RELATED = {
-  '/happy-hour': PHOTOS.happyHourGroup,
-  '/mexican-restaurant-gaithersburg-md': PHOTOS.exterior,
-  '/private-parties': PHOTOS.intlRoom,
-  '/family-friendly': PHOTOS.birthdayTable,
+  '/happy-hour': PHOTOS.happyHourBoard,
+  '/mexican-restaurant-gaithersburg-md': PHOTOS.barLongTable,
+  '/private-parties': PHOTOS.platters,
+  '/family-friendly': PHOTOS.cheesePull,
   '/friendsgiving': PHOTOS.longTable,
   '/birria-tacos': PHOTOS.quesabirriaDip,
 };
@@ -185,15 +185,16 @@ export const GUIDES = {
   'happy-hour-gaithersburg-md': {
     blueprint: true,
     hero: {
-      src: '/images/site/happy-hour-spread.jpg', w: 1400, h: 933,
-      alt: 'Happy hour food seen from above: tacos, mini nachos, a sope, chips and queso, esquites and platanitos',
+      src: '/images/site/friendsgiving/friendsgiving-margaritas-at-the-table.webp', w: 1600, h: 1069,
+      srcset: '/images/site/friendsgiving/friendsgiving-margaritas-at-the-table-640.webp 640w, /images/site/friendsgiving/friendsgiving-margaritas-at-the-table.webp 1600w',
+      alt: 'Four friends at a round booth table with big margaritas, chips and salsa',
     },
     sections: {
       'What two people spend': [
-        { src: '/images/dishes/tacos-al-pastor.jpg', w: 1600, h: 1266, ratio: '4 / 3', srcset: '/images/dishes/tacos-al-pastor-800.webp 800w, /images/dishes/tacos-al-pastor.jpg 1600w', alt: 'Tacos al pastor with onion, cilantro, cucumber, radish and three salsas on a white plate', caption: 'Tacos al Pastor, $7 at happy hour.' },
+        { src: '/images/dishes/queso-dip.jpg', w: 1600, h: 689, srcset: '/images/dishes/queso-dip-800.webp 800w, /images/dishes/queso-dip.jpg 1600w', alt: 'A bowl of queso with cilantro in the middle of a plate of tortilla chips', caption: 'Chips and queso, $7 at happy hour.' },
       ],
       "After 6: what's on each night": [
-        { src: '/images/dishes/flautitas-appetizer.jpg', w: 1600, h: 1067, alt: 'Crispy flautitas stacked on a plate with two cups of dipping sauce', caption: 'Flautitas, $7 at happy hour.' },
+        { src: '/images/site/friendsgiving/friendsgiving-shooters-at-the-table.webp', w: 1600, h: 995, srcset: '/images/site/friendsgiving/friendsgiving-shooters-at-the-table-640.webp 640w, /images/site/friendsgiving/friendsgiving-shooters-at-the-table.webp 1600w', alt: 'Four friends holding up red shooters at a painted table in the bar area', caption: 'A night out in the bar area.' },
       ],
       'About this guide': [ROBERTO_PORTRAIT],
     },
@@ -204,22 +205,22 @@ export const GUIDES = {
   'things-to-do-germantown-md': {
     blueprint: true,
     hero: {
-      src: '/images/site/exterior-dusk.webp', w: 1058, h: 595,
-      srcset: '/images/site/exterior-dusk-800.webp 800w, /images/site/exterior-dusk.webp 1058w',
-      alt: "The front of Señor Tequila's at dusk: the lit green sign over the entrance, mariachi statues by the door and string lights over the patio",
+      src: '/images/site/quince-airplane.jpg', w: 1600, h: 1069,
+      srcset: '/images/site/quince-airplane-800.webp 800w, /images/site/quince-airplane.jpg 1600w',
+      alt: "A server at Señor Tequila's holding up a model airplane loaded with shots, a sparkler on its tail, while the guests around the table cheer",
     },
     sections: {
       'Topgolf, on Century Boulevard': [
-        { src: '/images/site/watch-party-crowd.jpg', w: 900, h: 1600, ratio: '4 / 3', pos: '50% 66%', alt: "Fans cheering with a replica trophy at a watch party in the bar area at Señor Tequila's", caption: "A watch party in the bar area at Señor Tequila's, next to Topgolf." },
+        { src: '/images/site/friendsgiving/friendsgiving-drinks-raised.webp', w: 1462, h: 1080, srcset: '/images/site/friendsgiving/friendsgiving-drinks-raised-640.webp 640w, /images/site/friendsgiving/friendsgiving-drinks-raised.webp 1462w', alt: "Friends smiling with beers in the crowded bar area at Señor Tequila's", caption: "A full bar area at Señor Tequila's, next to Topgolf." },
       ],
       'A show at BlackRock Center for the Arts': [
         { src: '/images/dishes/tacos-margaritas.jpg', w: 1600, h: 1200, alt: "Tacos and margaritas on a hand-painted table at Señor Tequila's", caption: 'Dinner before the show.' },
       ],
       'Games at the Maryland SoccerPlex': [
-        { src: '/images/site/kids-booth.jpg', w: 1100, h: 1410, ratio: '4 / 3', pos: '50% 72%', srcset: '/images/site/kids-booth-800.webp 800w, /images/site/kids-booth.jpg 1100w', alt: "Two kids sharing quesadillas, fries and a cheeseburger in a painted booth at Señor Tequila's", caption: "The kids' menu, Pa' los Niños." },
+        { src: '/images/dishes/chicken-nuggets.jpg', w: 1600, h: 1062, srcset: '/images/dishes/chicken-nuggets-800.webp 800w, /images/dishes/chicken-nuggets.jpg 1600w', alt: 'Chicken nuggets and fries with a Mexican flag pick and a cup of ketchup', caption: "Chicken nuggets from the kids' menu, Pa' los Niños." },
       ],
       "What's on at Señor Tequila's each night": [
-        { src: '/images/site/mariachi-group-2026.jpg', w: 1350, h: 1800, ratio: '4 / 3', pos: '50% 62%', srcset: '/images/site/mariachi-group-2026-800.webp 800w, /images/site/mariachi-group-2026.jpg 1350w', alt: "The mariachi in red and white at Señor Tequila's in Germantown", caption: 'Sunday mariachi, 6:30 PM to 9:30 PM.' },
+        { src: '/images/site/addon-mariachi-quartet.jpg', w: 793, h: 446, alt: 'Three mariachis in embroidered charro suits and a singer in a long teal dress', caption: 'Live mariachi plays every Sunday, 6:30 PM to 9:30 PM.' },
       ],
       'About this guide': [ROBERTO_PORTRAIT],
     },

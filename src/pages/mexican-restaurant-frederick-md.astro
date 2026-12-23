@@ -7,6 +7,7 @@ import Kit from '../components/kit/Kit.astro';
 import Crumbs from '../components/kit/Crumbs.astro';
 import Photo from '../components/kit/Photo.astro';
 import ReviewCard from '../components/kit/ReviewCard.astro';
+import Routes from '../components/kit/Routes.astro';
 import business from '../data/business.json';
 import { PHONE_HREF, assertFacts, faqLd } from '../lib/authored.js';
 import { PHOTOS, photoSrcset, HERO_SIZES, moreThan, RATING, MAPS_URL, ADDRESS_LINE, PHONE_PAREN, HOURS_NOV16, TACO_PRICE, FAJITA_PRICE, PARTY_FROM, reviewExcerpt, crumbLd, serviceLd } from '../lib/kit.js';
@@ -22,7 +23,7 @@ const PAGE = '/mexican-restaurant-frederick-md';
 assertFacts(PAGE, { street: '20021 Century Blvd', phone: '301-569-4574', hours: HOURS_NOV16 });
 
 const CRUMBS = [{ name: 'Home', href: '/' }, { name: 'Near Frederick', href: PAGE }];
-const HERO = PHOTOS.barTvs;
+const HERO = PHOTOS.threeFriends;
 const R_DRIVE = reviewExcerpt('Amy Speer', "we drive all the way down from Frederick because it's the best Mexican food in Maryland!");
 const R_BIRTHDAY = reviewExcerpt('Myrnie Wortman', 'He went above and beyond for my son’s birthday. We came from Frederick and will absolutely be back!');
 
@@ -36,6 +37,14 @@ const DISHES = [
   ['Mazatlán Fajita', 'Steak, chicken and shrimp on one sizzling skillet, with homemade tortillas, guacamole, sour cream, shredded cheese, pico de gallo, rice and beans. Yes, it is built for sharing.'],
   ['Enchiladas de Mole', '<a href="/enchiladas">Three enchiladas filled with grilled chicken</a> under mole poblano. Ask for a free taste of the mole first. A true Mexican delight.'],
   ["Pa' los Niños", "The kids' menu: a cheeseburger, chicken nuggets, a chicken quesadilla or mac and cheese, $8 each, with rice and beans or fries."],
+];
+
+// the link cards: one photograph each, none used elsewhere on this page (entry 198)
+const MORE = [
+  { href: '/mexican-restaurant-urbana-md', k: 'Ten miles up 270', t: 'Near Urbana', go: 'See the page', photo: 'kidsMac', pos: '50% 62%' },
+  { href: '/happy-hour', k: 'Weekdays, 3 to 6', t: 'Happy Hour', go: 'See the deals', photo: 'michelada' },
+  { href: '/birria-tacos', k: 'Braised eight hours', t: 'Birria Tacos', go: 'See the birria', photo: 'birriaOverhead' },
+  { href: '/catering/cost', k: 'Per-person prices', t: 'Catering Cost', go: 'See the prices', photo: 'fajitaCarnaval' },
 ];
 
 const FAQ = [
@@ -62,13 +71,11 @@ const ld = [
   <Kit />
   <Header5 />
 
-  <section data-screen-label="Frederick hero" data-hero="stats" class="kt-hero">
-    <figure class="kt-hero-bg">
-      <img src={HERO.src} srcset={photoSrcset(HERO)} sizes={HERO_SIZES.stats} alt={HERO.alt} width={HERO.w} height={HERO.h} loading="eager" fetchpriority="high" decoding="async" />
-    </figure>
+  <section data-screen-label="Frederick hero" data-hero="split" class="kt-hero">
     <div class="kt-hero-in">
       <Crumbs items={CRUMBS} />
-      <div class="kt-hero-copy">
+      <div class="kt-hero-grid">
+        <div>
         <div class="kt-eyebrow">Next to Topgolf</div>
         <h1 class="kt-h1">Mexican Restaurant near Frederick, MD: Straight Down I-270</h1>
         <p class="kt-sub">Eight-hour birria, margaritas made with fruit pulps from our kitchen, and a $7 house margarita at happy hour while the evening traffic clears. Happy hour is Monday to Friday, 3 PM to 6 PM.</p>
@@ -79,6 +86,12 @@ const ld = [
           <a href={MAPS_URL} target="_blank" rel="noopener" class="kt-btn is-ghost">Get Directions</a>
         </div>
         <p class="kt-trust"><b aria-hidden="true">★★★★★</b><span>{RATING} stars from {moreThan(business.reviews.total)} Google reviews. Family-owned since 2003, in Germantown since 2015.</span></p>
+        </div>
+        <figure class="kt-hero-photo">
+          <div class="kt-frame" style={`aspect-ratio: ${HERO.w} / ${HERO.h};`}>
+            <img src={HERO.src} srcset={photoSrcset(HERO)} sizes={HERO_SIZES.split} alt={HERO.alt} width={HERO.w} height={HERO.h} loading="eager" fetchpriority="high" decoding="async" />
+          </div>
+        </figure>
       </div>
     </div>
   </section>
@@ -89,7 +102,7 @@ const ld = [
           <h2 class="kt-h2">Happy hour before the drive home</h2>
           <p class="kt-p"><a href="/happy-hour">Happy hour</a> runs Monday to Friday, 3 PM to 6 PM, in the entire restaurant. The house margarita is $7. <a href="/bar">The bar area</a> has 108 seats, including a 20-seat counter, with screens on every wall. It is first come, first served.</p>
         </div>
-        <Photo id="happyHourGroup" ratio="4 / 3" />
+        <Photo id="cantaritosBottle" ratio="4 / 3" />
       </div>
       <dl class="kt-facts">
         {NIGHTS.map(([k, v]) => <div class="kt-fact"><dt>{k}</dt><dd set:html={v} /></div>)}
@@ -116,18 +129,18 @@ const ld = [
           <p class="kt-p">Four <a href="/private-parties">private rooms</a> take groups from 12, and the International Room seats 96. Private event quotes start at {PARTY_FROM} a person. <a href={business.reserveUrl} target="_blank" rel="noopener">Reserve online</a> for up to twelve, or call <a href={PHONE_HREF} class="kt-tel">{PHONE_PAREN}</a> for a bigger table.</p>
           <p class="kt-p">Catering is {TACO_PRICE} a person for the taco bar and {FAJITA_PRICE} for the fajita buffet, with 48 hours' notice. Delivery is $30 within 20 miles of Germantown. See <a href="/catering/cost">how catering prices out</a>.</p>
         </div>
-        <Photo id="intlRoom" ratio="4 / 3" caption="The International Room." />
+        <Photo id="airplanes" ratio="4 / 3" caption="Shots landing in the International Room." />
       </div>
     </div>
   </section>
-  <section data-screen-label="Who's behind it" data-band="raise" class="kt-sec">
+  <section data-screen-label="One address" data-band="raise" class="kt-sec">
     <div class="kt-wrap">
       <div class="kt-split">
         <div>
-          <h2 class="kt-h2">Who's behind it</h2>
-          <p class="kt-p">Señor Tequila's is owned by brothers Roberto and Alex Rivas, family-owned since 2003 and in Germantown since 2015. Alex runs the kitchen and Roberto runs the room. One location only.</p>
+          <h2 class="kt-h2">One restaurant, one address</h2>
+          <p class="kt-p">The first Señor Tequila's opened in Appleton, Wisconsin, in 2003. Brothers Roberto and Alex Rivas opened this one on Century Boulevard in 2015, and today it is the only location. If you have looked for one in Frederick, that is why you didn't find it. <a href="/our-story">Our story</a> has the rest.</p>
         </div>
-        <Photo id="brothers" ratio="4 / 3" />
+        <Photo id="barFullHouse" ratio="4 / 3" />
       </div>
     </div>
   </section>
@@ -152,12 +165,7 @@ const ld = [
   <section data-screen-label="More from the restaurant" data-band="raise" class="kt-sec">
     <div class="kt-wrap">
       <div class="kt-eyebrow">More from the restaurant</div>
-      <ul class="kt-routes">
-        <li><a class="kt-route" href="/mexican-restaurant-urbana-md"><span class="kt-route-k">Ten miles up 270</span><span class="kt-route-t">Near Urbana</span><span class="kt-route-go">See the page</span></a></li>
-        <li><a class="kt-route" href="/happy-hour"><span class="kt-route-k">Weekdays, 3 to 6</span><span class="kt-route-t">Happy Hour</span><span class="kt-route-go">See the deals</span></a></li>
-        <li><a class="kt-route" href="/birria-tacos"><span class="kt-route-k">Braised eight hours</span><span class="kt-route-t">Birria Tacos</span><span class="kt-route-go">See the birria</span></a></li>
-        <li><a class="kt-route" href="/catering/cost"><span class="kt-route-k">Per-person prices</span><span class="kt-route-t">Catering Cost</span><span class="kt-route-go">See the prices</span></a></li>
-      </ul>
+      <Routes items={MORE} />
     </div>
   </section>
 

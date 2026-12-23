@@ -1,0 +1,17 @@
+---
+/* The "More from the restaurant" link cards with a photograph on each one (entry 198). Each item is
+   { href, k, t, go, photo, pos? }: `photo` is an id from src/lib/kit.js's PHOTOS and `pos` the part
+   of the frame the crop keeps. The same photo twice in one set of cards fails the build. */
+import { PHOTOS, photoSrcset } from '../../lib/kit.js';
+const { items } = Astro.props;
+for (const i of items) if (!PHOTOS[i.photo]) throw new Error(`Routes: no photo "${i.photo}" in src/lib/kit.js`);
+if (new Set(items.map((i) => i.photo)).size !== items.length) throw new Error('Routes: the same photo on two cards');
+---
+<ul class="kt-routes">
+  {items.map(({ href, k, t, go, photo, pos }) => {
+    const p = PHOTOS[photo];
+    return (
+      <li><a class="kt-route has-img" href={href}><img class="kt-route-img" src={p.src} srcset={photoSrcset(p)} sizes={p.s ? '(max-width: 767px) 92vw, 280px' : undefined} alt={p.alt} width={p.w} height={p.h} loading="lazy" decoding="async" style={pos ? `object-position: ${pos};` : undefined} /><span class="kt-route-in"><span class="kt-route-k">{k}</span><span class="kt-route-t">{t}</span><span class="kt-route-go">{go}</span></span></a></li>
+    );
+  })}
+</ul>
