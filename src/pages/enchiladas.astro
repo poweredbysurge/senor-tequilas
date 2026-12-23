@@ -1,0 +1,198 @@
+---
+import Base from '../layouts/Base.astro';
+import Header5 from '../components/Header5.astro';
+import Footer2 from '../components/Footer2.astro';
+import Faq from '../components/seasonal/Faq.astro';
+import Kit from '../components/kit/Kit.astro';
+import Crumbs from '../components/kit/Crumbs.astro';
+import Photo from '../components/kit/Photo.astro';
+import ReviewCard from '../components/kit/ReviewCard.astro';
+import business from '../data/business.json';
+import { PHONE_HREF, assertFacts, faqLd } from '../lib/authored.js';
+import { PHOTOS, photoSrcset, HERO_SIZES, moreThan, RATING, ADDRESS_LINE, PHONE_PAREN, HOURS_NOV16, PARTY_FROM, reviewExcerpt, crumbLd, serviceLd } from '../lib/kit.js';
+
+/*
+  /enchiladas, a dish page (PAGE-TEMPLATES 4.1).
+  Copy: the client approval doc "Dec 16, 2026 to Jan 15, 2027 | New Pages for Approval, Batch 2",
+  round 2 (Roberto's edits plus our proofread, 23 December 2026). Party and catering prices come
+  from quote.json, not the doc, which still had the October numbers. See DESIGN-DEBT.md entry 195.
+*/
+const PAGE = '/enchiladas';
+assertFacts(PAGE, { street: '20021 Century Blvd', phone: '301-569-4574', hours: HOURS_NOV16 });
+
+const CRUMBS = [{ name: 'Home', href: '/' }, { name: 'Enchiladas', href: PAGE }];
+const HERO = PHOTOS.enchiladasMole;
+const R_SAMPLES = reviewExcerpt('Vic OKC', 'He offered us samples of the sauces for our enchiladas.');
+const R_MOLE = reviewExcerpt('Carlos Villamar', 'I highly recommend the enchiladas de mole!');
+const R_GREEN = reviewExcerpt('Debora Roma Drezza', 'Amazing food (highly recommend the enchiladas - the green sauce is just perfect).');
+
+const PLATES = [
+  { n: 'Enchiladas de Mole', f: 'Grilled chicken', s: 'Mole poblano', t: 'Sesame seeds and sour cream' },
+  { n: 'Enchiladas de Carnitas', f: 'Carnitas', s: 'House-made green tomatillo salsa', t: 'Cheese and sour cream' },
+  { n: 'Enchiladas de Espinaca (vegetarian)', f: 'Spinach and cheese', s: 'Flor de calabaza (squash blossom) sauce', t: 'Queso fresco and sour cream' },
+];
+
+const FAQ = [
+  { q: "What kinds of enchiladas do you have?",
+    a: `Señor Tequila's in Germantown serves three enchilada plates: Enchiladas de Mole with grilled chicken, Enchiladas de Carnitas in green tomatillo salsa, and the vegetarian Enchiladas de Espinaca in flor de calabaza sauce. Each plate is three enchiladas, and you can ask for a free taste of the mole before you order.` },
+  { q: "Do you have vegetarian enchiladas?",
+    a: `Yes, the Enchiladas de Espinaca at Señor Tequila's are filled with spinach and cheese and covered in flor de calabaza, a squash blossom sauce, with queso fresco and sour cream. They are marked vegetarian on the menu, and the vegetarian guide lists every other meatless plate for the table.`,
+    link: { text: 'vegetarian guide', href: '/guides/vegetarian-mexican-food-germantown' } },
+  { q: "Is mole spicy?",
+    a: `Mole poblano is usually rich and a little sweet, and not very spicy. It is made from dried chiles, spices and a little chocolate. At Señor Tequila's you can ask your server for a free taste of our mole before you order the Enchiladas de Mole, so you know before you commit.` },
+  { q: "What are enchiladas?",
+    a: `Enchiladas are tortillas rolled around a filling, such as chicken, pork or cheese, then covered in a chile sauce and topped before they are served. At Señor Tequila's in Germantown each plate is three enchiladas, and the sauce is what sets the three plates apart: mole, green tomatillo or squash blossom.` },
+  { q: "Can I order enchiladas for pickup or catering?",
+    a: `Yes, order the enchiladas for pickup online up to 15 minutes before closing time, or through DoorDash or Grubhub. For a group, Señor Tequila's can put enchiladas on a catering buffet, with 48 hours' notice and $30 delivery within 20 miles.`,
+    link: { text: 'order the enchiladas for pickup online', href: '/takeout-delivery' } },
+];
+
+const ld = [
+  serviceLd({ url: PAGE, name: "Enchiladas at Señor Tequila's", serviceType: 'Mexican restaurant', description: "Three enchilada plates in Germantown, MD: Enchiladas de Mole with grilled chicken, Enchiladas de Carnitas in green tomatillo salsa and the vegetarian Enchiladas de Espinaca." }),
+  crumbLd(CRUMBS),
+  faqLd(FAQ),
+];
+---
+<Base title="Enchiladas de Mole and More in Germantown, MD | Señor Tequila's" description="Three enchilada plates in Germantown, MD: mole poblano, carnitas in green tomatillo salsa, and spinach in squash blossom sauce. Ask for a taste of the mole." canonical="https://senortequilas.com/enchiladas" ogImage={HERO.src} shareImage={{ src: HERO.src, w: HERO.w, h: HERO.h }} route={PAGE}>
+<div class="kt">
+  <Kit />
+  <Header5 />
+
+  <section data-screen-label="Enchiladas hero" data-hero="split" class="kt-hero">
+    <div class="kt-hero-in">
+      <Crumbs items={CRUMBS} />
+      <div class="kt-hero-grid">
+        <div>
+          <div class="kt-eyebrow">Ask for a taste</div>
+          <h1 class="kt-h1">Enchiladas in Germantown, MD</h1>
+          <p class="kt-sub">Three plates, three sauces, and a free sample of the mole before you commit.</p>
+          <p class="kt-p">Señor Tequila's serves three enchilada plates at 20021 Century Blvd: Enchiladas de Mole, Enchiladas de Carnitas and the vegetarian Enchiladas de Espinaca. Each one is three enchiladas under its own sauce. We open at 3 PM on weekdays and 11 AM on weekends.</p>
+          <p class="kt-p">Most people order enchiladas by the filling. Order these by the sauce. It is what changes the most from one plate to the next, and it is the reason to pick one over another.</p>
+          <div class="kt-ctas">
+            <a href={business.reserveUrl} target="_blank" rel="noopener" class="kt-btn">Reserve a Table</a>
+            <a href={business.orderUrl} target="_blank" rel="noopener" class="kt-btn is-ghost">Order Pickup</a>
+          </div>
+          <p class="kt-trust"><b aria-hidden="true">★★★★★</b><span>{RATING} stars from {moreThan(business.reviews.total)} Google reviews.</span></p>
+        </div>
+        <figure class="kt-hero-photo">
+          <div class="kt-frame" style={`aspect-ratio: ${HERO.w} / ${HERO.h};`}>
+            <img src={HERO.src} srcset={photoSrcset(HERO)} sizes={HERO_SIZES.split} alt={HERO.alt} width={HERO.w} height={HERO.h} loading="eager" fetchpriority="high" decoding="async" style="object-position: 50% 40%;" />
+          </div>
+        </figure>
+      </div>
+    </div>
+  </section>
+  <section id="sauces" data-screen-label="Pick your sauce" class="kt-sec">
+    <div class="kt-wrap">
+      <h2 class="kt-h2">Pick your sauce</h2>
+      <div class="kt-table">
+        <table>
+          <thead><tr><th scope="col">Plate</th><th scope="col">Filling</th><th scope="col">Sauce</th><th scope="col">On top</th></tr></thead>
+          <tbody>
+            {PLATES.map((p) => <tr><th scope="row" style="white-space: normal;">{p.n}</th><td>{p.f}</td><td>{p.s}</td><td>{p.t}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+  <section id="mole" data-screen-label="Mole" data-band="cream" class="kt-sec">
+    <div class="kt-wrap">
+      <div class="kt-split">
+        <div>
+          <h2 class="kt-h2">Mole poblano: ask for a taste first</h2>
+          <p class="kt-p">Mole poblano is the dark sauce Puebla is known for, made from dried chiles, spices and a little chocolate. It is more rich than it is spicy.</p>
+          <p class="kt-p">If you have never had it, ask your server for a free taste of our mole before you order the Enchiladas de Mole. If it is not for you, nothing is lost. Two guests on the sauces:</p>
+          <div class="kt-reviews" style="grid-template-columns: minmax(0, 1fr);"><ReviewCard review={R_SAMPLES} /><ReviewCard review={R_MOLE} /></div>
+        </div>
+        <Photo id="pollosDivorciados" ratio="1 / 1" caption="Mole on one half of the Pollos Divorciados, flor de calabaza on the other." />
+      </div>
+    </div>
+  </section>
+  <section data-screen-label="Carnitas" class="kt-sec">
+    <div class="kt-wrap">
+      <div class="kt-split is-flip">
+        <div>
+          <h2 class="kt-h2">Green, bright and a little sharp: the carnitas</h2>
+          <p class="kt-p">The Enchiladas de Carnitas go the other way. They are filled with slow-cooked pork carnitas and covered in a green tomatillo salsa made in our kitchen, then finished with cheese and sour cream. If you like salsa verde on your tacos, this is the plate.</p>
+          <ReviewCard review={R_GREEN} />
+        </div>
+        <Photo id="enchiladasCarnitas" ratio="4 / 3" caption="Enchiladas de Carnitas." />
+      </div>
+    </div>
+  </section>
+  <section data-screen-label="Vegetarian" data-band="raise" class="kt-sec">
+    <div class="kt-wrap">
+      <div class="kt-split">
+        <div>
+          <h2 class="kt-h2">The vegetarian plate</h2>
+          <p class="kt-p">The Enchiladas de Espinaca are filled with spinach and cheese and covered in flor de calabaza sauce, made with squash blossoms, then topped with queso fresco and sour cream. They are marked vegetarian on the menu.</p>
+          <p class="kt-p">The <a href="/guides/vegetarian-mexican-food-germantown">vegetarian guide</a> lists every meatless plate for the rest of the table.</p>
+        </div>
+        <Photo id="enchiladasEspinaca" caption="Enchiladas de Espinaca, vegetarian." />
+      </div>
+    </div>
+  </section>
+  <section data-screen-label="Can't pick" class="kt-sec">
+    <div class="kt-wrap">
+      <h2 class="kt-h2">Can't pick between mole and flor de calabaza?</h2>
+          <p class="kt-p">Order the Pollos Divorciados. It is grilled chicken breast covered with half flor de calabaza sauce and half mole, accompanied by esquites, Mexican rice and homemade corn or flour tortillas.</p>
+    </div>
+  </section>
+  <section data-screen-label="Parties" data-band="raise" class="kt-sec">
+    <div class="kt-wrap">
+      <div class="kt-split">
+        <div>
+          <h2 class="kt-h2">Enchiladas for a party or an office</h2>
+          <p class="kt-p">Enchiladas are one of the buffet options for <a href="/private-parties">private parties</a> and catering, next to tacos, appetizers and fajitas. Private event quotes start at {PARTY_FROM} a person in one of four private rooms for groups from 12.</p>
+          <p class="kt-p">Catering needs 48 hours' notice, and delivery is $30 within 20 miles of Germantown. See <a href="/catering/cost">catering prices</a>.</p>
+        </div>
+        <Photo id="intlRoomParty" ratio="4 / 3" />
+      </div>
+    </div>
+  </section>
+  <section data-screen-label="Who's cooking" class="kt-sec">
+    <div class="kt-wrap">
+      <div class="kt-split is-flip">
+        <div>
+          <h2 class="kt-h2">Who's cooking</h2>
+          <p class="kt-p">Señor Tequila's is owned by brothers Roberto and Alex Rivas, family-owned since 2003 and in Germantown since 2015. Alex runs the kitchen and Roberto runs the room.</p>
+        </div>
+        <Photo id="tortillaGriddle" ratio="4 / 3" />
+      </div>
+    </div>
+  </section>
+  <section id="faq" data-screen-label="Enchiladas FAQ" data-band="raise" class="kt-sec">
+    <div class="kt-wrap">
+      <div class="kt-faq-grid">
+        <div class="kt-faq-head"><h2 class="kt-h2">Enchilada questions</h2></div>
+        <Faq items={FAQ} variant="rule" />
+      </div>
+    </div>
+  </section>
+  <section data-screen-label="Reserve" class="kt-cta">
+    <div class="kt-wrap">
+      <h2 class="kt-h2">Come eat</h2>
+      <p class="kt-p">{business.name}, {ADDRESS_LINE}, next to Topgolf. <a href={PHONE_HREF} class="kt-tel">{PHONE_PAREN}</a>. Free parking at the door.</p>
+      <div class="kt-ctas">
+        <a href={business.reserveUrl} target="_blank" rel="noopener" class="kt-btn">Reserve a Table</a>
+        <a href="/menu" class="kt-btn is-ghost">See the Menu</a>
+      </div>
+    </div>
+  </section>
+  <section data-screen-label="More from the restaurant" data-band="raise" class="kt-sec">
+    <div class="kt-wrap">
+      <div class="kt-eyebrow">More from the restaurant</div>
+      <ul class="kt-routes">
+        <li><a class="kt-route" href="/menu"><span class="kt-route-k">Every plate</span><span class="kt-route-t">The Menu</span><span class="kt-route-go">See the menu</span></a></li>
+        <li><a class="kt-route" href="/fajitas-molcajetes"><span class="kt-route-k">Sizzling skillets</span><span class="kt-route-t">Fajitas &amp; Molcajetes</span><span class="kt-route-go">See the plates</span></a></li>
+        <li><a class="kt-route" href="/mexican-seafood-germantown-md"><span class="kt-route-k">Shrimp, ceviche, salmon</span><span class="kt-route-t">Mexican Seafood</span><span class="kt-route-go">See the seafood</span></a></li>
+        <li><a class="kt-route" href="/takeout-delivery"><span class="kt-route-k">Pickup and delivery</span><span class="kt-route-t">Takeout</span><span class="kt-route-go">Order ahead</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  {ld.map((x) => <script type="application/ld+json" set:html={JSON.stringify(x)} />)}
+
+  <Footer2 />
+</div>
+</Base>

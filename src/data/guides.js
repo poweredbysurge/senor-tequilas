@@ -9,6 +9,9 @@ import { HOURS_NOV16, MAPS_URL } from '../lib/kit.js';
 const MENU_ITEM_ID = business.siteUrl + '/birria-ramen#menuitem';   // defined on /birria-ramen, never redefined
 const RESTAURANT_ID = business.siteUrl + '/#restaurant';
 
+// the author's portrait, for the "About this guide" section of a guide Roberto signs
+const ROBERTO_PORTRAIT = { src: '/images/site/brother-ricardo.webp', w: 920, h: 1446, ratio: '4 / 5', pos: '50% 30%', max: 320, alt: "Roberto Rivas, co-owner of Señor Tequila's, arms crossed outside the restaurant", caption: 'Roberto H. Rivas, co-owner.' };
+
 export const GUIDES = {
   'what-is-birria-ramen': {
     hero: {
@@ -158,6 +161,52 @@ export const GUIDES = {
     schema: { about: { '@id': RESTAURANT_ID } },
     cta: [{ label: 'See Game Day', href: '/game-day' }, { label: 'Get Directions', href: MAPS_URL, external: true }],
     // the schedule table repeats the weekly hours
+    facts: { street: '20021 Century Blvd', phone: '301-569-4574', hours: HOURS_NOV16 },
+  },
+  // ---- 23 December: two guides signed by Roberto, DESIGN-DEBT.md entry 195
+  'happy-hour-gaithersburg-md': {
+    blueprint: true,
+    hero: {
+      src: '/images/site/happy-hour-spread.jpg', w: 1400, h: 933,
+      alt: 'Happy hour food seen from above: tacos, mini nachos, a sope, chips and queso, esquites and platanitos',
+    },
+    sections: {
+      'What two people spend': [
+        { src: '/images/dishes/tacos-al-pastor.jpg', w: 1600, h: 1266, ratio: '4 / 3', srcset: '/images/dishes/tacos-al-pastor-800.webp 800w, /images/dishes/tacos-al-pastor.jpg 1600w', alt: 'Tacos al pastor with onion, cilantro, cucumber, radish and three salsas on a white plate', caption: 'Tacos al Pastor, $7 at happy hour.' },
+      ],
+      "After 6: what's on each night": [
+        { src: '/images/dishes/flautitas-appetizer.jpg', w: 1600, h: 1067, alt: 'Crispy flautitas stacked on a plate with two cups of dipping sauce', caption: 'Flautitas, $7 at happy hour.' },
+      ],
+      'About this guide': [ROBERTO_PORTRAIT],
+    },
+    schema: { about: { '@id': RESTAURANT_ID } },
+    cta: [{ label: 'See Happy Hour', href: '/happy-hour' }, { label: 'Get Directions', href: MAPS_URL, external: true }],
+    facts: { street: '20021 Century Blvd', phone: '301-569-4574', hours: HOURS_NOV16 },
+  },
+  'things-to-do-germantown-md': {
+    blueprint: true,
+    hero: {
+      src: '/images/site/exterior-dusk.webp', w: 1058, h: 595,
+      srcset: '/images/site/exterior-dusk-800.webp 800w, /images/site/exterior-dusk.webp 1058w',
+      alt: "The front of Señor Tequila's at dusk: the lit green sign over the entrance, mariachi statues by the door and string lights over the patio",
+    },
+    sections: {
+      'Topgolf, on Century Boulevard': [
+        { src: '/images/site/watch-party-crowd.jpg', w: 900, h: 1600, ratio: '4 / 3', pos: '50% 66%', alt: "Fans cheering with a replica trophy at a watch party in the bar area at Señor Tequila's", caption: "A watch party in the bar area at Señor Tequila's, next to Topgolf." },
+      ],
+      'A show at BlackRock Center for the Arts': [
+        { src: '/images/dishes/tacos-margaritas.jpg', w: 1600, h: 1200, alt: "Tacos and margaritas on a hand-painted table at Señor Tequila's", caption: 'Dinner before the show.' },
+      ],
+      'Games at the Maryland SoccerPlex': [
+        { src: '/images/site/kids-booth.jpg', w: 1100, h: 1410, ratio: '4 / 3', pos: '50% 72%', srcset: '/images/site/kids-booth-800.webp 800w, /images/site/kids-booth.jpg 1100w', alt: "Two kids sharing quesadillas, fries and a cheeseburger in a painted booth at Señor Tequila's", caption: "The kids' menu, Pa' los Niños." },
+      ],
+      "What's on at Señor Tequila's each night": [
+        { src: '/images/site/mariachi-group-2026.jpg', w: 1350, h: 1800, ratio: '4 / 3', pos: '50% 62%', srcset: '/images/site/mariachi-group-2026-800.webp 800w, /images/site/mariachi-group-2026.jpg 1350w', alt: "The mariachi in red and white at Señor Tequila's in Germantown", caption: 'Sunday mariachi, 6:30 PM to 9:30 PM.' },
+      ],
+      'About this guide': [ROBERTO_PORTRAIT],
+    },
+    schema: { about: { '@id': RESTAURANT_ID } },
+    cta: [{ label: 'Reserve a Table', href: business.reserveUrl, external: true }, { label: 'Get Directions', href: MAPS_URL, external: true }],
     facts: { street: '20021 Century Blvd', phone: '301-569-4574', hours: HOURS_NOV16 },
   },
 };

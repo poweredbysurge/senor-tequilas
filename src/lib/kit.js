@@ -6,6 +6,7 @@
 // See DESIGN-DEBT.md entry 166.
 import business from '../data/business.json';
 import reviews from '../data/reviews.json';
+import QUOTE from '../data/quote.json';
 import { roundedTotal } from './reviews.js';
 import { RESTAURANT_ID } from './authored.js';
 
@@ -49,6 +50,17 @@ export const PHOTOS = {
   mariachiFlag: { src: '/images/site/mariachi-trio-flag.webp', w: 1200, h: 1600, s: true, alt: 'A mariachi trio in Mexico jerseys playing under a Mexican flag in the bar' },
   tacosOverhead: { src: '/images/site/tacos-overhead-margarita.webp', w: 1024, h: 1536, s: true, alt: 'Plates of tacos with salsas and a big red margarita on a painted table, seen from above' },
   intlRoomParty: { src: '/images/site/international-room-airplane-delivery.webp', w: 1600, h: 1069, s: true, alt: 'Staff celebrating with a family table in the International Room' },
+  // the dish pages and town pages of 23 December (entry 195), photos already in the repo
+  enchiladasMole: { src: '/images/dishes/enchiladas-de-mole.jpg', w: 1600, h: 1157, s: true, alt: 'Three chicken enchiladas under dark mole poblano with sesame seeds and sour cream' },
+  enchiladasCarnitas: { src: '/images/site/dish-enchiladas-de-carnitas-lg.webp', w: 1254, h: 1254, alt: 'Enchiladas de Carnitas in green tomatillo salsa with sour cream, with Mexican rice and black beans on the side' },
+  enchiladasEspinaca: { src: '/images/dishes/enchiladas-de-espinaca.jpg', w: 1600, h: 849, s: true, alt: 'Spinach and cheese enchiladas in yellow squash blossom sauce with queso fresco and crema' },
+  pollosDivorciados: { src: '/images/site/dish-pollos-divorciados-lg.webp', w: 1254, h: 1254, alt: 'Grilled chicken covered half in yellow flor de calabaza sauce and half in dark mole with sesame seeds' },
+  tacosCosta: { src: '/images/dishes/tacos-de-camaron.jpg', w: 1568, h: 705, alt: 'Tacos de la Costa, three crispy shrimp tacos with pico de gallo, coleslaw and cotija' },
+  ceviche: { src: '/images/dishes/ceviche.jpg', w: 1600, h: 1067, alt: 'Ceviche topped with sliced avocado and microgreens on a bed of lettuce' },
+  fridasSalmon: { src: '/images/dishes/fridas-salmon.jpg', w: 1556, h: 1151, s: true, alt: 'Grilled salmon in yellow flor de calabaza sauce with white rice, grilled lemon and squash' },
+  fajitaCamarones: { src: '/images/dishes/fajita-de-camarones.jpg', w: 1600, h: 862, alt: 'Shrimp fajitas on a hot skillet with guacamole and sour cream on the side' },
+  happyHourGroup: { src: '/images/site/happy-hour-group.webp', w: 960, h: 1200, alt: 'Three guests toasting with margaritas and beer over a table of happy hour plates' },
+  cateringSpread: { src: '/images/site/catering-hero.jpg', w: 1672, h: 941, alt: 'A taco catering table: rows of tacos on wooden boards, bowls of salsa, radish and lime, and trays of carne asada, al pastor and chicken behind' },
   cincoTacos: { src: '/images/dishes/tacos-cinco-mamalones.jpg', w: 1579, h: 1201, s: true, alt: 'Five street tacos with different fillings around three salsas, with cucumber, radish and lime' },
 };
 export const photoSrcset = (p) => (p.s ? `${p.src.replace(/\.(jpg|webp)$/, '-800.webp')} 800w, ${p.src} ${p.w}w` : undefined);
@@ -108,3 +120,10 @@ export const HOURS_NOV16 = [
   { days: ['Saturday'], opens: '11:00', closes: '01:00' },
   { days: ['Sunday'], opens: '11:00', closes: '22:00' },
 ];
+
+// Party and catering prices in prose, read from quote.json so a page cannot drift from the quote.
+const perPerson = ([, low, high]) => `$${low} to $${high}`;
+export const TACO_PRICE = perPerson(QUOTE.entree.taco);
+export const FAJITA_PRICE = perPerson(QUOTE.entree.fajita);
+// the lowest entrée a party can pick on the quote, the way /holiday-parties words it
+export const PARTY_FROM = '$' + Math.min(...Object.values(QUOTE.entree).map((e) => e[1]).filter(Boolean));

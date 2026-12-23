@@ -1,0 +1,161 @@
+---
+import Base from '../layouts/Base.astro';
+import Header5 from '../components/Header5.astro';
+import Footer2 from '../components/Footer2.astro';
+import Faq from '../components/seasonal/Faq.astro';
+import Kit from '../components/kit/Kit.astro';
+import Crumbs from '../components/kit/Crumbs.astro';
+import Photo from '../components/kit/Photo.astro';
+import ReviewCard from '../components/kit/ReviewCard.astro';
+import business from '../data/business.json';
+import { PHONE_HREF, assertFacts, faqLd } from '../lib/authored.js';
+import { PHOTOS, photoSrcset, HERO_SIZES, moreThan, RATING, MAPS_URL, ADDRESS_LINE, PHONE_PAREN, HOURS_NOV16, TACO_PRICE, FAJITA_PRICE, PARTY_FROM, reviewExcerpt, crumbLd, serviceLd } from '../lib/kit.js';
+
+/*
+  /mexican-restaurant-urbana-md, a city page (PAGE-TEMPLATES 4.2).
+  Copy: the client approval doc "Dec 16, 2026 to Jan 15, 2027 | New Pages for Approval, Batch 2",
+  round 2 (Roberto's edits plus our proofread, 23 December 2026). Party and catering prices come
+  from quote.json, not the doc, which still had the October numbers. See DESIGN-DEBT.md entry 195.
+  NO PHOTOGRAPH ON THIS PAGE WAS TAKEN IN URBANA, and none is captioned as if it were.
+*/
+const PAGE = '/mexican-restaurant-urbana-md';
+assertFacts(PAGE, { street: '20021 Century Blvd', phone: '301-569-4574', hours: HOURS_NOV16 });
+
+const CRUMBS = [{ name: 'Home', href: '/' }, { name: 'Near Urbana', href: PAGE }];
+const HERO = PHOTOS.kidsMeal;
+const R_NEAR = reviewExcerpt('Neno A', 'Love having this place close to my area since I live near Urbana.');
+const R_GRANDMA = reviewExcerpt('Erick Cruz', 'the food was delicious, the atmosphere was lovely, and at the end, along with the desserts, everyone sang "Happy Birthday."');
+
+const FAQ = [
+  { q: "How far is Señor Tequila's from Urbana?",
+    a: `Señor Tequila's is about ten miles from Urbana, south on I-270 from the MD 80 interchange to Germantown, then Century Boulevard to the building next to Topgolf. Parking is free at the door and on all sides of the building, so a family can unload the car right at the entrance.` },
+  { q: "Do you cater in Urbana?",
+    a: `Yes, Urbana is inside Señor Tequila's 20-mile catering range, with the taco bar at ${TACO_PRICE} a person, a $30 delivery fee and no minimum headcount. We need 48 hours' notice, and standard service is drop, set up and go, with serving staff available if you want them.` },
+  { q: "Is it good for a kids' team dinner?",
+    a: `Yes, families are welcome in the dining rooms at Señor Tequila's every night, and every kids' meal on the Pa' los Niños menu is $8. Reserve online for up to twelve, and for a bigger team call ${PHONE_PAREN} or book one of four private rooms for groups from 12.`,
+    link: { text: "Pa' los Niños menu", href: '/family-friendly' } },
+  { q: "Are you open for lunch on weekends?",
+    a: `Yes, Señor Tequila's opens at 11 AM on Saturday and Sunday with the full menu, so lunch after a morning game is easy. On weekdays the doors open at 3 PM, and the kitchen serves anyone seated before closing time every night of the week.` },
+];
+
+const ld = [
+  serviceLd({ url: PAGE, name: "Mexican restaurant near Urbana, MD: Señor Tequila's", serviceType: 'Mexican restaurant', description: "A family-owned Mexican restaurant in Germantown, about ten miles south of Urbana on I-270, with a kids' menu, Sunday mariachi, private rooms and catering delivered to Urbana.", areaServed: ['Urbana, MD', 'Germantown, MD'] }),
+  crumbLd(CRUMBS),
+  faqLd(FAQ),
+];
+---
+<Base title="Mexican Restaurant near Urbana, MD | Señor Tequila's" description="A Mexican restaurant about ten miles down I-270 from Urbana: eight-hour birria, a kids' menu, Sunday mariachi and free parking in Germantown. Reserve a table." canonical="https://senortequilas.com/mexican-restaurant-urbana-md" ogImage={HERO.src} shareImage={{ src: HERO.src, w: HERO.w, h: HERO.h }} route={PAGE}>
+<div class="kt">
+  <Kit />
+  <Header5 />
+
+  <section data-screen-label="Urbana hero" data-hero="split" class="kt-hero">
+    <div class="kt-hero-in">
+      <Crumbs items={CRUMBS} />
+      <div class="kt-hero-grid">
+        <div>
+          <div class="kt-eyebrow">Kids welcome</div>
+          <h1 class="kt-h1">Mexican Restaurant near Urbana, MD: Ten Miles Down 270</h1>
+          <p class="kt-sub">Kids' meals for $8, Sunday mariachi starting at 6:30 PM, and a table for up to twelve that you can book online.</p>
+          <p class="kt-p">Señor Tequila's is a family-owned Mexican restaurant at 20021 Century Blvd in Germantown, about ten miles south of Urbana on I-270, next to Topgolf. Saturday and Sunday we open at 11 AM, and parking is free at the door.</p>
+          <p class="kt-p">Urbana grew from 9,175 people in 2010 to 13,304 in 2020, and most of the new residents are families. That means a lot of family dinners, team dinners and birthdays, and only a short list of places can seat all of you at once without a fuss.</p>
+          <div class="kt-ctas">
+            <a href={business.reserveUrl} target="_blank" rel="noopener" class="kt-btn">Reserve a Table</a>
+            <a href="/family-friendly" class="kt-btn is-ghost">See the Kids' Menu</a>
+          </div>
+          <p class="kt-trust"><b aria-hidden="true">★★★★★</b><span>{RATING} stars from {moreThan(business.reviews.total)} Google reviews. Family-owned since 2003, in Germantown since 2015.</span></p>
+        </div>
+        <figure class="kt-hero-photo">
+          <div class="kt-frame" style={`aspect-ratio: ${HERO.w} / ${HERO.h};`}>
+            <img src={HERO.src} srcset={photoSrcset(HERO)} sizes={HERO_SIZES.split} alt={HERO.alt} width={HERO.w} height={HERO.h} loading="eager" fetchpriority="high" decoding="async" style="object-position: 50% 45%;" />
+          </div>
+        </figure>
+      </div>
+    </div>
+  </section>
+  <section data-screen-label="Family dinner" class="kt-sec">
+    <div class="kt-wrap">
+      <div class="kt-split">
+        <div>
+          <h2 class="kt-h2">A dinner the whole family will eat</h2>
+          <p class="kt-p">Families are welcome in the dining rooms. The Mexican Room seats 112, the International Room seats 96 and the Indoor Patio seats 48. We have plenty of high chairs and booster seats, and changing stations in both restrooms.</p>
+          <p class="kt-p"><a href="/family-friendly">Pa' los Niños, the kids' menu</a>, has multiple options, such as a cheeseburger, chicken nuggets, a chicken quesadilla or mac and cheese. Each is $8 and comes with rice and beans or fries.</p>
+          <p class="kt-p">For the adults, the Mazatlán Fajita brings steak, chicken and shrimp on one skillet. The <a href="/birria-tacos">Quesabirria Tacos</a> are made with our secret birria recipe, which takes eight hours, and are served with consommé for dipping.</p>
+        </div>
+        <Photo id="mexicanRoom" ratio="4 / 3" caption="The Mexican Room seats 112." />
+      </div>
+      <p class="kt-p">People from Urbana already make the trip. A regular wrote:</p>
+      <div style="margin-top: 22px; max-width: 620px;"><ReviewCard review={R_NEAR} /></div>
+    </div>
+  </section>
+  <section data-screen-label="Birthdays and mariachi" data-band="cream" class="kt-sec">
+    <div class="kt-wrap">
+      <div class="kt-split is-flip">
+        <div>
+          <h2 class="kt-h2">Birthdays and Sunday mariachi</h2>
+          <p class="kt-p">Live mariachi plays in the dining room every Sunday, 6:30 PM to 9:30 PM. Tell your server it is a birthday and the staff will celebrate with you at the table. One family wrote after their grandmother's birthday:</p>
+          <ReviewCard review={R_GRANDMA} />
+          <p class="kt-p">For a bigger party, four <a href="/private-parties">private rooms</a> take groups from 12, and private event quotes start at {PARTY_FROM} a person.</p>
+        </div>
+        <Photo id="birthdayTable" ratio="4 / 3" />
+      </div>
+    </div>
+  </section>
+  <section data-screen-label="Catering" class="kt-sec">
+    <div class="kt-wrap">
+      <div class="kt-split">
+        <div>
+          <h2 class="kt-h2">Catering to Urbana</h2>
+          <p class="kt-p">Urbana is inside our 20-mile catering range. The taco bar is {TACO_PRICE} a person and the fajita buffet {FAJITA_PRICE}, with no minimum headcount. Delivery is $30 and we need 48 hours' notice.</p>
+          <p class="kt-p">Standard service is drop, set up and go, and serving staff can be added. See <a href="/catering/cost">catering prices</a> with the math shown.</p>
+        </div>
+        <Photo id="cateringSpread" ratio="4 / 3" />
+      </div>
+    </div>
+  </section>
+  <section data-screen-label="Who's behind it" data-band="raise" class="kt-sec">
+    <div class="kt-wrap">
+      <div class="kt-split is-flip">
+        <div>
+          <h2 class="kt-h2">Who's behind it</h2>
+          <p class="kt-p">Señor Tequila's is owned by brothers Roberto and Alex Rivas, family-owned since 2003 and in Germantown since 2015. Alex runs the kitchen and Roberto runs the room. One location only.</p>
+        </div>
+        <Photo id="alex" ratio="4 / 3" />
+      </div>
+    </div>
+  </section>
+  <section id="faq" data-screen-label="Urbana FAQ" class="kt-sec">
+    <div class="kt-wrap">
+      <div class="kt-faq-grid">
+        <div class="kt-faq-head"><h2 class="kt-h2">Urbana questions</h2></div>
+        <Faq items={FAQ} variant="rule" />
+      </div>
+    </div>
+  </section>
+  <section data-screen-label="Reserve" class="kt-cta">
+    <div class="kt-wrap">
+      <h2 class="kt-h2">Come eat</h2>
+      <p class="kt-p">{business.name}, {ADDRESS_LINE}. <a href={PHONE_HREF} class="kt-tel">{PHONE_PAREN}</a>.</p>
+      <div class="kt-ctas">
+        <a href={business.reserveUrl} target="_blank" rel="noopener" class="kt-btn">Reserve a Table</a>
+        <a href={MAPS_URL} target="_blank" rel="noopener" class="kt-btn is-ghost">Get Directions</a>
+      </div>
+    </div>
+  </section>
+  <section data-screen-label="More from the restaurant" data-band="raise" class="kt-sec">
+    <div class="kt-wrap">
+      <div class="kt-eyebrow">More from the restaurant</div>
+      <ul class="kt-routes">
+        <li><a class="kt-route" href="/mexican-restaurant-frederick-md"><span class="kt-route-k">Farther up 270</span><span class="kt-route-t">Near Frederick</span><span class="kt-route-go">See the page</span></a></li>
+        <li><a class="kt-route" href="/family-friendly"><span class="kt-route-k">Kids' meals, $8</span><span class="kt-route-t">Family-Friendly</span><span class="kt-route-go">See the page</span></a></li>
+        <li><a class="kt-route" href="/private-parties"><span class="kt-route-k">Groups from 12</span><span class="kt-route-t">Private Rooms</span><span class="kt-route-go">See the rooms</span></a></li>
+        <li><a class="kt-route" href="/catering/cost"><span class="kt-route-k">Delivered to Urbana</span><span class="kt-route-t">Catering Cost</span><span class="kt-route-go">See the prices</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  {ld.map((x) => <script type="application/ld+json" set:html={JSON.stringify(x)} />)}
+
+  <Footer2 />
+</div>
+</Base>

@@ -1,0 +1,166 @@
+---
+import Base from '../layouts/Base.astro';
+import Header5 from '../components/Header5.astro';
+import Footer2 from '../components/Footer2.astro';
+import Faq from '../components/seasonal/Faq.astro';
+import Kit from '../components/kit/Kit.astro';
+import Crumbs from '../components/kit/Crumbs.astro';
+import Photo from '../components/kit/Photo.astro';
+import ReviewCard from '../components/kit/ReviewCard.astro';
+import business from '../data/business.json';
+import { PHONE_HREF, assertFacts, faqLd } from '../lib/authored.js';
+import { PHOTOS, photoSrcset, HERO_SIZES, moreThan, RATING, MAPS_URL, ADDRESS_LINE, PHONE_PAREN, HOURS_NOV16, TACO_PRICE, FAJITA_PRICE, PARTY_FROM, reviewExcerpt, crumbLd, serviceLd } from '../lib/kit.js';
+
+/*
+  /mexican-restaurant-boyds-md, a city page (PAGE-TEMPLATES 4.2).
+  Copy: the client approval doc "Dec 16, 2026 to Jan 15, 2027 | New Pages for Approval, Batch 2",
+  round 2 (Roberto's edits plus our proofread, 23 December 2026). Party and catering prices come
+  from quote.json, not the doc, which still had the October numbers. See DESIGN-DEBT.md entry 195.
+  NO PHOTOGRAPH ON THIS PAGE WAS TAKEN IN BOYDS, and none is captioned as if it were.
+*/
+const PAGE = '/mexican-restaurant-boyds-md';
+assertFacts(PAGE, { street: '20021 Century Blvd', phone: '301-569-4574', hours: HOURS_NOV16 });
+
+const CRUMBS = [{ name: 'Home', href: '/' }, { name: 'Near Boyds', href: PAGE }];
+const HERO = PHOTOS.mariachiGroup;
+const R_MARIACHI = reviewExcerpt('Madison Wright', 'The mariachi band is always so fun for birthdays.');
+
+const ORDER = [
+  ['Quesabirria Tacos', 'Three double-stacked corn tortillas, birria braised for eight hours, and consommé for dipping.'],
+  ['Birria Ramen', '<a href="/birria-ramen">The same birria</a> over noodles.'],
+  ['A fajita skillet', 'One hot skillet for the table.'],
+  ['For a vegetarian', 'The Garden Burrito or the <a href="/enchiladas">Enchiladas de Espinaca</a>. The <a href="/guides/vegetarian-mexican-food-germantown">vegetarian guide</a> has the full list.'],
+];
+
+const FAQ = [
+  { q: "How far is Señor Tequila's from Black Hill Regional Park?",
+    a: `Señor Tequila's is a short drive east of Black Hill Regional Park, in Germantown at 20021 Century Blvd, the building next to Topgolf near I-270. Parking is free at the door and on all sides of the building, so you can come straight from the park without hunting for a spot.` },
+  { q: "Can we come straight from the park or the lake?",
+    a: `Yes, families are welcome in the dining rooms at Señor Tequila's every night, and the bar area is first come, first served, so a group can walk in after a day outside. On Saturday and Sunday the doors open at 11 AM, and Sunday dinner runs until 10 PM.` },
+  { q: "Do you cater in Boyds?",
+    a: `Yes, Boyds is inside Señor Tequila's 20-mile catering range from Germantown, with the taco bar at ${TACO_PRICE} a person and the fajita buffet at ${FAJITA_PRICE}. Delivery is $30, we need 48 hours' notice, and there is no minimum headcount, so a small family party qualifies too.` },
+  { q: "Is there live music?",
+    a: `Yes, mariachi plays through the restaurant at Señor Tequila's in Germantown every Sunday from 6:30 PM to 9:30 PM. Thursday is karaoke with DJ Willy from 7:30 PM, and on Friday and Saturday a DJ plays in the bar area from 9 PM to 1 AM.`,
+    link: { text: 'karaoke with DJ Willy', href: '/karaoke' } },
+];
+
+const ld = [
+  serviceLd({ url: PAGE, name: "Mexican restaurant near Boyds, MD: Señor Tequila's", serviceType: 'Mexican restaurant', description: "A family-owned Mexican restaurant in Germantown, a short drive east of Boyds and Black Hill Regional Park, with a full dinner menu, a bar, Sunday mariachi and catering delivered to Boyds.", areaServed: ['Boyds, MD', 'Germantown, MD'] }),
+  crumbLd(CRUMBS),
+  faqLd(FAQ),
+];
+---
+<Base title="Mexican Restaurant near Boyds, MD | Señor Tequila's" description="Mexican food a short drive from Boyds, Black Hill Regional Park and Little Seneca Lake: eight-hour birria, margaritas and free parking in Germantown. Reserve." canonical="https://senortequilas.com/mexican-restaurant-boyds-md" ogImage={HERO.src} shareImage={{ src: HERO.src, w: HERO.w, h: HERO.h }} route={PAGE}>
+<div class="kt">
+  <Kit />
+  <Header5 />
+
+  <section data-screen-label="Boyds hero" data-hero="split" class="kt-hero">
+    <div class="kt-hero-in">
+      <Crumbs items={CRUMBS} />
+      <div class="kt-hero-grid">
+        <div>
+          <div class="kt-eyebrow">Next to Topgolf</div>
+          <h1 class="kt-h1">Mexican Restaurant near Boyds, MD: Dinner After Black Hill</h1>
+          <p class="kt-sub">Go from the trail or the lake straight to a booth: eight-hour birria, a cold margarita and no cooking tonight.</p>
+          <p class="kt-p">Señor Tequila's is a family-owned Mexican restaurant at 20021 Century Blvd in Germantown, a short drive east of Boyds. We open at 3 PM on weekdays and 11 AM on weekends, with free parking at the door.</p>
+          <p class="kt-p">Boyds is where a lot of the county comes to get outside: Black Hill Regional Park, Little Seneca Lake and Seneca Creek State Park are all here. After a day on the water or the trails, the last thing anyone wants is to cook. We are a short drive away, with a full dinner menu and a bar.</p>
+          <div class="kt-ctas">
+            <a href={business.reserveUrl} target="_blank" rel="noopener" class="kt-btn">Reserve a Table</a>
+            <a href={MAPS_URL} target="_blank" rel="noopener" class="kt-btn is-ghost">Get Directions</a>
+          </div>
+          <p class="kt-trust"><b aria-hidden="true">★★★★★</b><span>{RATING} stars from {moreThan(business.reviews.total)} Google reviews. Family-owned since 2003, in Germantown since 2015.</span></p>
+        </div>
+        <figure class="kt-hero-photo">
+          <div class="kt-frame" style={`aspect-ratio: ${HERO.w} / ${HERO.h};`}>
+            <img src={HERO.src} srcset={photoSrcset(HERO)} sizes={HERO_SIZES.split} alt={HERO.alt} width={HERO.w} height={HERO.h} loading="eager" fetchpriority="high" decoding="async" style="object-position: 50% 60%;" />
+          </div>
+        </figure>
+      </div>
+    </div>
+  </section>
+  <section data-screen-label="After the park" class="kt-sec">
+    <div class="kt-wrap">
+      <div class="kt-split">
+        <div>
+          <h2 class="kt-h2">After the park</h2>
+          <p class="kt-p">Bring the whole group. Saturday and Sunday we open at 11 AM, so lunch after a morning at the lake works, and Sunday dinner runs until 10 PM. Weekdays the doors open at 3 PM, and <a href="/happy-hour">happy hour</a> runs Monday to Friday, 3 to 6, in the entire restaurant, with a $7 house margarita.</p>
+          <p class="kt-p">Here is what to order when you are hungry:</p>
+        </div>
+        <Photo id="tacosOverhead" ratio="4 / 3" />
+      </div>
+      <dl class="kt-facts">
+        {ORDER.map(([k, v]) => <div class="kt-fact"><dt>{k}</dt><dd set:html={v} /></div>)}
+      </dl>
+    </div>
+  </section>
+  <section data-screen-label="Sunday mariachi" data-band="cream" class="kt-sec">
+    <div class="kt-wrap">
+      <div class="kt-split is-flip">
+        <div>
+          <h2 class="kt-h2">Sunday nights with the mariachi</h2>
+          <p class="kt-p">Live mariachi plays through the restaurant every Sunday, 6:30 PM to 9:30 PM, and NFL games are on in the <a href="/bar">bar area</a> during the season. A guest who came for a last-minute birthday wrote:</p>
+          <ReviewCard review={R_MARIACHI} />
+        </div>
+        <Photo id="mariachiFlag" ratio="4 / 3" />
+      </div>
+    </div>
+  </section>
+  <section data-screen-label="Parties and catering" class="kt-sec">
+    <div class="kt-wrap">
+      <div class="kt-split">
+        <div>
+          <h2 class="kt-h2">Parties and catering from Boyds</h2>
+          <p class="kt-p">Four <a href="/private-parties">private rooms</a> take groups from 12, and private event quotes start at {PARTY_FROM} a person.</p>
+          <p class="kt-p">Boyds is inside our 20-mile catering range: the taco bar is {TACO_PRICE} a person, the fajita buffet is {FAJITA_PRICE}, delivery is $30 and we need 48 hours' notice. See <a href="/catering/cost">catering prices</a>.</p>
+        </div>
+        <Photo id="platters" ratio="4 / 3" />
+      </div>
+    </div>
+  </section>
+  <section data-screen-label="Who's behind it" data-band="raise" class="kt-sec">
+    <div class="kt-wrap">
+      <div class="kt-split is-flip">
+        <div>
+          <h2 class="kt-h2">Who's behind it</h2>
+          <p class="kt-p">Señor Tequila's is owned by brothers Roberto and Alex Rivas, family-owned since 2003 and in Germantown since 2015. Alex runs the kitchen and Roberto runs the room. One location only.</p>
+        </div>
+        <Photo id="tortillaGriddle" ratio="4 / 3" />
+      </div>
+    </div>
+  </section>
+  <section id="faq" data-screen-label="Boyds FAQ" class="kt-sec">
+    <div class="kt-wrap">
+      <div class="kt-faq-grid">
+        <div class="kt-faq-head"><h2 class="kt-h2">Boyds questions</h2></div>
+        <Faq items={FAQ} variant="rule" />
+      </div>
+    </div>
+  </section>
+  <section data-screen-label="Reserve" class="kt-cta">
+    <div class="kt-wrap">
+      <h2 class="kt-h2">Come eat</h2>
+      <p class="kt-p">{business.name}, {ADDRESS_LINE}. <a href={PHONE_HREF} class="kt-tel">{PHONE_PAREN}</a>.</p>
+      <div class="kt-ctas">
+        <a href={business.reserveUrl} target="_blank" rel="noopener" class="kt-btn">Reserve a Table</a>
+        <a href={MAPS_URL} target="_blank" rel="noopener" class="kt-btn is-ghost">Get Directions</a>
+      </div>
+    </div>
+  </section>
+  <section data-screen-label="More from the restaurant" data-band="raise" class="kt-sec">
+    <div class="kt-wrap">
+      <div class="kt-eyebrow">More from the restaurant</div>
+      <ul class="kt-routes">
+        <li><a class="kt-route" href="/mexican-restaurant-clarksburg-md"><span class="kt-route-k">Ten minutes up 270</span><span class="kt-route-t">Near Clarksburg</span><span class="kt-route-go">See the page</span></a></li>
+        <li><a class="kt-route" href="/birria-ramen"><span class="kt-route-k">Birria over noodles</span><span class="kt-route-t">Birria Ramen</span><span class="kt-route-go">See the ramen</span></a></li>
+        <li><a class="kt-route" href="/happy-hour"><span class="kt-route-k">Weekdays, 3 to 6</span><span class="kt-route-t">Happy Hour</span><span class="kt-route-go">See the deals</span></a></li>
+        <li><a class="kt-route" href="/guides/vegetarian-mexican-food-germantown"><span class="kt-route-k">Guide</span><span class="kt-route-t">Vegetarian Guide</span><span class="kt-route-go">Read the guide</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  {ld.map((x) => <script type="application/ld+json" set:html={JSON.stringify(x)} />)}
+
+  <Footer2 />
+</div>
+</Base>

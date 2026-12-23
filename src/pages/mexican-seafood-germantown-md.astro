@@ -1,0 +1,196 @@
+---
+import Base from '../layouts/Base.astro';
+import Header5 from '../components/Header5.astro';
+import Footer2 from '../components/Footer2.astro';
+import Faq from '../components/seasonal/Faq.astro';
+import Kit from '../components/kit/Kit.astro';
+import Crumbs from '../components/kit/Crumbs.astro';
+import Photo from '../components/kit/Photo.astro';
+import ReviewCard from '../components/kit/ReviewCard.astro';
+import business from '../data/business.json';
+import { PHONE_HREF, assertFacts, faqLd } from '../lib/authored.js';
+import { PHOTOS, photoSrcset, HERO_SIZES, moreThan, RATING, ADDRESS_LINE, PHONE_PAREN, HOURS_NOV16, reviewExcerpt, crumbLd, serviceLd } from '../lib/kit.js';
+
+/*
+  /mexican-seafood-germantown-md, a menu-section page (PAGE-TEMPLATES 4.1), live before Lent 2027 (February 10).
+  Copy: the client approval doc "Dec 16, 2026 to Jan 15, 2027 | New Pages for Approval, Batch 2",
+  round 2 (Roberto's edits plus our proofread, 23 December 2026). See DESIGN-DEBT.md entry 195.
+*/
+const PAGE = '/mexican-seafood-germantown-md';
+assertFacts(PAGE, { street: '20021 Century Blvd', phone: '301-569-4574', hours: HOURS_NOV16 });
+
+const CRUMBS = [{ name: 'Home', href: '/' }, { name: 'Mexican Seafood', href: PAGE }];
+const HERO = PHOTOS.tacosCosta;
+const R_TACOS = reviewExcerpt('Rae Green', 'The food was great (I got the shrimp tacos) and the vibe and service was as well.');
+const R_CEVICHE = reviewExcerpt('Emily Jones', 'My ceviche tasted super fresh and the drinks were on point!');
+const R_FAJITA = reviewExcerpt('Dee Williams', 'Very generous portions resulting in leftovers for both my husband and I.');
+
+const MARISCOS = [
+  ['Tacos de la Costa', 'Three double-stacked corn tortillas filled with crispy shrimp, topped with pico de gallo, coleslaw, chipotle ranch and cotija cheese.'],
+  ['Daily Ceviche', 'It changes, so ask your server what is in it today.'],
+  ["Frida's Salmon", 'An 8-ounce grilled salmon with zucchini, yellow squash, carrots and lemon, topped with flor de calabaza sauce and served with white rice.'],
+];
+const SHRIMP = [
+  ['Tradicional Fajita', 'Pick shrimp as your meat. It arrives on a hot skillet with peppers, onions, tomatoes, cilantro and lime.'],
+  ['Mazatlán Fajita', 'Steak, chicken and shrimp.'],
+  ['Carnaval Fajita', 'Steak, chicken, shrimp, house-made chorizo and pineapple.'],
+  ['Triple "A" Molcajete', 'Steak, chicken and shrimp in a steaming volcanic stone bowl with nopales, queso fresco, cambray onion and salsa tomatillo.'],
+  ['Mixed Grilled Chimichanga', 'Steak, chicken and shrimp in a flour tortilla under cheese sauce.'],
+  ['Jambalaya Burrito', 'Chicken, steak and chorizo inside, with shrimp, adobo salsa and sour cream on top.'],
+  ['Quesadilla', 'Add shrimp to the cheese quesadilla.'],
+];
+
+const FAQ = [
+  { q: 'Do you have Mexican seafood in Germantown, MD?',
+    a: `Yes, Señor Tequila's at 20021 Century Blvd in Germantown has a Mariscos list with Tacos de la Costa, a daily ceviche and Frida's Salmon. Shrimp also comes on the Tradicional, Mazatlán and Carnaval fajitas, the Triple "A" Molcajete and the Mixed Grilled Chimichanga.` },
+  { q: 'Where can I get ceviche near Germantown?',
+    a: `Señor Tequila's serves a daily ceviche on Century Boulevard in Germantown, next to Topgolf. It changes from day to day, so ask your server what is in it today, and it works as a starter for the table or as a light plate for one.` },
+  { q: 'Do you have shrimp tacos?',
+    a: `Yes, the Tacos de la Costa at Señor Tequila's are three double-stacked corn tortillas filled with crispy shrimp. They are topped with pico de gallo, coleslaw, chipotle ranch and cotija cheese, and they are on the regular menu every day we are open.` },
+  { q: "What can I eat on a Friday in Lent at Señor Tequila's?",
+    a: `On a Friday in Lent, order from the Mariscos list (shrimp tacos, the daily ceviche or Frida's Salmon) or choose shrimp on the Tradicional Fajita. Señor Tequila's also has its own vegetarian list, and on Fridays the restaurant opens at 3 PM.`,
+    link: { text: 'vegetarian list', href: '/guides/vegetarian-mexican-food-germantown' } },
+];
+
+const ld = [
+  serviceLd({ url: PAGE, name: "Mexican seafood at Señor Tequila's", serviceType: 'Mexican seafood restaurant', description: "The Mariscos list in Germantown, MD: Tacos de la Costa with crispy shrimp, a daily ceviche and Frida's Salmon, plus shrimp on the fajitas, the Triple A Molcajete and the chimichanga." }),
+  crumbLd(CRUMBS),
+  faqLd(FAQ),
+];
+---
+<Base title="Mexican Seafood in Germantown, MD | Señor Tequila's" description="Mexican seafood in Germantown, MD: Tacos de la Costa with crispy shrimp, a daily ceviche, Frida's Salmon and shrimp fajitas. Open Fridays at 3 PM for Lent." canonical="https://senortequilas.com/mexican-seafood-germantown-md" ogImage={HERO.src} shareImage={{ src: HERO.src, w: HERO.w, h: HERO.h }} route={PAGE}>
+<div class="kt">
+  <Kit />
+  <Header5 />
+
+  <section data-screen-label="Seafood hero" data-hero="split" class="kt-hero">
+    <div class="kt-hero-in">
+      <Crumbs items={CRUMBS} />
+      <div class="kt-hero-grid">
+        <div>
+          <div class="kt-eyebrow">Mariscos</div>
+          <h1 class="kt-h1">Mexican Seafood in Germantown, MD</h1>
+          <p class="kt-sub">Crispy shrimp tacos, a ceviche that changes every day and an 8-ounce salmon, on Century Boulevard next to Topgolf.</p>
+          <p class="kt-p">Señor Tequila's at 20021 Century Blvd serves a short list from the water: Tacos de la Costa with crispy shrimp, a daily ceviche and Frida's Salmon. Shrimp also goes on the fajitas, the Triple "A" Molcajete and the Mixed Grilled Chimichanga. We open at 3 PM on weekdays and 11 AM on weekends.</p>
+          <p class="kt-p">If you are looking for mariscos for a Friday in Lent, or you just don't feel like red meat tonight, this is everything we serve from the sea.</p>
+          <div class="kt-ctas">
+            <a href={business.reserveUrl} target="_blank" rel="noopener" class="kt-btn">Reserve a Table</a>
+            <a href="/menu" class="kt-btn is-ghost">See the Menu</a>
+          </div>
+          <p class="kt-trust"><b aria-hidden="true">★★★★★</b><span>{RATING} stars from {moreThan(business.reviews.total)} Google reviews.</span></p>
+        </div>
+        <figure class="kt-hero-photo">
+          <div class="kt-frame" style={`aspect-ratio: ${HERO.w} / ${HERO.h};`}>
+            <img src={HERO.src} srcset={photoSrcset(HERO)} sizes={HERO_SIZES.split} alt={HERO.alt} width={HERO.w} height={HERO.h} loading="eager" fetchpriority="high" decoding="async" style="object-position: 45% 50%;" />
+          </div>
+        </figure>
+      </div>
+    </div>
+  </section>
+  <section id="mariscos" data-screen-label="The Mariscos list" class="kt-sec">
+    <div class="kt-wrap">
+      <h2 class="kt-h2">The Mariscos list</h2>
+      <p class="kt-p">Three plates make up the seafood section of the menu. Each one is built differently, so here is what you get.</p>
+      <dl class="kt-facts">
+        {MARISCOS.map(([k, v]) => <div class="kt-fact"><dt>{k}</dt><dd>{v}</dd></div>)}
+      </dl>
+      <div style="margin-top: 28px; max-width: 620px;"><ReviewCard review={R_TACOS} /></div>
+    </div>
+  </section>
+  <section data-screen-label="Ceviche" data-band="cream" class="kt-sec">
+    <div class="kt-wrap">
+      <div class="kt-split">
+        <div>
+          <h2 class="kt-h2">The ceviche: ask what's in it today</h2>
+          <p class="kt-p">Ceviche is raw seafood cured in lime juice until it turns firm and opaque, mixed with onion, tomato, cilantro and chile. Ours is a daily ceviche, so what goes into it depends on the day. One guest had it with both fish and shrimp. It works as a starter for the table or a light plate on its own.</p>
+          <ReviewCard review={R_CEVICHE} />
+        </div>
+        <Photo id="ceviche" ratio="4 / 3" caption="The daily ceviche." />
+      </div>
+    </div>
+  </section>
+  <section data-screen-label="Frida's Salmon" class="kt-sec">
+    <div class="kt-wrap">
+      <div class="kt-split is-flip">
+        <div>
+          <h2 class="kt-h2">Frida's Salmon, the lightest plate on the menu</h2>
+          <p class="kt-p">Frida's Salmon is 8 ounces of grilled salmon with zucchini, yellow squash, carrots and lemon. The sauce is flor de calabaza, made with squash blossoms, the same sauce that goes on the vegetarian <a href="/enchiladas">Enchiladas de Espinaca</a>. It comes with white rice instead of Mexican rice and beans.</p>
+        </div>
+        <Photo id="fridasSalmon" ratio="4 / 3" caption="Frida's Salmon." />
+      </div>
+    </div>
+  </section>
+  <section data-screen-label="Shrimp on the sizzling plates" data-band="raise" class="kt-sec">
+    <div class="kt-wrap">
+      <div class="kt-split">
+        <div>
+          <h2 class="kt-h2">Shrimp on the sizzling plates</h2>
+          <p class="kt-p">You don't have to order from the Mariscos list to get seafood. The plates below come with shrimp, alone or with other meats. The fajitas and molcajetes come with Mexican rice, beans and corn or flour tortillas, and the <a href="/fajitas-molcajetes">fajitas and molcajetes page</a> has photos of each one.</p>
+          <p class="kt-p">A guest who ordered fajitas with steak, shrimp and chicken wrote:</p>
+          <ReviewCard review={R_FAJITA} />
+        </div>
+        <Photo id="fajitaCamarones" ratio="4 / 3" caption="The Tradicional Fajita with shrimp." />
+      </div>
+      <dl class="kt-facts">
+        {SHRIMP.map(([k, v]) => <div class="kt-fact"><dt>{k}</dt><dd>{v}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+  <section id="lent" data-screen-label="Fridays in Lent" class="kt-sec">
+    <div class="kt-wrap">
+      <div class="kt-split">
+        <div>
+          <h2 class="kt-h2">Fridays in Lent</h2>
+          <p class="kt-p">Lent 2027 starts on Ash Wednesday, February 10, and runs to Easter Sunday, March 28. That makes seven Fridays: February 12, 19 and 26, and March 5, 12, 19 and 26 (Good Friday). We open at 3 PM on Fridays, and <a href="/happy-hour">happy hour</a> runs in the entire restaurant from 3 to 6.</p>
+          <p class="kt-p">For a meatless Friday, order from the Mariscos list or ask for shrimp on a fajita. If someone at the table doesn't eat seafood, the menu has its own vegetarian list, and our <a href="/guides/vegetarian-mexican-food-germantown">vegetarian and meatless guide</a> lays it all out. For Easter Sunday itself, the <a href="/easter">Easter page</a> has the hours.</p>
+        </div>
+        <Photo id="longTable" ratio="4 / 3" />
+      </div>
+    </div>
+  </section>
+  <section data-screen-label="Who's cooking" data-band="raise" class="kt-sec">
+    <div class="kt-wrap">
+      <div class="kt-split is-flip">
+        <div>
+          <h2 class="kt-h2">Who's cooking</h2>
+          <p class="kt-p">Señor Tequila's is owned by brothers Roberto and Alex Rivas, family-owned since 2003 and in Germantown since 2015. Alex runs the kitchen and Roberto runs the room.</p>
+        </div>
+        <Photo id="alex" ratio="4 / 3" />
+      </div>
+    </div>
+  </section>
+  <section id="faq" data-screen-label="Seafood FAQ" class="kt-sec">
+    <div class="kt-wrap">
+      <div class="kt-faq-grid">
+        <div class="kt-faq-head"><h2 class="kt-h2">Mexican seafood questions</h2></div>
+        <Faq items={FAQ} variant="rule" />
+      </div>
+    </div>
+  </section>
+  <section data-screen-label="Reserve" class="kt-cta">
+    <div class="kt-wrap">
+      <h2 class="kt-h2">Come eat</h2>
+      <p class="kt-p">{business.name}, {ADDRESS_LINE}, next to Topgolf. <a href={PHONE_HREF} class="kt-tel">{PHONE_PAREN}</a>. Free parking at the door.</p>
+      <div class="kt-ctas">
+        <a href={business.reserveUrl} target="_blank" rel="noopener" class="kt-btn">Reserve a Table</a>
+        <a href="/menu" class="kt-btn is-ghost">See the Menu</a>
+      </div>
+    </div>
+  </section>
+  <section data-screen-label="More from the restaurant" data-band="raise" class="kt-sec">
+    <div class="kt-wrap">
+      <div class="kt-eyebrow">More from the restaurant</div>
+      <ul class="kt-routes">
+        <li><a class="kt-route" href="/menu"><span class="kt-route-k">Every plate</span><span class="kt-route-t">The Menu</span><span class="kt-route-go">See the menu</span></a></li>
+        <li><a class="kt-route" href="/fajitas-molcajetes"><span class="kt-route-k">Sizzling skillets</span><span class="kt-route-t">Fajitas &amp; Molcajetes</span><span class="kt-route-go">See the plates</span></a></li>
+        <li><a class="kt-route" href="/street-tacos"><span class="kt-route-k">Off the grill</span><span class="kt-route-t">Street Tacos</span><span class="kt-route-go">See the tacos</span></a></li>
+        <li><a class="kt-route" href="/easter"><span class="kt-route-k">March 28, 2027</span><span class="kt-route-t">Easter Sunday</span><span class="kt-route-go">See the hours</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  {ld.map((x) => <script type="application/ld+json" set:html={JSON.stringify(x)} />)}
+
+  <Footer2 />
+</div>
+</Base>

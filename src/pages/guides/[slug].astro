@@ -37,7 +37,8 @@ const ld = [
     '@id': PAGE_URL + '#article',
     headline: g.h1,
     description: d.meta_description,
-    author: { '@type': 'Organization', '@id': RESTAURANT_ID, name: business.name },
+    // the byline decides: a guide signed by Roberto names him, the team's guides name the restaurant
+    author: d.byline.startsWith('By Roberto') ? ROBERTO : { '@type': 'Organization', '@id': RESTAURANT_ID, name: business.name },
     publisher: { '@id': RESTAURANT_ID },
     datePublished: isoDate(d.date_published),
     dateModified: isoDate(d.date_modified),

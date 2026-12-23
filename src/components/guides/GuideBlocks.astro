@@ -26,10 +26,10 @@ const ratio = (im) => im.ratio || `${im.w} / ${im.h}`;
     </figure>
   )
   : b.type === 'figure' ? (
-    <figure class={`gd-fig${b.imgs.length > 1 ? ' gd-fig-row' : ''}${b.imgs.length === 2 ? ' gd-fig-two' : ''}`}>
+    <figure style={b.imgs[0].max ? `max-width: ${b.imgs[0].max}px;` : undefined} class={`gd-fig${b.imgs.length > 1 ? ' gd-fig-row' : ''}${b.imgs.length === 2 ? ' gd-fig-two' : ''}`}>
       {b.imgs.map((im) => (
         <div class="gd-frame" style={`aspect-ratio: ${ratio(im)};`}>
-          <img src={im.src} srcset={im.srcset} sizes={im.srcset ? (b.imgs.length > 1 ? '(max-width: 767px) 46vw, 250px' : '(max-width: 767px) 92vw, 760px') : undefined} alt={im.alt} title={im.caption} width={im.w} height={im.h} loading="lazy" decoding="async" />
+          <img src={im.src} srcset={im.srcset} sizes={im.srcset ? (b.imgs.length > 1 ? '(max-width: 767px) 46vw, 250px' : '(max-width: 767px) 92vw, 760px') : undefined} alt={im.alt} title={im.caption} style={im.pos ? `object-position: ${im.pos};` : undefined} width={im.w} height={im.h} loading="lazy" decoding="async" />
         </div>
       ))}
       {b.imgs.some((im) => im.caption) && <figcaption class="gd-cap">{b.imgs.map((im) => im.caption).filter(Boolean).join(' ')}</figcaption>}
